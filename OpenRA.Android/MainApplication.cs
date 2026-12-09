@@ -4,9 +4,9 @@ using Android.Runtime;
 
 namespace OpenRA.Android
 {
-	[Register("eu.gfmm.nopenra.MainApplication")]
+	[Register("com.nathanr.openratouch.MainApplication")]
 	[Application(
-		Label = "nOpenRA Mobile",
+		Label = "OpenRA Touch",
 		Icon = "@mipmap/app_icon",
 		RoundIcon = "@mipmap/app_icon",
 		AllowBackup = true,

@@ -91,11 +91,67 @@ namespace OpenRA
 			return false;
 		}
 
+		// Fat-finger help: small icon buttons (production tabs, sidebar top buttons) accept taps that land a few pixels outside them.
+		const int SnapRadius = 10;
+		const int SmallButtonMaxSize = 34;
+		int2 snapOffset;
+
+		static Widget FindSmallButtonNear(Widget w, int2 pos)
+		{
+			if (w == null || !w.IsVisible())
+				return null;
+
+			for (var i = w.Children.Count - 1; i >= 0; i--)
+			{
+				var found = FindSmallButtonNear(w.Children[i], pos);
+				if (found != null)
+					return found;
+			}
+
+			var b = w.EventBounds;
+			if (w.GetType().Name.Contains("Button") && b.Width > 0 && b.Width <= SmallButtonMaxSize && b.Height <= SmallButtonMaxSize
+				&& !(w is InputWidget iw && iw.IsDisabled()))
+			{
+				var inflated = new OpenRA.Primitives.Rectangle(b.X - SnapRadius, b.Y - SnapRadius, b.Width + 2 * SnapRadius, b.Height + 2 * SnapRadius);
+				if (inflated.Contains(pos))
+					return w;
+			}
+
+			return null;
+		}
+
+		int2 Snap(int2 pos)
+		{
+			if (Ui.Root == null || IsOverInteractiveWidget(Ui.Root, pos))
+				return pos;
+
+			var near = FindSmallButtonNear(Ui.Root, pos);
+			if (near == null)
+				return pos;
+
+			var b = near.EventBounds;
+			return new int2(b.X + b.Width / 2, b.Y + b.Height / 2);
+		}
+
 		public bool HasActiveFinger(long fingerId) => firstFingerId == fingerId || secondFingerId == fingerId;
 
 		public int LongPressThresholdMs => Game.Settings?.Game?.TouchHoldDuration ?? 1000;
 
-		public bool IsHolding => gestureMode == GestureMode.Undecided && firstFingerId != null && secondFingerId == null;
+		// OpenRA Touch: no long-press gestures. One-finger drag box-selects (or pans when OneFingerPan is on).
+		public bool IsHolding => false;
+
+		/// <summary>Sticky "add to selection" toggle from the touch command bar (acts as a held Shift).</summary>
+		public bool StickyShift { get; set; }
+
+		/// <summary>When on, a one-finger drag on the battlefield pans the camera instead of drawing a selection box.</summary>
+		public bool OneFingerPan { get; set; }
+
+		Modifiers WorldModifiers => StickyShift ? Modifiers.Shift : Modifiers.None;
+
+		const int DoubleTapMs = 350;
+		const int DoubleTapDistance = 40;
+		long lastTapTime = -10000;
+		int2 lastTapPos;
 
 		public float HoldProgress
 		{
@@ -131,20 +187,6 @@ namespace OpenRA
 
 		public void PumpInputs(IInputHandler inputHandler)
 		{
-			// Check if long press threshold reached while finger is held stationary
-			if (gestureMode == GestureMode.Undecided && firstFingerId != null && secondFingerId == null)
-			{
-				var elapsed = stopwatch.ElapsedMilliseconds - firstFingerDownTime;
-				var moveDistance = (HoldCurrentPosition - HoldPosition).Length;
-
-				if (elapsed >= LongPressThresholdMs && moveDistance <= SwipeMoveThreshold)
-				{
-					gestureMode = GestureMode.BoxSelecting;
-					queue.Enqueue(new MouseInput(MouseInputEvent.Move, MouseButton.None, HoldPosition, int2.Zero, Modifiers.None, 0));
-					queue.Enqueue(new MouseInput(MouseInputEvent.Down, MouseButton.Left, HoldPosition, int2.Zero, Modifiers.None, 0));
-				}
-			}
-
 			while (queue.TryDequeue(out var input))
 				inputHandler.OnMouseInput(input);
 		}
@@ -191,8 +233,13 @@ namespace OpenRA
 				previousSinglePanPos = pos;
 				firstFingerDownTime = stopwatch.ElapsedMilliseconds;
 
-				if (isUIInteraction(pos))
+				var snapped = Snap(pos);
+				snapOffset = snapped - pos;
+				if (snapOffset != int2.Zero || isUIInteraction(pos))
 				{
+					pos = snapped;
+					HoldPosition = pos;
+					HoldCurrentPosition = pos;
 					gestureMode = GestureMode.DirectUIInteraction;
 					queue.Enqueue(new MouseInput(MouseInputEvent.Move, MouseButton.None, pos, int2.Zero, Modifiers.None, 0));
 					queue.Enqueue(new MouseInput(MouseInputEvent.Down, MouseButton.Left, pos, int2.Zero, Modifiers.None, 1));
@@ -258,25 +305,24 @@ namespace OpenRA
 
 			if (gestureMode == GestureMode.DirectUIInteraction && firstFingerId != null)
 			{
-				queue.Enqueue(new MouseInput(MouseInputEvent.Move, MouseButton.Left, HoldCurrentPosition, int2.Zero, Modifiers.None, 0));
+				queue.Enqueue(new MouseInput(MouseInputEvent.Move, MouseButton.Left, HoldCurrentPosition + snapOffset, int2.Zero, Modifiers.None, 0));
 				return;
 			}
 
 			// Single finger gestures: Swipe (pan) vs Long-press (box selection)
 			if (firstFingerId != null && secondFingerId == null)
 			{
-				var elapsed = stopwatch.ElapsedMilliseconds - firstFingerDownTime;
 				var moveDistance = (HoldCurrentPosition - HoldPosition).Length;
 
 				if (gestureMode == GestureMode.Undecided)
 				{
-					if (elapsed >= LongPressThresholdMs)
+					if (moveDistance > SwipeMoveThreshold && !OneFingerPan)
 					{
-						// Held >= threshold: Enter box selection
+						// Drag on the battlefield: draw a selection box (no hold timer, no long-press)
 						gestureMode = GestureMode.BoxSelecting;
-						queue.Enqueue(new MouseInput(MouseInputEvent.Move, MouseButton.None, HoldPosition, int2.Zero, Modifiers.None, 0));
-						queue.Enqueue(new MouseInput(MouseInputEvent.Down, MouseButton.Left, HoldPosition, int2.Zero, Modifiers.None, 0));
-						queue.Enqueue(new MouseInput(MouseInputEvent.Move, MouseButton.Left, HoldCurrentPosition, int2.Zero, Modifiers.None, 0));
+						queue.Enqueue(new MouseInput(MouseInputEvent.Move, MouseButton.None, HoldPosition, int2.Zero, WorldModifiers, 0));
+						queue.Enqueue(new MouseInput(MouseInputEvent.Down, MouseButton.Left, HoldPosition, int2.Zero, WorldModifiers, 0));
+						queue.Enqueue(new MouseInput(MouseInputEvent.Move, MouseButton.Left, HoldCurrentPosition, int2.Zero, WorldModifiers, 0));
 					}
 					else if (moveDistance > SwipeMoveThreshold)
 					{
@@ -300,7 +346,7 @@ namespace OpenRA
 				}
 				else if (gestureMode == GestureMode.BoxSelecting)
 				{
-					queue.Enqueue(new MouseInput(MouseInputEvent.Move, MouseButton.Left, HoldCurrentPosition, int2.Zero, Modifiers.None, 0));
+					queue.Enqueue(new MouseInput(MouseInputEvent.Move, MouseButton.Left, HoldCurrentPosition, int2.Zero, WorldModifiers, 0));
 				}
 			}
 		}
@@ -326,7 +372,8 @@ namespace OpenRA
 
 				if (gestureMode == GestureMode.DirectUIInteraction)
 				{
-					queue.Enqueue(new MouseInput(MouseInputEvent.Up, MouseButton.Left, pos, int2.Zero, Modifiers.None, 1));
+					queue.Enqueue(new MouseInput(MouseInputEvent.Up, MouseButton.Left, pos + snapOffset, int2.Zero, Modifiers.None, 1));
+					snapOffset = int2.Zero;
 				}
 				else if (gestureMode == GestureMode.SingleFingerPanning)
 				{
@@ -334,14 +381,18 @@ namespace OpenRA
 				}
 				else if (gestureMode == GestureMode.BoxSelecting)
 				{
-					queue.Enqueue(new MouseInput(MouseInputEvent.Up, MouseButton.Left, pos, int2.Zero, Modifiers.None, 0));
+					queue.Enqueue(new MouseInput(MouseInputEvent.Up, MouseButton.Left, pos, int2.Zero, WorldModifiers, 0));
 				}
 				else if (gestureMode == GestureMode.Undecided)
 				{
-					// Quick single tap (< threshold, < movement threshold): Select, move, attack, or click UI
-					queue.Enqueue(new MouseInput(MouseInputEvent.Move, MouseButton.None, pos, int2.Zero, Modifiers.None, 0));
-					queue.Enqueue(new MouseInput(MouseInputEvent.Down, MouseButton.Left, pos, int2.Zero, Modifiers.None, 1));
-					queue.Enqueue(new MouseInput(MouseInputEvent.Up, MouseButton.Left, pos, int2.Zero, Modifiers.None, 1));
+					// Tap: select, move, attack. A second tap close by within DoubleTapMs selects all of that type on screen.
+					var now = stopwatch.ElapsedMilliseconds;
+					var taps = now - lastTapTime <= DoubleTapMs && (pos - lastTapPos).Length <= DoubleTapDistance ? 2 : 1;
+					lastTapTime = taps == 2 ? -10000 : now;
+					lastTapPos = pos;
+					queue.Enqueue(new MouseInput(MouseInputEvent.Move, MouseButton.None, pos, int2.Zero, WorldModifiers, 0));
+					queue.Enqueue(new MouseInput(MouseInputEvent.Down, MouseButton.Left, pos, int2.Zero, WorldModifiers, taps));
+					queue.Enqueue(new MouseInput(MouseInputEvent.Up, MouseButton.Left, pos, int2.Zero, WorldModifiers, taps));
 				}
 
 				gestureMode = GestureMode.None;

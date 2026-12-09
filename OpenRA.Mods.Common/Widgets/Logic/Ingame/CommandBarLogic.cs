@@ -265,7 +265,7 @@ namespace OpenRA.Mods.Common.Widgets
 
 					var count = world.ControlGroups.GetActorsInControlGroup(groupIndex).Count();
 					return count > 0
-						? $"Group {groupNumber} ({count} units)\nTap to select, hold to reassign"
+						? $"Group {groupNumber} ({count} units)\nTap to select, tap again to centre"
 						: $"Group {groupNumber} (empty)\nTap to assign selected units";
 				};
 
@@ -304,7 +304,7 @@ namespace OpenRA.Mods.Common.Widgets
 					var elapsed = Game.RunTime - mouseDownTime;
 					var groupActors = world.ControlGroups.GetActorsInControlGroup(groupIndex).ToList();
 
-					if (elapsed >= 450)
+					if (elapsed >= 450 && !OperatingSystem.IsAndroid()) // OpenRA Touch: no long-press on Android
 					{
 						// Long press: assign selection or clear group
 						if (world.Selection.Actors.Count > 0)

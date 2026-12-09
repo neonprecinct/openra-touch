@@ -91,12 +91,12 @@ button-panel-advanced = Прочее
 
 ## Настройки - Управление (Input Settings)
 label-input-section-header = Управление
-label-touch-hold-duration-slider = Задержка удержания для рамки выделения:
+label-touch-hold-duration-slider = Selection Box Hold Delay (unused):
 label-touch-navigation-title = Сенсорное управление
-label-touch-desc-tap = - Одиночное касание: Выбрать юнита/здание, приказ движения или атаки
-label-touch-desc-swipe = - Свайп одним пальцем: Плавное перемещение камеры по карте (PAN)
-label-touch-desc-pinch = - Щипок двумя пальцами: Масштабирование (зум) поля боя
-label-touch-desc-hold = - Удержание (Hold): Активация прямоугольной рамки выделения
+label-touch-desc-tap = - Tap: select or order. Double-tap a unit: select all of that type on screen
+label-touch-desc-swipe = - One-finger drag: selection box (turn on PAN to drag-scroll instead)
+label-touch-desc-pinch = - Two fingers: drag to pan, pinch to zoom. Tap the minimap to jump
+label-touch-desc-hold = - Command bar (bottom left): A-MOVE, FORCE, GUARD, STOP, DEPLOY, ADD, groups (SET then 1-4)
 label-mouse-control-container = Схема управления:
 label-zoom-modifier-container = Модификатор зума:
 checkbox-edgescroll-container = Прокрутка у краёв экрана

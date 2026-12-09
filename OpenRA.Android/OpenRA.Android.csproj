@@ -4,16 +4,16 @@
     <SupportedOSPlatformVersion>24.0</SupportedOSPlatformVersion>
     <OutputType>Exe</OutputType>
     <Nullable>disable</Nullable>
-    <ApplicationId>eu.gfmm.nopenra</ApplicationId>
-    <ApplicationVersion>11</ApplicationVersion>
-    <ApplicationDisplayVersion>1.0.10</ApplicationDisplayVersion>
-    <ApplicationTitle>Red Tide RTS: Classic Warfare</ApplicationTitle>
+    <ApplicationId>com.nathanr.openratouch</ApplicationId>
+    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationDisplayVersion>0.1.0-touch</ApplicationDisplayVersion>
+    <ApplicationTitle>OpenRA Touch</ApplicationTitle>
     <RootNamespace>OpenRA.Android</RootNamespace>
     <AssemblyName>OpenRA.Android</AssemblyName>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <Optimize>true</Optimize>
     <LangVersion>13</LangVersion>
-    <RuntimeIdentifiers>android-x64;android-arm64</RuntimeIdentifiers>
+    <RuntimeIdentifiers>android-arm64</RuntimeIdentifiers>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <AppendTargetFrameworkToOutputPath>true</AppendTargetFrameworkToOutputPath>
     <AndroidApplication>True</AndroidApplication>

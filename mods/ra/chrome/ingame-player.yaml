@@ -44,12 +44,22 @@ Container@PLAYER_WIDGETS:
 			Visible: False
 		Container@COMMAND_BAR:
 			Logic: CommandBarLogic
+			Visible: False
 			X: 6
 			Y: 28
 			Width: 42
 			Height: 434
 			Children:
 				LogicKeyListener@MODIFIER_OVERRIDES:
+				Button@ATTACK_MOVE:
+					Width: 42
+					Height: 30
+					Key: AttackMove
+					DisableKeySound: true
+					Children:
+						Image@ICON:
+							ImageCollection: command-icons
+							ImageName: attack-move
 				Button@FORCE_MOVE:
 					Logic: AddFactionSuffixLogic
 					X: 0
@@ -277,6 +287,7 @@ Container@PLAYER_WIDGETS:
 					TooltipTemplate: SIMPLE_TOOLTIP
 		Container@STANCE_BAR:
 			Logic: StanceSelectorLogic
+			Visible: False
 			X: 6
 			Y: 470
 			Width: 42
@@ -362,6 +373,13 @@ Container@PLAYER_WIDGETS:
 							Y: 7
 							ImageCollection: stance-icons
 							ImageName: hold-fire
+		TouchCommandButtons@TOUCH_COMMANDS:
+			X: 6
+			Y: WINDOW_HEIGHT - 210
+			Width: 272
+			Height: 204
+			Columns: 4
+			ButtonHeight: 46
 		Container@MUTE_INDICATOR:
 			Logic: MuteIndicatorLogic
 			X: WINDOW_WIDTH - WIDTH - 260

@@ -732,12 +732,12 @@ label-mouse-scroll-type-container = Pan Behaviour:
 label-scrollspeed-slider-container-scroll-speed = Pan Speed:
 label-zoomspeed-slider-container-zoom-speed = Zoom Speed:
 label-ui-scrollspeed-slider-container-scroll-speed = UI Scroll Speed:
-label-touch-hold-duration-slider = Selection Box Hold Delay:
+label-touch-hold-duration-slider = Selection Box Hold Delay (unused):
 label-touch-navigation-title = Mobile Touch Navigation
-label-touch-desc-tap = - Single Tap: Select units/buildings, issue move or attack orders
-label-touch-desc-swipe = - Swipe: Pan the battlefield smoothly
-label-touch-desc-pinch = - Pinch: Zoom in and out with two fingers
-label-touch-desc-hold = - Hold: Activate rectangular area selection
+label-touch-desc-tap = - Tap: select or order. Double-tap a unit: select all of that type on screen
+label-touch-desc-swipe = - One-finger drag: selection box (turn on PAN to drag-scroll instead)
+label-touch-desc-pinch = - Two fingers: drag to pan, pinch to zoom. Tap the minimap to jump
+label-touch-desc-hold = - Command bar (bottom left): A-MOVE, FORCE, GUARD, STOP, DEPLOY, ADD, groups (SET then 1-4)
 
 ## settings.yaml
 button-settings-panel-reset = Reset

@@ -91,12 +91,12 @@ button-panel-advanced = Avancé
 
 ## Paramètres - Commandes (Input Settings)
 label-input-section-header = Commandes
-label-touch-hold-duration-slider = Délai d'appui pour le cadre de sélection :
+label-touch-hold-duration-slider = Selection Box Hold Delay (unused):
 label-touch-navigation-title = Navigation tactile mobile
-label-touch-desc-tap = - Appui court : Sélectionner unités/bâtiments, déplacer ou attaquer
-label-touch-desc-swipe = - Glisser (Swipe) : Déplacer la caméra sur le champ de bataille (PAN)
-label-touch-desc-pinch = - Pincer (Pinch) : Zoomer et dézoomer avec deux doigts
-label-touch-desc-hold = - Maintenir (Hold) : Activer le rectangle de sélection
+label-touch-desc-tap = - Tap: select or order. Double-tap a unit: select all of that type on screen
+label-touch-desc-swipe = - One-finger drag: selection box (turn on PAN to drag-scroll instead)
+label-touch-desc-pinch = - Two fingers: drag to pan, pinch to zoom. Tap the minimap to jump
+label-touch-desc-hold = - Command bar (bottom left): A-MOVE, FORCE, GUARD, STOP, DEPLOY, ADD, groups (SET then 1-4)
 label-mouse-control-container = Schéma de contrôle :
 label-zoom-modifier-container = Modificateur de zoom :
 checkbox-edgescroll-container = Défilement aux bords de l'écran

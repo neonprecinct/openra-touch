@@ -7,8 +7,8 @@ using Android.OS;
 namespace OpenRA.Android
 {
 	[Activity(
-		Name = "eu.gfmm.nopenra.LauncherActivity",
-		Label = "nOpenRA Mobile",
+		Name = "com.nathanr.openratouch.LauncherActivity",
+		Label = "OpenRA Touch",
 		Icon = "@mipmap/app_icon",
 		RoundIcon = "@mipmap/app_icon",
 		MainLauncher = false,

@@ -91,12 +91,12 @@ button-panel-advanced = Zaawansowane
 
 ## Ustawienia - Sterowanie (Input Settings)
 label-input-section-header = Sterowanie
-label-touch-hold-duration-slider = Czas przytrzymania ramki zaznaczania:
+label-touch-hold-duration-slider = Selection Box Hold Delay (unused):
 label-touch-navigation-title = Sterowanie dotykowe
-label-touch-desc-tap = - Pojedyncze dotknięcie: Zaznacz jednostkę/budynek, wydaj rozkaz ruchu lub ataku
-label-touch-desc-swipe = - Przesunięcie palcem (Swipe): Płynne przesuwanie kamery (PAN)
-label-touch-desc-pinch = - Uszczypnięcie (Pinch): Przybliżanie i oddalanie dwoma palcami
-label-touch-desc-hold = - Przytrzymanie (Hold): Aktywacja prostokątnej ramki zaznaczania
+label-touch-desc-tap = - Tap: select or order. Double-tap a unit: select all of that type on screen
+label-touch-desc-swipe = - One-finger drag: selection box (turn on PAN to drag-scroll instead)
+label-touch-desc-pinch = - Two fingers: drag to pan, pinch to zoom. Tap the minimap to jump
+label-touch-desc-hold = - Command bar (bottom left): A-MOVE, FORCE, GUARD, STOP, DEPLOY, ADD, groups (SET then 1-4)
 label-mouse-control-container = Schemat sterowania:
 label-zoom-modifier-container = Modyfikator powiększenia:
 checkbox-edgescroll-container = Przewijanie przy krawędzi ekranu

@@ -91,12 +91,12 @@ button-panel-advanced = Avanzate
 
 ## Impostazioni - Comandi (Input Settings)
 label-input-section-header = Comandi
-label-touch-hold-duration-slider = Ritardo pressione per riquadro selezione:
+label-touch-hold-duration-slider = Selection Box Hold Delay (unused):
 label-touch-navigation-title = Comandi touch mobili
-label-touch-desc-tap = - Tocco singolo: Seleziona unità/edifici, muovi o attacca
-label-touch-desc-swipe = - Scorri (Swipe): Sposta la visuale sulla mappa (PAN)
-label-touch-desc-pinch = - Pizzica (Pinch): Ingrandisci e riduci con due dita
-label-touch-desc-hold = - Tieni premuto (Hold): Attiva selezione rettangolare
+label-touch-desc-tap = - Tap: select or order. Double-tap a unit: select all of that type on screen
+label-touch-desc-swipe = - One-finger drag: selection box (turn on PAN to drag-scroll instead)
+label-touch-desc-pinch = - Two fingers: drag to pan, pinch to zoom. Tap the minimap to jump
+label-touch-desc-hold = - Command bar (bottom left): A-MOVE, FORCE, GUARD, STOP, DEPLOY, ADD, groups (SET then 1-4)
 label-mouse-control-container = Schema di controllo:
 label-zoom-modifier-container = Modificatore zoom:
 checkbox-edgescroll-container = Scorrimento ai bordi dello schermo

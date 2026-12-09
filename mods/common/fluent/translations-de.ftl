@@ -91,12 +91,12 @@ button-panel-advanced = Erweitert
 
 ## Einstellungen - Steuerung (Input Settings)
 label-input-section-header = Steuerung
-label-touch-hold-duration-slider = Verzögerung für Auswahlrahmen (Halten):
+label-touch-hold-duration-slider = Selection Box Hold Delay (unused):
 label-touch-navigation-title = Mobile Touch-Steuerung
-label-touch-desc-tap = - Einmal tippen: Einheiten/Gebäude auswählen, Bewegungs- oder Angriffsbefehl
-label-touch-desc-swipe = - Wischen (Swipe): Kamera flüssig über das Schlachtfeld bewegen (PAN)
-label-touch-desc-pinch = - Zwei Finger (Pinch): Hinein- und Herauszoomen
-label-touch-desc-hold = - Gedrückt halten (Hold): Auswahlrahmen aktivieren
+label-touch-desc-tap = - Tap: select or order. Double-tap a unit: select all of that type on screen
+label-touch-desc-swipe = - One-finger drag: selection box (turn on PAN to drag-scroll instead)
+label-touch-desc-pinch = - Two fingers: drag to pan, pinch to zoom. Tap the minimap to jump
+label-touch-desc-hold = - Command bar (bottom left): A-MOVE, FORCE, GUARD, STOP, DEPLOY, ADD, groups (SET then 1-4)
 label-mouse-control-container = Steuerungsschema:
 label-zoom-modifier-container = Zoom-Modifikator:
 checkbox-edgescroll-container = Bildschirmrand-Scrollen
