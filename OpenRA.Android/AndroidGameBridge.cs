@@ -113,6 +113,7 @@ namespace OpenRA.Android
 				Game.OnShellmapLoaded += ApplyImmersiveFullscreen;
 
 				var context = global::Android.App.Application.Context;
+				CrashReporter.Install(context);
 				NativeLibraryResolver.Initialize();
 
 				string baseDir = null;
@@ -142,6 +143,7 @@ namespace OpenRA.Android
 
 				Platform.OverrideEngineDir(gameDir);
 				Platform.OverrideSupportDir(supportDir);
+				CrashReporter.SetSupportDir(supportDir);
 
 				try
 				{
@@ -161,6 +163,7 @@ namespace OpenRA.Android
 						Directory.CreateDirectory(supportDir);
 						Platform.OverrideEngineDir(gameDir);
 						Platform.OverrideSupportDir(supportDir);
+						CrashReporter.SetSupportDir(supportDir);
 						AssetExtractor.EnsureAssetsExtracted(context, gameDir, msg => Console.WriteLine($"[OpenRA.Android] {msg}"));
 						AssetExtractor.EnsureContentExtracted(context, supportDir, msg => Console.WriteLine($"[OpenRA.Android] {msg}"));
 					}
@@ -217,6 +220,9 @@ namespace OpenRA.Android
 
 				Console.WriteLine($"[OpenRA.Android] Starting with active mod: {activeMod}");
 
+				// OpenRA Touch: show the report from a previous crash (if any) before starting.
+				var soundOff = CrashReporter.ShowPendingIfAny();
+
 				var args = new[]
 				{
 					"Game.Mod=" + activeMod,
@@ -231,6 +237,9 @@ namespace OpenRA.Android
 					"Game.IntroductionPromptVersion=2"
 				};
 
+				if (soundOff)
+					args = [.. args, "Sound.Mute=True"];
+
 				Game.InitializeAndRun(args);
 			}
 			catch (Exception ex)
@@ -242,6 +251,15 @@ namespace OpenRA.Android
 				}
 				catch
 				{
+				}
+
+				try
+				{
+					CrashReporter.ReportAndShow(ex);
+				}
+				catch (Exception reportEx)
+				{
+					Console.WriteLine($"[OpenRA.Android] Crash reporter failed: {reportEx}");
 				}
 			}
 			finally

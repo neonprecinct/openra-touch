@@ -213,7 +213,27 @@ namespace OpenRA.Mods.Common.Widgets
 			return -1;
 		}
 
+		bool failed;
+
 		public override bool HandleMouseInput(MouseInput mi)
+		{
+			if (failed)
+				return false;
+
+			try
+			{
+				return HandleMouseInputInner(mi);
+			}
+			catch (Exception e)
+			{
+				// Never let the touch bar take the game down: log it and switch the bar off.
+				failed = true;
+				Log.Write("exception", "TouchCommandButtons input failed, bar disabled: " + e);
+				return false;
+			}
+		}
+
+		bool HandleMouseInputInner(MouseInput mi)
 		{
 			if (mi.Button != MouseButton.Left)
 				return false;
@@ -248,8 +268,22 @@ namespace OpenRA.Mods.Common.Widgets
 
 		public override void Draw()
 		{
-			if (world.LocalPlayer == null || world.IsGameOver)
+			if (failed || world.LocalPlayer == null || world.IsGameOver)
 				return;
+
+			try
+			{
+				DrawInner();
+			}
+			catch (Exception e)
+			{
+				failed = true;
+				Log.Write("exception", "TouchCommandButtons draw failed, bar disabled: " + e);
+			}
+		}
+
+		void DrawInner()
+		{
 
 			WidgetUtils.FillRectWithColor(EventBounds, Panel);
 			var font = Game.Renderer.Fonts[Font];
