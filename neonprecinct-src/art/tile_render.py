@@ -20,6 +20,14 @@ zebra = B.mat('zebra', (0.55, 0.56, 0.6), 0, 0.6)
 refl_m = B.mat('reflm', (0.6, 0.05, 0.6), 0, 0.2, emit=(0.9, 0.08, 0.9), estr=1.2)
 refl_c = B.mat('reflc', (0.05, 0.4, 0.7), 0, 0.2, emit=(0.08, 0.6, 1.0), estr=1.2)
 oil = B.mat('oil', (0.008, 0.008, 0.01), 0.3, 0.2)
+# 0.2.1 procedural surfaces (see btex.py)
+import btex
+btex.asphalt(asphalt, (0.018, 0.019, 0.024))
+btex.weathered_concrete(conc, (0.07, 0.072, 0.08), 0.85)
+btex.paver(paver, (0.11, 0.112, 0.125))
+btex.water(waterm, (0.004, 0.012, 0.03))
+btex.worn_paint(lane, (0.9, 0.55, 0.08), (0.018, 0.019, 0.024))
+btex.worn_paint(zebra, (0.55, 0.56, 0.6), (0.018, 0.019, 0.024))
 JOBS = []
 
 def cell():

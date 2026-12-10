@@ -220,7 +220,7 @@ lines.append('meta-husk-generic-name = Wreck' if 'meta-husk-generic-name' not in
 open(os.path.join(OUT, 'fluent', 'rules.ftl'), 'w').write('\n\n'.join(l for l in lines if l) + '\n')
 open(os.path.join(OUT, 'fluent', 'neon.ftl'), 'w').write('''## Metadata
 mod-title = Neon Precinct
-mod-windowtitle = OpenRA - Neon Precinct
+mod-windowtitle = Neon Precinct
 
 ## LogoStripeLoadScreen
 notification-orbital-charging = Orbital uplink charging.

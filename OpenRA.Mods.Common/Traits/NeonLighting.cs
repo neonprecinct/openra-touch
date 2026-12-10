@@ -154,6 +154,9 @@ namespace OpenRA.Mods.Common.Traits
 		[Desc("Offset from the actor center in body coordinates (forward is -Y in body space for OpenRA vehicles).")]
 		public readonly WVec LocalOffset = WVec.Zero;
 
+		[Desc("Unrotated world-space offset (e.g. to throw a building's light pool onto the street in front of it).")]
+		public readonly WVec WorldOffset = WVec.Zero;
+
 		public readonly WDist Range = new(2048);
 		public readonly float Intensity = 0.2f;
 		public readonly float RedTint = 0.1f;
@@ -195,10 +198,11 @@ namespace OpenRA.Mods.Common.Traits
 
 		WPos LightPos(Actor self)
 		{
+			var pos = self.CenterPosition + Info.WorldOffset;
 			if (Info.LocalOffset == WVec.Zero)
-				return self.CenterPosition;
+				return pos;
 
-			return self.CenterPosition + body.LocalToWorld(Info.LocalOffset.Rotate(body.QuantizeOrientation(self.Orientation)));
+			return pos + body.LocalToWorld(Info.LocalOffset.Rotate(body.QuantizeOrientation(self.Orientation)));
 		}
 
 		void Remove()

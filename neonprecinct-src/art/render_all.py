@@ -65,6 +65,11 @@ def render_icon(sheet, build, span, yaw=150, zoff=0.0, ground=False, anchor=None
     job(sheet, iw, ih, 1, kind='icon')
 
 def do_vehicle(vid):
+    B.btex.FLAGS.update(panels=True, livery=FAC(vid))
+    try: _do_vehicle(vid)
+    finally: B.btex.FLAGS.update(panels=False, livery=None)
+
+def _do_vehicle(vid):
     sz, tur = A.VEHICLES[vid]
     body, turret = MD.VEH[vid]
     render_facings(vid, sz, sz, lambda m, M: body(m, M))
@@ -79,11 +84,22 @@ def do_vehicle(vid):
     render_icon(vid + '-icon', both, sz / 24 * 0.95, zoff=0.12)
 
 def do_aircraft(aid):
+    B.btex.FLAGS.update(panels=True, livery=FAC(aid))
+    try: _do_aircraft(aid)
+    finally: B.btex.FLAGS.update(panels=False, livery=None)
+
+def _do_aircraft(aid):
     sz = A.AIRCRAFT[aid]
     render_facings(aid, sz, sz, lambda m, M: MD.AIR[aid](m, M), ground=False)
     render_icon(aid + '-icon', lambda m, M: MD.AIR[aid](m, M), sz / 24 * 0.85)
 
 def do_infantry(iid):
+    # 0.2.1: brighter cool rim/fill so small infantry read against dark streets
+    fl = bpy.data.lights['fill']; old = fl.energy; fl.energy = 2.2
+    try: _do_infantry(iid)
+    finally: fl.energy = old
+
+def _do_infantry(iid):
     d = out_dir(iid)
     k = 0
     def frame(pose, t, fac):

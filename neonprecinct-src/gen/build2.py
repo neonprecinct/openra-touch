@@ -29,6 +29,7 @@ FileSystem: DefaultFileSystem
 		neonprecinct|bits
 		neonprecinct|uibits
 		neonprecinct|audio/sfx
+		neonprecinct|audio/music
 
 MapFolders:
 	neonprecinct|maps: System
@@ -84,6 +85,9 @@ Voices:
 Notifications:
 	neonprecinct|audio/notifications.yaml
 
+Music:
+	neonprecinct|audio/music.yaml
+
 Hotkeys:
 ''' + hk + '''
 LoadScreen: LogoStripeLoadScreen
@@ -113,7 +117,7 @@ DefaultOrderGenerator: UnitOrderGenerator
 
 SupportsMapsFrom: neonprecinct
 
-SoundFormats: Wav
+SoundFormats: Wav, Ogg
 
 SpriteFormats: PngSheet
 
@@ -125,7 +129,7 @@ SpriteSequenceFormat: DefaultSpriteSequence
 
 AssetBrowser:
 	SpriteExtensions: .png
-	AudioExtensions: .wav
+	AudioExtensions: .wav, .ogg
 
 GameSpeeds:
 ''' + speeds

@@ -1,5 +1,8 @@
 # Blender helper library for Neon Precinct sprite renders.
 import bpy, math, os, sys, json
+sys.path.insert(0, os.path.dirname(__file__))
+import btex
+TEX = True
 from mathutils import Vector, Matrix
 
 PX_PER_CELL = 24
@@ -41,7 +44,8 @@ def reset():
     bpy.ops.mesh.primitive_plane_add(size=40, location=(0, 0, 0))
     g = bpy.context.active_object; g.name = 'ground'
     g.is_shadow_catcher = True
-    MAT.clear()
+    MAT.clear(); btex.ROOT_TC.clear(); TEXED.clear()
+    if TEX: btex.neon_world(w, 0.45)
     return sc
 
 def camera(final_w, final_h):
@@ -76,12 +80,12 @@ def mat(name, color=(0.1,0.1,0.1), metal=0.3, rough=0.5, emit=None, estr=0.0, al
     return m
 
 def std_mats():
-    return dict(
+    d = dict(
         body=mat('body', (0.055, 0.06, 0.075), 0.55, 0.45),
         dark=mat('dark', (0.02, 0.022, 0.028), 0.4, 0.6),
         steel=mat('steel', (0.16, 0.17, 0.2), 0.8, 0.35),
         # TEAM: pure green hue ~0.33, high saturation. Shifted to player color in-engine.
-        team=mat('team', (0.02, 0.62, 0.03), 0.2, 0.4, emit=(0.02, 0.62, 0.03), estr=0.35),
+        team=mat('team', (0.02, 0.62, 0.03), 0.0, 0.6, emit=(0.02, 0.62, 0.03), estr=0.35),
         teamglow=mat('teamglow', (0.03, 0.9, 0.05), 0.0, 0.4, emit=(0.03, 0.9, 0.05), estr=3.0),
         glass=mat('glass', (0.02, 0.03, 0.05), 0.0, 0.1),
         white=mat('white', (1, 1, 1), 0, 0.5, emit=(1, 0.97, 0.9), estr=6.0),
@@ -96,13 +100,46 @@ def std_mats():
         skin=mat('skin', (0.45, 0.3, 0.22), 0.0, 0.6),
         cloth=mat('cloth', (0.04, 0.04, 0.05), 0.0, 0.8),
         screen=mat('screen', (0.1, 0.5, 1), 0, 0.3, emit=(0.15, 0.55, 1), estr=3.0),
+        warm=mat('warm', (1, 0.75, 0.45), 0, 0.5, emit=(1, 0.72, 0.42), estr=2.6),
+        dimwin=mat('dimwin', (0.2, 0.35, 0.6), 0, 0.4, emit=(0.25, 0.45, 0.8), estr=1.1),
     )
+    if TEX: _texify(d)
+    return d
+
+TEXED = set()
+def _texify(d):
+    F = btex.FLAGS
+    def once(key, fn):
+        if key in TEXED: return
+        TEXED.add(key); fn()
+    once('body', lambda: btex.weathered_metal(d['body'], (0.055, 0.06, 0.075), 0.45))
+    once('dark', lambda: btex.weathered_metal(d['dark'], (0.02, 0.022, 0.028), 0.6, wear=0.4))
+    once('steel', lambda: btex.weathered_metal(d['steel'], (0.16, 0.17, 0.2), 0.35, wear=0.8))
+    once('roof', lambda: btex.weathered_concrete(d['roof'], (0.07, 0.075, 0.09), 0.7))
+    once('concrete', lambda: btex.weathered_concrete(d['concrete'], (0.12, 0.12, 0.13), 0.8))
+    once('cloth', lambda: btex.cloth(d['cloth'], (0.04, 0.04, 0.05), 0.8))
+    if F['panels']:
+        key = 'vbody_' + str(F['livery'])
+        if key not in MAT:
+            m = mat(key, (0.055, 0.06, 0.075), 0.55, 0.45)
+            btex.weathered_metal(m, (0.055, 0.06, 0.075), 0.45, panels=True, livery=F['livery'])
+        d['body'] = MAT[key]
+        if 'vsteel' not in MAT:
+            m = mat('vsteel', (0.16, 0.17, 0.2), 0.8, 0.35)
+            btex.weathered_metal(m, (0.16, 0.17, 0.2), 0.35, panels=True, wear=0.9)
+        d['steel'] = MAT['vsteel']
+        if F['livery'] == 'police':
+            if 'vsteel_p' not in MAT:
+                m = mat('vsteel_p', (0.16, 0.17, 0.2), 0.8, 0.35)
+                btex.weathered_metal(m, (0.16, 0.17, 0.2), 0.35, panels=True, livery='police', wear=0.9)
+            d['steel'] = MAT['vsteel_p']
 
 class Model:
     """Collects parts under one root empty so we can rotate/animate as a whole."""
     def __init__(self, name='model'):
         self.root = bpy.data.objects.new(name, None)
         bpy.context.scene.collection.objects.link(self.root)
+        btex.bind_root(self.root)
     def _add(self, o, m, bevel=0.0):
         o.data.materials.clear(); o.data.materials.append(m)
         if bevel > 0:

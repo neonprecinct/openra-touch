@@ -441,21 +441,36 @@ def skyscraper(m, M, w, h, height, seed):
         m.box((0, 0, z + seg / 2), (sx, sy, seg), M[bodym], 0.015)
         floors = max(1, int(seg / 0.16))
         cols_x = max(2, int(sx / 0.14)); cols_y = max(2, int(sy / 0.14))
-        lit = [r.random() < 0.55 for _ in range(floors * (cols_x + cols_y))]
+        # 0.2.1: varied window grids - per-building occupancy, dark floors, mixed warm/cool/dim panes, ribbon or punched windows
+        occ = r.uniform(0.3, 0.7); ribbon = r.random() < 0.3
+        wf = r.uniform(0.45, 0.7) if not ribbon else 0.92
+        dark_floor = [r.random() < 0.15 for _ in range(floors)]
         k = 0
         for f in range(floors):
             zz = z + (f + 0.5) * seg / floors
-            for i in range(cols_x):
-                if lit[k]: m.box((-sx / 2 + (i + 0.5) * sx / cols_x, -sy / 2 - 0.004, zz), (sx / cols_x * 0.55, 0.01, seg / floors * 0.45), M[win], 0)
-                k += 1
-            for i in range(cols_y):
-                if lit[k]: m.box((sx / 2 + 0.004, -sy / 2 + (i + 0.5) * sy / cols_y, zz), (0.01, sy / cols_y * 0.55, seg / floors * 0.45), M[win], 0)
-                k += 1
+            for (n, horiz) in ((cols_x, True), (cols_y, False)):
+                for i in range(n):
+                    if not dark_floor[f] and r.random() < occ:
+                        wm = M[win] if r.random() < 0.7 else M[r.choice(('warm', 'dimwin', 'warm'))]
+                        if horiz: m.box((-sx / 2 + (i + 0.5) * sx / n, -sy / 2 - 0.004, zz), (sx / n * wf, 0.01, seg / floors * 0.45), wm, 0)
+                        else: m.box((sx / 2 + 0.004, -sy / 2 + (i + 0.5) * sy / n, zz), (0.01, sy / n * wf, seg / floors * 0.45), wm, 0)
+                    k += 1
         # neon edge strip
         m.box((sx / 2 + 0.006, -sy / 2 - 0.006, z + seg / 2), (0.018, 0.018, seg), M[a1], 0)
         z += seg
-    # roof clutter
+    # roof clutter (0.2.1: plant room, AC units, water tank, dish)
     m.box((0, 0, z + 0.04), (tw * 0.5, th * 0.5, 0.08), M['dark'], 0.01)
+    for _ in range(r.randint(1, 3)):
+        ax, ay = r.uniform(-tw * 0.35, tw * 0.35), r.uniform(-th * 0.35, th * 0.35)
+        m.box((ax, ay, z + 0.03), (0.09, 0.07, 0.06), M['steel'], 0.005)
+        m.cyl((ax, ay, z + 0.062), 0.025, 0.004, M['dark'], verts=8)
+    if r.random() < 0.5:
+        tx, ty = -tw * 0.28, th * 0.22
+        for lx in (-0.04, 0.04):
+            for ly in (-0.04, 0.04): m.box((tx + lx, ty + ly, z + 0.06), (0.012, 0.012, 0.12), M['steel'], 0)
+        m.cyl((tx, ty, z + 0.17), 0.07, 0.11, M['roof'], verts=10)
+    if r.random() < 0.35:
+        m.cyl((tw * 0.3, -th * 0.25, z + 0.06), 0.05, 0.01, M['steel'], verts=10, rot=(55, 0, 30))
     if r.random() < 0.6:
         m.cyl((tw * 0.2, th * 0.1, z + 0.3), 0.012, 0.5, M['steel'], verts=6)
         m.sphere((tw * 0.2, th * 0.1, z + 0.56), 0.03, M['red'], seg=6)
@@ -464,6 +479,11 @@ def skyscraper(m, M, w, h, height, seed):
         sh = min(1.2, height * 0.35)
         m.box((-tw * 0.25, -th / 2 - 0.05, z0 + 0.2 + sh / 2), (0.1, 0.08, sh), M['dark'], 0)
         m.box((-tw * 0.25, -th / 2 - 0.092, z0 + 0.2 + sh / 2), (0.07, 0.006, sh * 0.92), M[a2], 0)
+    # extra shop/hotel signage on the podium and facade (0.2.1)
+    for _ in range(r.randint(1, 2 if height > 2 else 1)):
+        sc = r.choice((a1, a2, 'red', 'amber', 'cyan'))
+        sxp = r.uniform(-w * 0.3, w * 0.3); szp = r.uniform(0.15, min(height * 0.6, 1.4))
+        m.box((sxp, -(h - 0.12) / 2 - 0.02, 0.05 + szp), (r.uniform(0.12, 0.3), 0.012, r.uniform(0.04, 0.08)), M[sc], 0)
     # billboard on the SE face
     if w >= 2 and r.random() < 0.7:
         m.box((tw / 2 + 0.03, 0, z0 + 0.5), (0.02, th * 0.6, 0.35), M[a2 if a2 != 'white' else 'magenta'], 0)
