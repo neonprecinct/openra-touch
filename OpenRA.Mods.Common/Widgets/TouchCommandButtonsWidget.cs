@@ -13,6 +13,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using OpenRA.Graphics;
+using OpenRA.Mods.Common.Orders;
 using OpenRA.Mods.Common.Traits;
 using OpenRA.Primitives;
 using OpenRA.Traits;
@@ -50,12 +51,13 @@ namespace OpenRA.Mods.Common.Widgets
 			public Func<bool> Active = () => false;
 			public Func<bool> Disabled = () => false;
 			public bool Danger;
+			public Func<bool> Visible = () => true;
 		}
 
 		readonly World world;
 		readonly WorldRenderer worldRenderer;
 		readonly List<TouchButton> buttons = [];
-		int pressed = -1;
+		TouchButton pressed;
 		bool assignGroupMode;
 
 		[ObjectCreator.UseCtor]
@@ -75,39 +77,25 @@ namespace OpenRA.Mods.Common.Widgets
 				return;
 
 			built = true;
-			var touch = TouchInputAdapter.Instance;
 
+			// 0.2.1: trimmed to the essentials (sell/repair/power live on the sidebar in every mod).
 			AddProxy("A-MOVE", "ATTACK_MOVE");
-			AddProxy("FORCE", "FORCE_ATTACK");
 			AddProxy("GUARD", "GUARD");
 			AddProxy("STOP", "STOP", danger: true);
 			AddProxy("DEPLOY", "DEPLOY");
-			AddProxy("SCATTER", "SCATTER");
-			buttons.Add(new TouchButton
-			{
-				Label = "ADD",
-				Click = () => touch.StickyShift = !touch.StickyShift,
-				Active = () => touch.StickyShift
-			});
-			buttons.Add(new TouchButton
-			{
-				Label = "TYPE",
-				Click = SelectSameTypeOnScreen,
-				Disabled = () => world.Selection.Actors.Count == 0
-			});
 			buttons.Add(new TouchButton { Label = "ALL", Click = SelectAllOnScreen });
-			buttons.Add(new TouchButton
+
+			// One stance button: each tap moves the selection to the next stance; the label shows the current one.
+			var stance = new TouchButton { Label = "STANCE" };
+			stance.Click = CycleStance;
+			stance.Disabled = () =>
 			{
-				Label = "CLEAR",
-				Click = () => { world.CancelInputMode(); world.Selection.Clear(); },
-				Disabled = () => world.Selection.Actors.Count == 0
-			});
-			buttons.Add(new TouchButton
-			{
-				Label = "PAN",
-				Click = () => touch.OneFingerPan = !touch.OneFingerPan,
-				Active = () => touch.OneFingerPan
-			});
+				var cur = CurrentStance();
+				stance.Label = cur == null ? "STANCE" : StanceLabel(cur.Value);
+				return cur == null;
+			};
+			buttons.Add(stance);
+
 			buttons.Add(new TouchButton
 			{
 				Label = "SET",
@@ -127,16 +115,6 @@ namespace OpenRA.Mods.Common.Widgets
 				});
 			}
 
-			// Stances (the small stance bar is hidden on touch)
-			AddProxy("AGGRO", "STANCE_ATTACKANYTHING");
-			AddProxy("DEFEND", "STANCE_DEFEND");
-			AddProxy("RETURN", "STANCE_RETURNFIRE");
-			AddProxy("HOLD", "STANCE_HOLDFIRE");
-
-			// Sidebar actions as finger-sized buttons (only the ones this mod has).
-			AddProxy("SELL", "SELL_BUTTON");
-			AddProxy("REPAIR", "REPAIR_BUTTON");
-			AddProxy("POWER", "POWER_BUTTON");
 			// Back to the game picker. Needs two taps (first arms it for 3 s) so a stray tap can't end a match.
 			var gamesArmedUntil = 0L;
 			var games = new TouchButton { Label = "GAMES" };
@@ -155,6 +133,16 @@ namespace OpenRA.Mods.Common.Widgets
 				return armed;
 			};
 			buttons.Add(games);
+
+			// Touch has no right-click: CANCEL does what right-clicking the production icon does, for a ready
+			// building (also leaves placement mode) or the last item queued in the open production tab.
+			buttons.Add(new TouchButton
+			{
+				Label = "CANCEL",
+				Danger = true,
+				Click = CancelProduction,
+				Visible = () => FindCancelTarget().Item != null
+			});
 		}
 
 		void AddProxy(string label, string id, bool danger = false)
@@ -183,6 +171,96 @@ namespace OpenRA.Mods.Common.Widgets
 					return b == null || b.IsDisabled();
 				}
 			});
+		}
+
+		static readonly UnitStance[] StanceCycle = [UnitStance.AttackAnything, UnitStance.Defend, UnitStance.ReturnFire, UnitStance.HoldFire];
+
+		static string StanceLabel(UnitStance s)
+		{
+			return s switch
+			{
+				UnitStance.AttackAnything => "AGGRO",
+				UnitStance.Defend => "DEFEND",
+				UnitStance.ReturnFire => "RETURN",
+				_ => "HOLD",
+			};
+		}
+
+		IEnumerable<TraitPair<AutoTarget>> SelectedStanceActors()
+		{
+			return world.Selection.Actors
+				.Where(a => a.Owner == world.LocalPlayer && a.IsInWorld)
+				.SelectMany(a => a.TraitsImplementing<AutoTarget>()
+					.Where(at => at.Info.EnableStances && !at.IsTraitDisabled)
+					.Select(at => new TraitPair<AutoTarget>(a, at)));
+		}
+
+		UnitStance? CurrentStance()
+		{
+			foreach (var at in SelectedStanceActors())
+				return at.Trait.PredictedStance;
+			return null;
+		}
+
+		void CycleStance()
+		{
+			var cur = CurrentStance();
+			if (cur == null)
+				return;
+
+			var idx = Array.IndexOf(StanceCycle, cur.Value);
+			var next = StanceCycle[(idx + 1) % StanceCycle.Length];
+			foreach (var at in SelectedStanceActors().ToList())
+			{
+				at.Trait.PredictedStance = next;
+				world.IssueOrder(new Order("SetUnitStance", at.Actor, false) { ExtraData = (uint)next });
+			}
+		}
+
+		(ProductionQueue Queue, ProductionItem Item) FindCancelTarget()
+		{
+			if (world.LocalPlayer == null)
+				return (null, null);
+
+			// A building waiting to be placed (whether or not placement mode is open).
+			if (world.OrderGenerator is PlaceBuildingOrderGenerator pbog && pbog.PlacementQueue != null)
+			{
+				var done = pbog.PlacementQueue.AllQueued().FirstOrDefault(i => i.Done);
+				if (done != null)
+					return (pbog.PlacementQueue, done);
+			}
+
+			var palette = Ui.Root?.GetOrNull<ProductionPaletteWidget>("PRODUCTION_PALETTE");
+			var queue = palette?.CurrentQueue;
+			if (queue == null || !queue.Enabled || queue.Actor.Owner != world.LocalPlayer)
+				return (null, null);
+
+			var items = queue.AllQueued().ToList();
+			if (items.Count == 0)
+				return (null, null);
+
+			return (queue, items.FirstOrDefault(i => i.Done) ?? items[^1]);
+		}
+
+		void CancelProduction()
+		{
+			var (queue, item) = FindCancelTarget();
+			if (item == null)
+				return;
+
+			if (world.OrderGenerator is PlaceBuildingOrderGenerator)
+				world.CancelInputMode();
+
+			var faction = world.LocalPlayer.Faction.InternalName;
+			Game.Sound.PlayNotification(world.Map.Rules, world.LocalPlayer, "Speech", queue.Info.CancelledAudio, faction);
+			TextNotificationsManager.AddTransientLine(world.LocalPlayer, queue.Info.CancelledTextNotification);
+			world.IssueOrder(Order.CancelProduction(queue.Actor, item.Item, 1));
+		}
+
+		List<TouchButton> VisibleButtons()
+		{
+			EnsureBuilt();
+			return buttons.Where(b => b.Visible()).ToList();
 		}
 
 		void GroupTapped(int group)
@@ -217,23 +295,9 @@ namespace OpenRA.Mods.Common.Widgets
 			world.Selection.Combine(world, sel, TouchInputAdapter.Instance.StickyShift, false);
 		}
 
-		void SelectSameTypeOnScreen()
-		{
-			var classes = world.Selection.Actors
-				.Select(a => a.TraitOrDefault<ISelectable>()?.Class)
-				.Where(c => c != null).Distinct().ToList();
-			if (classes.Count == 0)
-				return;
-
-			var players = SelectionUtils.GetPlayersToIncludeInSelection(world);
-			var sel = SelectionUtils.SelectActorsOnScreen(world, worldRenderer, classes, players).ToList();
-			world.Selection.Combine(world, sel, false, false);
-		}
-
 		Rectangle ButtonRect(int index)
 		{
-			EnsureBuilt();
-			var rb = RenderBounds;
+			var rb = EventBounds;
 			var w = (rb.Width - Gap * (Columns + 1)) / Columns;
 			var col = index % Columns;
 			var row = index / Columns;
@@ -244,20 +308,22 @@ namespace OpenRA.Mods.Common.Widgets
 		{
 			get
 			{
-				EnsureBuilt();
+				// The bar hugs the bottom of its slot and is only as tall as its visible rows.
 				var rb = RenderBounds;
-				var rows = (buttons.Count + Columns - 1) / Columns;
-				return new Rectangle(rb.X, rb.Y, rb.Width, Gap + rows * (ButtonHeight + Gap));
+				var count = VisibleButtons().Count;
+				var rows = (count + Columns - 1) / Columns;
+				var h = Math.Min(rb.Height, Gap + rows * (ButtonHeight + Gap));
+				return new Rectangle(rb.X, rb.Bottom - h, rb.Width, h);
 			}
 		}
 
-		int HitTest(int2 pos)
+		TouchButton HitTest(int2 pos)
 		{
-			EnsureBuilt();
-			for (var i = 0; i < buttons.Count; i++)
+			var vis = VisibleButtons();
+			for (var i = 0; i < vis.Count; i++)
 				if (ButtonRect(i).Contains(pos))
-					return i;
-			return -1;
+					return vis[i];
+			return null;
 		}
 
 		bool failed;
@@ -299,13 +365,13 @@ namespace OpenRA.Mods.Common.Widgets
 					return false;
 
 				var hit = HitTest(mi.Location);
-				if (hit >= 0 && hit == pressed && !buttons[hit].Disabled())
+				if (hit != null && hit == pressed && !hit.Disabled())
 				{
-					buttons[hit].Click();
+					hit.Click();
 					Game.Sound.PlayNotification(world.Map.Rules, world.LocalPlayer, "Sounds", "ClickSound", null);
 				}
 
-				pressed = -1;
+				pressed = null;
 				YieldMouseFocus(mi);
 				return true;
 			}
@@ -331,18 +397,17 @@ namespace OpenRA.Mods.Common.Widgets
 
 		void DrawInner()
 		{
-			EnsureBuilt();
-
 			WidgetUtils.FillRectWithColor(EventBounds, Panel);
 			var font = Game.Renderer.Fonts[Font];
 			var small = Game.Renderer.Fonts[SmallFont];
-			for (var i = 0; i < buttons.Count; i++)
+			var vis = VisibleButtons();
+			for (var i = 0; i < vis.Count; i++)
 			{
-				var b = buttons[i];
+				var b = vis[i];
 				var r = ButtonRect(i);
 				var active = b.Active();
 				var disabled = b.Disabled();
-				var face = active ? ActiveFace : (i == pressed ? FacePressed : Face);
+				var face = active ? ActiveFace : (b == pressed ? FacePressed : Face);
 				var edge = active ? ActiveEdge : (b.Danger ? StopEdge : Edge);
 
 				WidgetUtils.FillRectWithColor(r, edge);

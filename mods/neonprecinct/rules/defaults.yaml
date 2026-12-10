@@ -203,6 +203,7 @@
 		RequiresCondition: global-bounty
 
 ^Vehicle:
+	# np021-bounds
 	Inherits@sprite: ^SpriteActor
 	Inherits@1: ^ExistsInWorld
 	Inherits@bounty: ^GlobalBounty
@@ -217,7 +218,7 @@
 		Locomotor: wheeled
 		TurnSpeed: 20
 	Selectable:
-		Bounds: 1024, 1024
+		Bounds: 1448, 2172, 0, -482
 	Targetable:
 		TargetTypes: GroundActor, Vehicle
 	Targetable@REPAIR:
@@ -294,7 +295,7 @@
 		AlwaysTurnInPlace: true
 		Locomotor: foot
 	Selectable:
-		Bounds: 768, 853, 0, -256
+		Bounds: 905, 1930, 0, -724
 		DecorationBounds: 512, 768, 0, -341
 	Targetable:
 		TargetTypes: GroundActor, Infantry, Disguise

@@ -87,6 +87,7 @@ namespace OpenRA.Mods.Common.Orders
 
 		readonly World world;
 		protected readonly ProductionQueue Queue;
+		public ProductionQueue PlacementQueue => Queue;
 		readonly PlaceBuildingInfo placeBuildingInfo;
 		readonly Viewport viewport;
 		readonly VariantWrapper[] variants;

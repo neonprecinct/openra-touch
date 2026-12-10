@@ -92,9 +92,7 @@ intc:
 		Speed: 164
 		PauseOnCondition: being-captured || blackout
 	RevealsShroud:
-		MinRange: 6c0
 		Range: 10c512
-		RevealGeneratedShroud: False
 	Turreted:
 		TurnSpeed: 40
 		Offset: 0,0,128
@@ -138,9 +136,7 @@ papc:
 		Speed: 128
 		PauseOnCondition: being-captured || blackout
 	RevealsShroud:
-		MinRange: 6c0
 		Range: 7c512
-		RevealGeneratedShroud: False
 	Armament:
 		Weapon: M60mg
 		LocalOffset: 85,0,171
@@ -180,9 +176,7 @@ swat:
 		Speed: 72
 		PauseOnCondition: blackout
 	RevealsShroud:
-		MinRange: 6c0
 		Range: 9c0
-		RevealGeneratedShroud: False
 	Turreted:
 		TurnSpeed: 20
 	Armament:
@@ -225,9 +219,7 @@ rmech:
 		Locomotor: walker
 		PauseOnCondition: blackout
 	RevealsShroud:
-		MinRange: 6c0
 		Range: 9c0
-		RevealGeneratedShroud: False
 	Turreted:
 		TurnSpeed: 20
 	Armament:
@@ -245,6 +237,9 @@ rmech:
 	WithFacingSpriteBody:
 	Voiced:
 		VoiceSet: PoliceVehicleVoice
+	Selectable:
+		# np021-bounds
+		Bounds: 1810, 2655, 0, -603
 
 pdrone:
 	Inherits: ^Helicopter
@@ -264,10 +259,8 @@ pdrone:
 	Health:
 		HP: 12000
 	RevealsShroud:
-		MinRange: 15c0
 		Range: 18c0
 		Type: GroundPosition
-		RevealGeneratedShroud: False
 	Armament@PRIMARY:
 		Weapon: HellfireAA
 		LocalOffset: 0,-213,-85, 0,213,-85
@@ -329,6 +322,8 @@ ptruck:
 	Tooltip:
 		Name: actor-ptruck.name
 	Selectable:
+		# np021-bounds
+		Bounds: 1810, 2655, 0, -603
 		DecorationBounds: 1792, 1792
 	Harvester:
 		Resources: Data
@@ -386,6 +381,8 @@ pmcv:
 	Tooltip:
 		Name: actor-pmcv.name
 	Selectable:
+		# np021-bounds
+		Bounds: 1810, 2655, 0, -603
 		DecorationBounds: 1792, 1792
 	Health:
 		HP: 60000
@@ -541,9 +538,7 @@ bike:
 		PauseOnCondition: being-captured || blackout
 		Locomotor: hover
 	RevealsShroud:
-		MinRange: 6c0
 		Range: 10c512
-		RevealGeneratedShroud: False
 	Turreted:
 		TurnSpeed: 40
 		Offset: 0,0,128
@@ -581,9 +576,7 @@ hcar:
 		Speed: 113
 		PauseOnCondition: blackout
 	RevealsShroud:
-		MinRange: 6c0
 		Range: 7c512
-		RevealGeneratedShroud: False
 	Turreted:
 		TurnSpeed: 28
 	Armament:
@@ -626,9 +619,7 @@ spider:
 		Locomotor: walker
 		PauseOnCondition: blackout
 	RevealsShroud:
-		MinRange: 6c0
 		Range: 9c0
-		RevealGeneratedShroud: False
 	Turreted:
 		TurnSpeed: 20
 	Armament:
@@ -646,6 +637,9 @@ spider:
 	WithFacingSpriteBody:
 	Voiced:
 		VoiceSet: HackerVehicleVoice
+	Selectable:
+		# np021-bounds
+		Bounds: 1810, 2655, 0, -603
 
 gdrone:
 	Inherits: ^Helicopter
@@ -665,10 +659,8 @@ gdrone:
 	Health:
 		HP: 10000
 	RevealsShroud:
-		MinRange: 12c0
 		Range: 15c0
 		Type: GroundPosition
-		RevealGeneratedShroud: False
 	Armament:
 		Weapon: ChainGun
 		LocalOffset: 85,-213,-85, 85,213,-85
@@ -730,6 +722,8 @@ hvan:
 	Tooltip:
 		Name: actor-hvan.name
 	Selectable:
+		# np021-bounds
+		Bounds: 1810, 2655, 0, -603
 		DecorationBounds: 1792, 1792
 	Harvester:
 		Resources: Data
@@ -787,6 +781,8 @@ hmcv:
 	Tooltip:
 		Name: actor-hmcv.name
 	Selectable:
+		# np021-bounds
+		Bounds: 1810, 2655, 0, -603
 		DecorationBounds: 1792, 1792
 	Health:
 		HP: 60000
