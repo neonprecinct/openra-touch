@@ -22,6 +22,9 @@ namespace OpenRA
 
 		public readonly float DefaultScale = 1.0f;
 		public readonly float MaxZoomScale = 2.0f;
+
+		// Neon Precinct: start this much closer than the minimum zoom (pinch can still zoom back out).
+		public readonly float InitialZoomScale = 1.0f;
 		public readonly int MaxZoomWindowHeight = 240;
 		public readonly bool AllowNativeZoom = true;
 

@@ -243,3 +243,7 @@ GameSpeeds:
 			Name: options-game-speed.fastest
 			Timestep: 20
 			OrderLatency: 6
+
+WorldViewportSizes:
+	InitialZoomScale: 1.6
+	MaxZoomScale: 3.0

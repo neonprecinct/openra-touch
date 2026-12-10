@@ -248,7 +248,7 @@ namespace OpenRA.Graphics
 			}
 
 			if (resetCurrentZoom)
-				Zoom = MinZoom;
+				Zoom = (MinZoom * viewportSizes.InitialZoomScale).Clamp(MinZoom, MaxZoom);
 			else
 				Zoom = Zoom.Clamp(MinZoom, MaxZoom);
 

@@ -72,16 +72,20 @@ Templates:
 		Id: 11
 		Images: t_lanex.png
 		Size: 1,1
+		PickAny: True
 		Categories: Road
 		Tiles:
 			0: Road
+			1: Road
 	Template@12:
 		Id: 12
 		Images: t_laney.png
 		Size: 1,1
+		PickAny: True
 		Categories: Road
 		Tiles:
 			0: Road
+			1: Road
 	Template@13:
 		Id: 13
 		Images: t_crossx.png
@@ -96,6 +100,42 @@ Templates:
 		Categories: Road
 		Tiles:
 			0: Road
+	Template@15:
+		Id: 15
+		Images: t_edgen.png
+		Size: 1,1
+		PickAny: True
+		Categories: Road
+		Tiles:
+			0: Road
+			1: Road
+	Template@16:
+		Id: 16
+		Images: t_edges.png
+		Size: 1,1
+		PickAny: True
+		Categories: Road
+		Tiles:
+			0: Road
+			1: Road
+	Template@17:
+		Id: 17
+		Images: t_edgee.png
+		Size: 1,1
+		PickAny: True
+		Categories: Road
+		Tiles:
+			0: Road
+			1: Road
+	Template@18:
+		Id: 18
+		Images: t_edgew.png
+		Size: 1,1
+		PickAny: True
+		Categories: Road
+		Tiles:
+			0: Road
+			1: Road
 	Template@20:
 		Id: 20
 		Images: t_walk.png
@@ -107,6 +147,42 @@ Templates:
 			1: Sidewalk
 			2: Sidewalk
 			3: Sidewalk
+	Template@21:
+		Id: 21
+		Images: t_curbn.png
+		Size: 1,1
+		PickAny: True
+		Categories: Sidewalk
+		Tiles:
+			0: Sidewalk
+			1: Sidewalk
+	Template@22:
+		Id: 22
+		Images: t_curbs.png
+		Size: 1,1
+		PickAny: True
+		Categories: Sidewalk
+		Tiles:
+			0: Sidewalk
+			1: Sidewalk
+	Template@23:
+		Id: 23
+		Images: t_curbe.png
+		Size: 1,1
+		PickAny: True
+		Categories: Sidewalk
+		Tiles:
+			0: Sidewalk
+			1: Sidewalk
+	Template@24:
+		Id: 24
+		Images: t_curbw.png
+		Size: 1,1
+		PickAny: True
+		Categories: Sidewalk
+		Tiles:
+			0: Sidewalk
+			1: Sidewalk
 	Template@30:
 		Id: 30
 		Images: t_water.png
