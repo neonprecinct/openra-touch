@@ -37,6 +37,7 @@ namespace OpenRA.Android
 		{
 			public string Id, Title, Tagline;
 			public Color Accent;
+			public bool BuiltIn; // original content shipped inside the APK: always installed, nothing to download
 		}
 
 		static readonly Game[] Games =
@@ -44,6 +45,7 @@ namespace OpenRA.Android
 			new() { Id = "ra", Title = "Red Alert", Tagline = "Allies vs Soviets", Accent = Color.Rgb(196, 64, 48) },
 			new() { Id = "cnc", Title = "Tiberian Dawn", Tagline = "GDI vs Nod", Accent = Color.Rgb(222, 168, 44) },
 			new() { Id = "d2k", Title = "Dune 2000", Tagline = "Atreides, Harkonnen, Ordos", Accent = Color.Rgb(204, 112, 48) },
+			new() { Id = "neonprecinct", Title = "Neon Precinct", Tagline = "Metro Police vs The Hackers", Accent = Color.Rgb(255, 47, 208), BuiltIn = true },
 		];
 
 		// Charcoal / steel blue / amber. No green.
@@ -140,6 +142,9 @@ namespace OpenRA.Android
 
 		bool IsInstalled(string modId)
 		{
+			if (Games.Any(g => g.Id == modId && g.BuiltIn))
+				return true;
+
 			if (!testFiles.TryGetValue(modId, out var files) || files.Length == 0)
 				return true; // unknown: let the engine decide
 
@@ -216,14 +221,19 @@ namespace OpenRA.Android
 			stripe.SetBackgroundColor(g.Accent);
 			card.AddView(stripe, new LinearLayout.LayoutParams(Dp(96), Dp(8)) { BottomMargin = Dp(18), Gravity = GravityFlags.CenterHorizontal });
 
-			card.AddView(Label(g.Title, 30, Text, true));
+			card.AddView(Label(g.Title, 26, Text, true));
 			var tag = Label(g.Tagline, 15, Dim);
 			tag.SetPadding(0, Dp(6), 0, Dp(20));
 			card.AddView(tag);
 
 			string status;
 			Color statusColor;
-			if (contentMode)
+			if (g.BuiltIn)
+			{
+				status = contentMode ? "Built in. Nothing to download.\nTap to play" : "Tap to play";
+				statusColor = Text;
+			}
+			else if (contentMode)
 			{
 				status = installed ? "Content installed.\nTap to manage or add more." : "Content missing.\nTap to download it.";
 				statusColor = installed ? Dim : Amber;
@@ -239,7 +249,7 @@ namespace OpenRA.Android
 			st.Background = Box(installed ? Color.Rgb(48, 62, 92) : Color.Rgb(86, 58, 14), Color.Transparent, 0, Dp(12));
 			card.AddView(st);
 
-			Pressable(card, () => Launch(contentMode ? g.Id + "-content" : g.Id));
+			Pressable(card, () => Launch(contentMode && !g.BuiltIn ? g.Id + "-content" : g.Id));
 			return card;
 		}
 
@@ -269,7 +279,7 @@ namespace OpenRA.Android
 			Pressable(main, () => { contentMode = !contentMode; Render(); });
 			bottom.AddView(main, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WrapContent, 1f));
 
-			var ver = Label("v" + PackageManager.GetPackageInfo(PackageName, 0).VersionName + "\nOpenRA is free software (GPLv3).\nNo game files are included in this app.", 12, Dim, false, GravityFlags.Right);
+			var ver = Label("v" + PackageManager.GetPackageInfo(PackageName, 0).VersionName + "\nOpenRA is free software (GPLv3).\nNo EA game files are included. Neon Precinct is original and built in.", 12, Dim, false, GravityFlags.Right);
 			bottom.AddView(ver, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WrapContent, 1f) { LeftMargin = Dp(16) });
 			root.AddView(bottom);
 

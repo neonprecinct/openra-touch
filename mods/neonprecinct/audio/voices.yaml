@@ -1,0 +1,38 @@
+PoliceVoice:
+	Voices:
+		Select: p_select1.wav, p_select2.wav
+		Action: p_ack1.wav, p_ack2.wav
+		Die: die1.wav, die2.wav
+
+HackerVoice:
+	Voices:
+		Select: h_select1.wav, h_select2.wav
+		Action: h_ack1.wav, h_ack2.wav
+		Die: die1.wav, die2.wav
+
+EngineerVoice:
+	Voices:
+		Select: e_select.wav
+		Action: e_ack.wav
+		Die: die1.wav
+
+PoliceVehicleVoice:
+	Voices:
+		Select: pv_select.wav
+		Action: pv_ack.wav
+
+HackerVehicleVoice:
+	Voices:
+		Select: hv_select.wav
+		Action: hv_ack.wav
+
+GenericVoice:
+	Voices:
+		Select: p_select1.wav
+		Action: p_ack1.wav
+		Die: die1.wav, die2.wav
+
+VehicleVoice:
+	Voices:
+		Select: pv_select.wav
+		Action: pv_ack.wav

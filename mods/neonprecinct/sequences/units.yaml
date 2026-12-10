@@ -1,0 +1,980 @@
+intc:
+	Defaults:
+		Filename: intc.png
+	idle:
+		Facings: 32
+	turret:
+		Filename: intc-turret.png
+		Facings: 32
+	muzzle:
+		Filename: muzzle.png
+		Length: 3
+	icon:
+		Filename: intc-icon.png
+
+intc.husk:
+	Defaults:
+		Filename: intc.husk.png
+	idle:
+		Facings: 32
+
+papc:
+	Defaults:
+		Filename: papc.png
+	idle:
+		Facings: 32
+	muzzle:
+		Filename: muzzle.png
+		Length: 3
+	icon:
+		Filename: papc-icon.png
+
+papc.husk:
+	Defaults:
+		Filename: papc.husk.png
+	idle:
+		Facings: 32
+
+swat:
+	Defaults:
+		Filename: swat.png
+	idle:
+		Facings: 32
+	turret:
+		Filename: swat-turret.png
+		Facings: 32
+	muzzle:
+		Filename: muzzle.png
+		Length: 3
+	icon:
+		Filename: swat-icon.png
+
+swat.husk:
+	Defaults:
+		Filename: swat.husk.png
+	idle:
+		Facings: 32
+
+rmech:
+	Defaults:
+		Filename: rmech.png
+	idle:
+		Facings: 32
+	turret:
+		Filename: rmech-turret.png
+		Facings: 32
+	muzzle:
+		Filename: muzzle.png
+		Length: 3
+	icon:
+		Filename: rmech-icon.png
+
+rmech.husk:
+	Defaults:
+		Filename: rmech.husk.png
+	idle:
+		Facings: 32
+
+ptruck:
+	Defaults:
+		Filename: ptruck.png
+	idle:
+		Facings: 32
+	muzzle:
+		Filename: muzzle.png
+		Length: 3
+	icon:
+		Filename: ptruck-icon.png
+
+ptruck.husk:
+	Defaults:
+		Filename: ptruck.husk.png
+	idle:
+		Facings: 32
+
+pmcv:
+	Defaults:
+		Filename: pmcv.png
+	idle:
+		Facings: 32
+	muzzle:
+		Filename: muzzle.png
+		Length: 3
+	icon:
+		Filename: pmcv-icon.png
+
+pmcv.husk:
+	Defaults:
+		Filename: pmcv.husk.png
+	idle:
+		Facings: 32
+
+bike:
+	Defaults:
+		Filename: bike.png
+	idle:
+		Facings: 32
+	muzzle:
+		Filename: muzzle.png
+		Length: 3
+	icon:
+		Filename: bike-icon.png
+
+bike.husk:
+	Defaults:
+		Filename: bike.husk.png
+	idle:
+		Facings: 32
+
+hcar:
+	Defaults:
+		Filename: hcar.png
+	idle:
+		Facings: 32
+	turret:
+		Filename: hcar-turret.png
+		Facings: 32
+	muzzle:
+		Filename: muzzle.png
+		Length: 3
+	icon:
+		Filename: hcar-icon.png
+
+hcar.husk:
+	Defaults:
+		Filename: hcar.husk.png
+	idle:
+		Facings: 32
+
+spider:
+	Defaults:
+		Filename: spider.png
+	idle:
+		Facings: 32
+	turret:
+		Filename: spider-turret.png
+		Facings: 32
+	muzzle:
+		Filename: muzzle.png
+		Length: 3
+	icon:
+		Filename: spider-icon.png
+
+spider.husk:
+	Defaults:
+		Filename: spider.husk.png
+	idle:
+		Facings: 32
+
+hvan:
+	Defaults:
+		Filename: hvan.png
+	idle:
+		Facings: 32
+	muzzle:
+		Filename: muzzle.png
+		Length: 3
+	icon:
+		Filename: hvan-icon.png
+
+hvan.husk:
+	Defaults:
+		Filename: hvan.husk.png
+	idle:
+		Facings: 32
+
+hmcv:
+	Defaults:
+		Filename: hmcv.png
+	idle:
+		Facings: 32
+	muzzle:
+		Filename: muzzle.png
+		Length: 3
+	icon:
+		Filename: hmcv-icon.png
+
+hmcv.husk:
+	Defaults:
+		Filename: hmcv.husk.png
+	idle:
+		Facings: 32
+
+pdrone:
+	Defaults:
+		Filename: pdrone.png
+	idle:
+		Facings: 32
+	muzzle:
+		Filename: muzzle.png
+		Length: 3
+	icon:
+		Filename: pdrone-icon.png
+
+gdrone:
+	Defaults:
+		Filename: gdrone.png
+	idle:
+		Facings: 32
+	muzzle:
+		Filename: muzzle.png
+		Length: 3
+	icon:
+		Filename: gdrone-icon.png
+
+riot:
+	Defaults:
+		Filename: riot.png
+	stand:
+		Facings: 8
+	run:
+		Start: 8
+		Length: 4
+		Facings: 8
+		Tick: 100
+	shoot:
+		Start: 40
+		Length: 2
+		Facings: 8
+		Tick: 80
+	die1:
+		Start: 56
+		Length: 6
+		Tick: 90
+	die2:
+		Start: 56
+		Length: 6
+		Tick: 90
+	die3:
+		Start: 62
+		Length: 6
+		Tick: 90
+	die4:
+		Start: 62
+		Length: 6
+		Tick: 90
+	die5:
+		Start: 56
+		Length: 6
+		Tick: 90
+	die6:
+		Start: 62
+		Length: 6
+		Tick: 90
+	die-crushed:
+		Start: 68
+		Length: 1
+		Tick: 1600
+		ZOffset: -511
+	icon:
+		Filename: riot-icon.png
+
+peng:
+	Defaults:
+		Filename: peng.png
+	stand:
+		Facings: 8
+	run:
+		Start: 8
+		Length: 4
+		Facings: 8
+		Tick: 100
+	shoot:
+		Start: 40
+		Length: 2
+		Facings: 8
+		Tick: 80
+	die1:
+		Start: 56
+		Length: 6
+		Tick: 90
+	die2:
+		Start: 56
+		Length: 6
+		Tick: 90
+	die3:
+		Start: 62
+		Length: 6
+		Tick: 90
+	die4:
+		Start: 62
+		Length: 6
+		Tick: 90
+	die5:
+		Start: 56
+		Length: 6
+		Tick: 90
+	die6:
+		Start: 62
+		Length: 6
+		Tick: 90
+	die-crushed:
+		Start: 68
+		Length: 1
+		Tick: 1600
+		ZOffset: -511
+	icon:
+		Filename: peng-icon.png
+
+hkr:
+	Defaults:
+		Filename: hkr.png
+	stand:
+		Facings: 8
+	run:
+		Start: 8
+		Length: 4
+		Facings: 8
+		Tick: 100
+	shoot:
+		Start: 40
+		Length: 2
+		Facings: 8
+		Tick: 80
+	die1:
+		Start: 56
+		Length: 6
+		Tick: 90
+	die2:
+		Start: 56
+		Length: 6
+		Tick: 90
+	die3:
+		Start: 62
+		Length: 6
+		Tick: 90
+	die4:
+		Start: 62
+		Length: 6
+		Tick: 90
+	die5:
+		Start: 56
+		Length: 6
+		Tick: 90
+	die6:
+		Start: 62
+		Length: 6
+		Tick: 90
+	die-crushed:
+		Start: 68
+		Length: 1
+		Tick: 1600
+		ZOffset: -511
+	icon:
+		Filename: hkr-icon.png
+
+cyb:
+	Defaults:
+		Filename: cyb.png
+	stand:
+		Facings: 8
+	run:
+		Start: 8
+		Length: 4
+		Facings: 8
+		Tick: 100
+	shoot:
+		Start: 40
+		Length: 2
+		Facings: 8
+		Tick: 80
+	die1:
+		Start: 56
+		Length: 6
+		Tick: 90
+	die2:
+		Start: 56
+		Length: 6
+		Tick: 90
+	die3:
+		Start: 62
+		Length: 6
+		Tick: 90
+	die4:
+		Start: 62
+		Length: 6
+		Tick: 90
+	die5:
+		Start: 56
+		Length: 6
+		Tick: 90
+	die6:
+		Start: 62
+		Length: 6
+		Tick: 90
+	die-crushed:
+		Start: 68
+		Length: 1
+		Tick: 1600
+		ZOffset: -511
+	icon:
+		Filename: cyb-icon.png
+
+heng:
+	Defaults:
+		Filename: heng.png
+	stand:
+		Facings: 8
+	run:
+		Start: 8
+		Length: 4
+		Facings: 8
+		Tick: 100
+	shoot:
+		Start: 40
+		Length: 2
+		Facings: 8
+		Tick: 80
+	die1:
+		Start: 56
+		Length: 6
+		Tick: 90
+	die2:
+		Start: 56
+		Length: 6
+		Tick: 90
+	die3:
+		Start: 62
+		Length: 6
+		Tick: 90
+	die4:
+		Start: 62
+		Length: 6
+		Tick: 90
+	die5:
+		Start: 56
+		Length: 6
+		Tick: 90
+	die6:
+		Start: 62
+		Length: 6
+		Tick: 90
+	die-crushed:
+		Start: 68
+		Length: 1
+		Tick: 1600
+		ZOffset: -511
+	icon:
+		Filename: heng-icon.png
+
+phq:
+	Defaults:
+		Filename: phq.png
+		Offset: 0,-69
+	idle:
+	damaged-idle:
+		Start: 1
+	make:
+		Start: 2
+		Length: 12
+		Tick: 60
+	icon:
+		Filename: phq-icon.png
+		Offset: 0,0
+
+psub:
+	Defaults:
+		Filename: psub.png
+		Offset: 0,-21
+	idle:
+	damaged-idle:
+		Start: 1
+	make:
+		Start: 2
+		Length: 12
+		Tick: 60
+	icon:
+		Filename: psub-icon.png
+		Offset: 0,0
+
+pdepot:
+	Defaults:
+		Filename: pdepot.png
+		Offset: 0,-28
+	idle:
+	damaged-idle:
+		Start: 1
+	make:
+		Start: 2
+		Length: 12
+		Tick: 60
+	icon:
+		Filename: pdepot-icon.png
+		Offset: 0,0
+
+pbar:
+	Defaults:
+		Filename: pbar.png
+		Offset: 0,-25
+	idle:
+	damaged-idle:
+		Start: 1
+	make:
+		Start: 2
+		Length: 12
+		Tick: 60
+	icon:
+		Filename: pbar-icon.png
+		Offset: 0,0
+
+pmotor:
+	Defaults:
+		Filename: pmotor.png
+		Offset: 0,-22
+	idle:
+	damaged-idle:
+		Start: 1
+	make:
+		Start: 2
+		Length: 12
+		Tick: 60
+	icon:
+		Filename: pmotor-icon.png
+		Offset: 0,0
+
+phpad:
+	Defaults:
+		Filename: phpad.png
+		Offset: 0,-9
+	idle:
+	damaged-idle:
+		Start: 1
+	make:
+		Start: 2
+		Length: 12
+		Tick: 60
+	icon:
+		Filename: phpad-icon.png
+		Offset: 0,0
+
+ptower:
+	Defaults:
+		Filename: ptower.png
+		Offset: 0,-49
+	idle:
+	damaged-idle:
+		Start: 1
+	make:
+		Start: 2
+		Length: 12
+		Tick: 60
+	icon:
+		Filename: ptower-icon.png
+		Offset: 0,0
+
+plab:
+	Defaults:
+		Filename: plab.png
+		Offset: 0,-24
+	idle:
+	damaged-idle:
+		Start: 1
+	make:
+		Start: 2
+		Length: 12
+		Tick: 60
+	icon:
+		Filename: plab-icon.png
+		Offset: 0,0
+
+puplink:
+	Defaults:
+		Filename: puplink.png
+		Offset: 0,-31
+	idle:
+	damaged-idle:
+		Start: 1
+	make:
+		Start: 2
+		Length: 12
+		Tick: 60
+	icon:
+		Filename: puplink-icon.png
+		Offset: 0,0
+
+pturret:
+	Defaults:
+		Filename: pturret.png
+		Offset: 0,-16
+	idle:
+	damaged-idle:
+		Start: 1
+	make:
+		Start: 2
+		Length: 12
+		Tick: 60
+	turret:
+		Filename: pturret-turret.png
+		Facings: 32
+		Offset: 0,0
+	muzzle:
+		Filename: muzzle.png
+		Length: 3
+		Offset: 0,0
+	icon:
+		Filename: pturret-icon.png
+		Offset: 0,0
+
+paa:
+	Defaults:
+		Filename: paa.png
+		Offset: 0,-16
+	idle:
+	damaged-idle:
+		Start: 1
+	make:
+		Start: 2
+		Length: 12
+		Tick: 60
+	turret:
+		Filename: paa-turret.png
+		Facings: 32
+		Offset: 0,0
+	muzzle:
+		Filename: muzzle.png
+		Length: 3
+		Offset: 0,0
+	icon:
+		Filename: paa-icon.png
+		Offset: 0,0
+
+hhq:
+	Defaults:
+		Filename: hhq.png
+		Offset: 0,-72
+	idle:
+	damaged-idle:
+		Start: 1
+	make:
+		Start: 2
+		Length: 12
+		Tick: 60
+	icon:
+		Filename: hhq-icon.png
+		Offset: 0,0
+
+hgen:
+	Defaults:
+		Filename: hgen.png
+		Offset: 0,-21
+	idle:
+	damaged-idle:
+		Start: 1
+	make:
+		Start: 2
+		Length: 12
+		Tick: 60
+	icon:
+		Filename: hgen-icon.png
+		Offset: 0,0
+
+hden:
+	Defaults:
+		Filename: hden.png
+		Offset: 0,-28
+	idle:
+	damaged-idle:
+		Start: 1
+	make:
+		Start: 2
+		Length: 12
+		Tick: 60
+	icon:
+		Filename: hden-icon.png
+		Offset: 0,0
+
+hsafe:
+	Defaults:
+		Filename: hsafe.png
+		Offset: 0,-25
+	idle:
+	damaged-idle:
+		Start: 1
+	make:
+		Start: 2
+		Length: 12
+		Tick: 60
+	icon:
+		Filename: hsafe-icon.png
+		Offset: 0,0
+
+hchop:
+	Defaults:
+		Filename: hchop.png
+		Offset: 0,-22
+	idle:
+	damaged-idle:
+		Start: 1
+	make:
+		Start: 2
+		Length: 12
+		Tick: 60
+	icon:
+		Filename: hchop-icon.png
+		Offset: 0,0
+
+hnest:
+	Defaults:
+		Filename: hnest.png
+		Offset: 0,-9
+	idle:
+	damaged-idle:
+		Start: 1
+	make:
+		Start: 2
+		Length: 12
+		Tick: 60
+	icon:
+		Filename: hnest-icon.png
+		Offset: 0,0
+
+hsig:
+	Defaults:
+		Filename: hsig.png
+		Offset: 0,-50
+	idle:
+	damaged-idle:
+		Start: 1
+	make:
+		Start: 2
+		Length: 12
+		Tick: 60
+	icon:
+		Filename: hsig-icon.png
+		Offset: 0,0
+
+hfarm:
+	Defaults:
+		Filename: hfarm.png
+		Offset: 0,-25
+	idle:
+	damaged-idle:
+		Start: 1
+	make:
+		Start: 2
+		Length: 12
+		Tick: 60
+	icon:
+		Filename: hfarm-icon.png
+		Offset: 0,0
+
+hnode:
+	Defaults:
+		Filename: hnode.png
+		Offset: 0,-31
+	idle:
+	damaged-idle:
+		Start: 1
+	make:
+		Start: 2
+		Length: 12
+		Tick: 60
+	icon:
+		Filename: hnode-icon.png
+		Offset: 0,0
+
+hturret:
+	Defaults:
+		Filename: hturret.png
+		Offset: 0,-16
+	idle:
+	damaged-idle:
+		Start: 1
+	make:
+		Start: 2
+		Length: 12
+		Tick: 60
+	turret:
+		Filename: hturret-turret.png
+		Facings: 32
+		Offset: 0,0
+	muzzle:
+		Filename: muzzle.png
+		Length: 3
+		Offset: 0,0
+	icon:
+		Filename: hturret-icon.png
+		Offset: 0,0
+
+hsam:
+	Defaults:
+		Filename: hsam.png
+		Offset: 0,-16
+	idle:
+	damaged-idle:
+		Start: 1
+	make:
+		Start: 2
+		Length: 12
+		Tick: 60
+	turret:
+		Filename: hsam-turret.png
+		Facings: 32
+		Offset: 0,0
+	muzzle:
+		Filename: muzzle.png
+		Length: 3
+		Offset: 0,0
+	icon:
+		Filename: hsam-icon.png
+		Offset: 0,0
+
+cb11a:
+	Defaults:
+		Filename: cb11a.png
+		Offset: 0,-25
+	idle:
+	damaged-idle:
+		Start: 1
+
+cb11b:
+	Defaults:
+		Filename: cb11b.png
+		Offset: 0,-40
+	idle:
+	damaged-idle:
+		Start: 1
+
+cb11c:
+	Defaults:
+		Filename: cb11c.png
+		Offset: 0,-61
+	idle:
+	damaged-idle:
+		Start: 1
+
+cb21a:
+	Defaults:
+		Filename: cb21a.png
+		Offset: 0,-22
+	idle:
+	damaged-idle:
+		Start: 1
+
+cb21b:
+	Defaults:
+		Filename: cb21b.png
+		Offset: 0,-46
+	idle:
+	damaged-idle:
+		Start: 1
+
+cb12a:
+	Defaults:
+		Filename: cb12a.png
+		Offset: 0,-22
+	idle:
+	damaged-idle:
+		Start: 1
+
+cb12b:
+	Defaults:
+		Filename: cb12b.png
+		Offset: 0,-49
+	idle:
+	damaged-idle:
+		Start: 1
+
+cb22a:
+	Defaults:
+		Filename: cb22a.png
+		Offset: 0,-34
+	idle:
+	damaged-idle:
+		Start: 1
+
+cb22b:
+	Defaults:
+		Filename: cb22b.png
+		Offset: 0,-66
+	idle:
+	damaged-idle:
+		Start: 1
+
+cb22c:
+	Defaults:
+		Filename: cb22c.png
+		Offset: 0,-90
+	idle:
+	damaged-idle:
+		Start: 1
+
+cb22d:
+	Defaults:
+		Filename: cb22d.png
+		Offset: 0,-46
+	idle:
+	damaged-idle:
+		Start: 1
+
+cb32a:
+	Defaults:
+		Filename: cb32a.png
+		Offset: 0,-28
+	idle:
+	damaged-idle:
+		Start: 1
+
+cb32b:
+	Defaults:
+		Filename: cb32b.png
+		Offset: 0,-55
+	idle:
+	damaged-idle:
+		Start: 1
+
+cb32c:
+	Defaults:
+		Filename: cb32c.png
+		Offset: 0,-78
+	idle:
+	damaged-idle:
+		Start: 1
+
+cb23a:
+	Defaults:
+		Filename: cb23a.png
+		Offset: 0,-28
+	idle:
+	damaged-idle:
+		Start: 1
+
+cb23b:
+	Defaults:
+		Filename: cb23b.png
+		Offset: 0,-58
+	idle:
+	damaged-idle:
+		Start: 1
+
+cb23c:
+	Defaults:
+		Filename: cb23c.png
+		Offset: 0,-75
+	idle:
+	damaged-idle:
+		Start: 1
+
+cb33a:
+	Defaults:
+		Filename: cb33a.png
+		Offset: 0,-37
+	idle:
+	damaged-idle:
+		Start: 1
+
+cb33b:
+	Defaults:
+		Filename: cb33b.png
+		Offset: 0,-83
+	idle:
+	damaged-idle:
+		Start: 1
+
+cb33c:
+	Defaults:
+		Filename: cb33c.png
+		Offset: 0,-112
+	idle:
+	damaged-idle:
+		Start: 1

@@ -233,6 +233,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 				case "ra": return "Command & Conquer: Red Alert";
 				case "cnc": return "Command & Conquer: Tiberian Dawn";
 				case "d2k": return "Dune 2000";
+				case "neonprecinct": return "Neon Precinct";
 				case "ts": return "Command & Conquer: Tiberian Sun";
 				default:
 					var title = manifest.Metadata.Title;

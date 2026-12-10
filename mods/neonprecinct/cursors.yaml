@@ -1,0 +1,158 @@
+Cursors:
+	cursors.png: cursor
+		scroll-t:
+			Start: 1
+		scroll-tr:
+			Start: 2
+		scroll-r:
+			Start: 3
+		scroll-br:
+			Start: 4
+		scroll-b:
+			Start: 5
+		scroll-bl:
+			Start: 6
+		scroll-l:
+			Start: 7
+		scroll-tl:
+			Start: 8
+		scroll-t-blocked:
+			Start: 1
+		scroll-tr-blocked:
+			Start: 2
+		scroll-r-blocked:
+			Start: 3
+		scroll-br-blocked:
+			Start: 4
+		scroll-b-blocked:
+			Start: 5
+		scroll-bl-blocked:
+			Start: 6
+		scroll-l-blocked:
+			Start: 7
+		scroll-tl-blocked:
+			Start: 8
+		select:
+			Start: 9
+		default:
+			Start: 0
+			X: -12
+			Y: -12
+		default-minimap:
+			Start: 0
+		generic-blocked:
+			Start: 19
+		generic-blocked-minimap:
+			Start: 19
+		move:
+			Start: 10
+		move-minimap:
+			Start: 10
+		move-rough:
+			Start: 10
+		move-blocked:
+			Start: 19
+		move-blocked-minimap:
+			Start: 19
+		attack:
+			Start: 11
+		attack-minimap:
+			Start: 11
+		attackoutsiderange:
+			Start: 11
+		attackoutsiderange-minimap:
+			Start: 11
+		harvest:
+			Start: 20
+		harvest-minimap:
+			Start: 20
+		enter:
+			Start: 12
+		enter-minimap:
+			Start: 12
+		enter-blocked:
+			Start: 19
+		enter-blocked-minimap:
+			Start: 19
+		c4:
+			Start: 12
+		c4-minimap:
+			Start: 12
+		guard:
+			Start: 21
+		guard-minimap:
+			Start: 21
+		capture:
+			Start: 17
+		capture-minimap:
+			Start: 17
+		heal:
+			Start: 0
+		heal-minimap:
+			Start: 0
+		ability:
+			Start: 20
+		ability-minimap:
+			Start: 20
+		joystick-all:
+			Start: 0
+		joystick-t-blocked:
+			Start: 19
+		joystick-tr-blocked:
+			Start: 19
+		joystick-r-blocked:
+			Start: 19
+		joystick-br-blocked:
+			Start: 19
+		joystick-b-blocked:
+			Start: 19
+		joystick-bl-blocked:
+			Start: 19
+		joystick-l-blocked:
+			Start: 19
+		joystick-tl-blocked:
+			Start: 19
+		deploy:
+			Start: 13
+		deploy-blocked:
+			Start: 19
+		goldwrench:
+			Start: 12
+		goldwrench-blocked:
+			Start: 19
+		nuke:
+			Start: 18
+		chrono-select:
+			Start: 9
+		chrono-target:
+			Start: 20
+		sell:
+			Start: 14
+		sell-blocked:
+			Start: 19
+		repair:
+			Start: 15
+		repair-blocked:
+			Start: 19
+		sell2:
+			Start: 14
+		powerdown-blocked:
+			Start: 19
+		powerdown:
+			Start: 16
+		attackmove:
+			Start: 11
+		attackmove-minimap:
+			Start: 11
+		attackmove-blocked:
+			Start: 19
+		attackmove-blocked-minimap:
+			Start: 19
+		assaultmove:
+			Start: 10
+		assaultmove-minimap:
+			Start: 10
+		assaultmove-blocked:
+			Start: 19
+		assaultmove-blocked-minimap:
+			Start: 19
