@@ -240,5 +240,8 @@ tileset-city = Night City
 
 ## SupportPowerTimerWidget
 support-power-timer = { $player }'s { $support-power }: { $time }
+
+## MainMenu
+label-main-menu-title = NEON PRECINCT
 ''')
 print('rules written:', len(actors), 'actors,', len(wpn), 'weapons')

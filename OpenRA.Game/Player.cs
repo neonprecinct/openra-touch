@@ -238,9 +238,13 @@ namespace OpenRA
 			{
 				var botInfo = botInfos.First(b => b.Type == BotType);
 				var botsOfSameType = World.Players.Where(c => c.BotType == BotType).ToArray();
-				return FluentProvider.GetMessage(EnumeratedBotName,
-					"name", FluentProvider.GetMessage(botInfo.Name),
-					"number", botsOfSameType.IndexOf(this) + 1);
+				var botName = FluentProvider.GetMessage(botInfo.Name);
+				var botNumber = botsOfSameType.IndexOf(this) + 1;
+				if (FluentProvider.TryGetMessage(EnumeratedBotName, out var enumerated, "name", botName, "number", botNumber))
+					return enumerated;
+
+				// Fall back when the plural selector can't be evaluated (e.g. invariant globalization).
+				return botsOfSameType.Length > 1 ? $"{botName} {botNumber}" : botName;
 			}
 
 			return PlayerName;
