@@ -179,7 +179,7 @@ Actors:
 	Actor48: cb23a
 		Owner: Neutral
 		Location: 24,-13
-	Actor49: cb22d
+	Actor49: tx22d
 		Owner: Neutral
 		Location: 24,-10
 	Actor50: cb32c
@@ -269,7 +269,7 @@ Actors:
 	Actor78: cb22b
 		Owner: Neutral
 		Location: 33,2
-	Actor79: cb22b
+	Actor79: tx22b
 		Owner: Neutral
 		Location: 33,9
 	Actor80: cb33b
@@ -1139,7 +1139,7 @@ Actors:
 	Actor368: cb11c
 		Owner: Neutral
 		Location: 61,57
-	Actor369: cb22a
+	Actor369: tx22a
 		Owner: Neutral
 		Location: 62,-58
 	Actor370: cb22d
@@ -1331,7 +1331,7 @@ Actors:
 	Actor432: cb11a
 		Owner: Neutral
 		Location: 81,-57
-	Actor433: cb33a
+	Actor433: tx33a
 		Owner: Neutral
 		Location: 81,-51
 	Actor434: cb11b
@@ -1415,7 +1415,7 @@ Actors:
 	Actor460: cb32c
 		Owner: Neutral
 		Location: 81,35
-	Actor461: cb32a
+	Actor461: tx32a
 		Owner: Neutral
 		Location: 81,37
 	Actor462: cb11b
@@ -1427,7 +1427,7 @@ Actors:
 	Actor464: cb22d
 		Owner: Neutral
 		Location: 81,47
-	Actor465: cb23a
+	Actor465: tx23a
 		Owner: Neutral
 		Location: 81,49
 	Actor466: cb11c
@@ -2234,7 +2234,7 @@ Actors:
 	Actor733: cb11b
 		Owner: Neutral
 		Location: 108,-9
-	Actor734: cb32c
+	Actor734: tx32c
 		Owner: Neutral
 		Location: 108,-1
 	Actor735: cb11b
@@ -2384,7 +2384,7 @@ Actors:
 	Actor783: cb11b
 		Owner: Neutral
 		Location: 117,9
-	Actor784: cb32c
+	Actor784: tx32c
 		Owner: Neutral
 		Location: 117,10
 	Actor785: cb23b
@@ -2564,3 +2564,424 @@ Actors:
 	Actor843: cb11a
 		Owner: Neutral
 		Location: 135,0
+	Lamp894: streetlamp
+		Owner: Neutral
+		Location: 44,28
+	Lamp895: streetlamp
+		Owner: Neutral
+		Location: 46,32
+	Lamp896: streetlamp
+		Owner: Neutral
+		Location: 75,56
+	Lamp897: streetlamp
+		Owner: Neutral
+		Location: 75,28
+	Lamp898: streetlamp
+		Owner: Neutral
+		Location: 62,-16
+	Lamp899: streetlamp
+		Owner: Neutral
+		Location: 124,10
+	Lamp900: streetlamp
+		Owner: Neutral
+		Location: 60,-52
+	Lamp901: streetlamp
+		Owner: Neutral
+		Location: 124,-13
+	Lamp902: streetlamp
+		Owner: Neutral
+		Location: 52,33
+	Lamp903: streetlamp
+		Owner: Neutral
+		Location: 82,-4
+	Lamp904: streetlamp
+		Owner: Neutral
+		Location: 86,16
+	Lamp905: streetlamp
+		Owner: Neutral
+		Location: 61,-8
+	Lamp906: streetlamp
+		Owner: Neutral
+		Location: 112,-23
+	Lamp907: streetlamp
+		Owner: Neutral
+		Location: 56,-12
+	Lamp908: streetlamp
+		Owner: Neutral
+		Location: 20,16
+	Lamp909: streetlamp
+		Owner: Neutral
+		Location: 81,56
+	Lamp910: streetlamp
+		Owner: Neutral
+		Location: 117,-16
+	Lamp911: streetlamp
+		Owner: Neutral
+		Location: 34,4
+	Lamp912: streetlamp
+		Owner: Neutral
+		Location: 80,63
+	Lamp913: streetlamp
+		Owner: Neutral
+		Location: 76,-39
+	Lamp914: streetlamp
+		Owner: Neutral
+		Location: 23,20
+	Lamp915: streetlamp
+		Owner: Neutral
+		Location: 92,-3
+	Lamp916: streetlamp
+		Owner: Neutral
+		Location: 52,-39
+	Lamp917: streetlamp
+		Owner: Neutral
+		Location: 11,-4
+	Lamp918: streetlamp
+		Owner: Neutral
+		Location: 44,12
+	Lamp919: streetlamp
+		Owner: Neutral
+		Location: 68,36
+	Lamp920: streetlamp
+		Owner: Neutral
+		Location: 64,22
+	Lamp921: streetlamp
+		Owner: Neutral
+		Location: 20,9
+	Lamp922: streetlamp
+		Owner: Neutral
+		Location: 81,28
+	Lamp923: streetlamp
+		Owner: Neutral
+		Location: 76,10
+	Lamp924: streetlamp
+		Owner: Neutral
+		Location: 64,-57
+	Lamp925: streetlamp
+		Owner: Neutral
+		Location: 126,-4
+	Lamp926: streetlamp
+		Owner: Neutral
+		Location: 68,-15
+	Lamp927: streetlamp
+		Owner: Neutral
+		Location: 112,14
+	Lamp928: streetlamp
+		Owner: Neutral
+		Location: 40,35
+	Lamp929: streetlamp
+		Owner: Neutral
+		Location: 82,-44
+	Lamp930: streetlamp
+		Owner: Neutral
+		Location: 80,-52
+	Lamp931: streetlamp
+		Owner: Neutral
+		Location: 33,-16
+	Lamp932: streetlamp
+		Owner: Neutral
+		Location: 92,37
+	Lamp933: streetlamp
+		Owner: Neutral
+		Location: 61,52
+	Lamp934: streetlamp
+		Owner: Neutral
+		Location: 37,-32
+	Lamp935: streetlamp
+		Owner: Neutral
+		Location: 105,-16
+	Lamp936: streetlamp
+		Owner: Neutral
+		Location: 100,-20
+	Lamp937: streetlamp
+		Owner: Neutral
+		Location: 32,-26
+	Lamp938: streetlamp
+		Owner: Neutral
+		Location: 46,-44
+	Lamp939: streetlamp
+		Owner: Neutral
+		Location: 69,-8
+	Lamp940: streetlamp
+		Owner: Neutral
+		Location: 92,10
+	Lamp941: streetlamp
+		Owner: Neutral
+		Location: 23,-20
+	Lamp942: streetlamp
+		Owner: Neutral
+		Location: 57,-44
+	Lamp943: streetlamp
+		Owner: Neutral
+		Location: 47,-32
+	Lamp944: streetlamp
+		Owner: Neutral
+		Location: 128,-15
+	Lamp945: streetlamp
+		Owner: Neutral
+		Location: 84,-16
+	Lamp946: streetlamp
+		Owner: Neutral
+		Location: 46,-20
+	Lamp947: streetlamp
+		Owner: Neutral
+		Location: 100,-13
+	Lamp948: streetlamp
+		Owner: Neutral
+		Location: 110,-32
+	Lamp949: streetlamp
+		Owner: Neutral
+		Location: 83,52
+	Lamp950: streetlamp
+		Owner: Neutral
+		Location: 108,-4
+	Lamp951: streetlamp
+		Owner: Neutral
+		Location: 25,-7
+	Lamp952: streetlamp
+		Owner: Neutral
+		Location: 64,48
+	Lamp953: streetlamp
+		Owner: Neutral
+		Location: 52,-48
+	Lamp954: streetlamp
+		Owner: Neutral
+		Location: 88,28
+	Lamp955: streetlamp
+		Owner: Neutral
+		Location: 76,-48
+	Lamp956: streetlamp
+		Owner: Neutral
+		Location: 52,52
+	Lamp957: streetlamp
+		Owner: Neutral
+		Location: 28,-28
+	Lamp958: streetlamp
+		Owner: Neutral
+		Location: 76,-26
+	Lamp959: streetlamp
+		Owner: Neutral
+		Location: 64,15
+	Lamp960: streetlamp
+		Owner: Neutral
+		Location: 134,8
+	Lamp961: streetlamp
+		Owner: Neutral
+		Location: 16,3
+	Lamp962: streetlamp
+		Owner: Neutral
+		Location: 87,-8
+	Lamp963: streetlamp
+		Owner: Neutral
+		Location: 59,8
+	Lamp964: streetlamp
+		Owner: Neutral
+		Location: 96,-44
+	Lamp965: streetlamp
+		Owner: Neutral
+		Location: 92,24
+	Lamp966: streetlamp
+		Owner: Neutral
+		Location: 128,15
+	Lamp967: streetlamp
+		Owner: Neutral
+		Location: 85,-56
+	Lamp968: streetlamp
+		Owner: Neutral
+		Location: 59,20
+	Lamp969: streetlamp
+		Owner: Neutral
+		Location: 125,4
+	Lamp970: streetlamp
+		Owner: Neutral
+		Location: 20,-8
+	Lamp971: streetlamp
+		Owner: Neutral
+		Location: 56,-2
+	Lamp972: streetlamp
+		Owner: Neutral
+		Location: 52,-20
+	Lamp973: streetlamp
+		Owner: Neutral
+		Location: 86,-28
+	Lamp974: streetlamp
+		Owner: Neutral
+		Location: 28,25
+	Lamp975: streetlamp
+		Owner: Neutral
+		Location: 52,2
+	Lamp976: streetlamp
+		Owner: Neutral
+		Location: 56,-32
+	Lamp977: streetlamp
+		Owner: Neutral
+		Location: 44,37
+	Lamp978: streetlamp
+		Owner: Neutral
+		Location: 92,-21
+	Lamp979: streetlamp
+		Owner: Neutral
+		Location: 88,-45
+	Lamp980: streetlamp
+		Owner: Neutral
+		Location: 64,-63
+	Lamp981: streetlamp
+		Owner: Neutral
+		Location: 40,-21
+	Lamp982: streetlamp
+		Owner: Neutral
+		Location: 8,3
+	Lamp983: streetlamp
+		Owner: Neutral
+		Location: 32,28
+	Lamp984: streetlamp
+		Owner: Neutral
+		Location: 109,-20
+	Lamp985: streetlamp
+		Owner: Neutral
+		Location: 120,-20
+	Lamp986: streetlamp
+		Owner: Neutral
+		Location: 76,-4
+	Lamp987: streetlamp
+		Owner: Neutral
+		Location: 76,20
+	Lamp988: streetlamp
+		Owner: Neutral
+		Location: 100,-35
+	Lamp989: streetlamp
+		Owner: Neutral
+		Location: 85,-40
+	Lamp990: streetlamp
+		Owner: Neutral
+		Location: 92,-51
+	Lamp991: streetlamp
+		Owner: Neutral
+		Location: 64,-3
+	Lamp992: streetlamp
+		Owner: Neutral
+		Location: 34,-4
+	Lamp993: streetlamp
+		Owner: Neutral
+		Location: 104,-33
+	Lamp994: streetlamp
+		Owner: Neutral
+		Location: 44,3
+	Lamp995: streetlamp
+		Owner: Neutral
+		Location: 49,-16
+	Lamp996: streetlamp
+		Owner: Neutral
+		Location: 40,-1
+	Lamp997: streetlamp
+		Owner: Neutral
+		Location: 40,-35
+	Lamp998: streetlamp
+		Owner: Neutral
+		Location: 64,40
+	Lamp999: streetlamp
+		Owner: Neutral
+		Location: 52,-28
+	Lamp1000: streetlamp
+		Owner: Neutral
+		Location: 98,-4
+	Lamp1001: streetlamp
+		Owner: Neutral
+		Location: 87,56
+	Lamp1002: streetlamp
+		Owner: Neutral
+		Location: 92,-28
+	Lamp1003: streetlamp
+		Owner: Neutral
+		Location: 29,-5
+	Lamp1004: streetlamp
+		Owner: Neutral
+		Location: 100,12
+	Lamp1005: streetlamp
+		Owner: Neutral
+		Location: 98,44
+	Lamp1006: streetlamp
+		Owner: Neutral
+		Location: 86,32
+	Lamp1007: streetlamp
+		Owner: Neutral
+		Location: 100,20
+	Lamp1008: streetlamp
+		Owner: Neutral
+		Location: 52,22
+	Lamp1009: streetlamp
+		Owner: Neutral
+		Location: 109,28
+	Lamp1010: streetlamp
+		Owner: Neutral
+		Location: 44,-24
+	Lamp1011: streetlamp
+		Owner: Neutral
+		Location: 100,-27
+	Lamp1012: streetlamp
+		Owner: Neutral
+		Location: 104,1
+	Lamp1013: streetlamp
+		Owner: Neutral
+		Location: 87,-52
+	Lamp1014: streetlamp
+		Owner: Neutral
+		Location: 92,-38
+	Lamp1015: streetlamp
+		Owner: Neutral
+		Location: 68,52
+	Lamp1016: streetlamp
+		Owner: Neutral
+		Location: 75,-32
+	Lamp1017: streetlamp
+		Owner: Neutral
+		Location: 88,51
+	Lamp1018: streetlamp
+		Owner: Neutral
+		Location: 40,-11
+	Lamp1019: streetlamp
+		Owner: Neutral
+		Location: 76,-61
+	Lamp1020: streetlamp
+		Owner: Neutral
+		Location: 104,35
+	Lamp1021: streetlamp
+		Owner: Neutral
+		Location: 104,-10
+	Lamp1022: streetlamp
+		Owner: Neutral
+		Location: 80,-59
+	Lamp1023: streetlamp
+		Owner: Neutral
+		Location: 104,-39
+	Lamp1024: streetlamp
+		Owner: Neutral
+		Location: 28,12
+	Lamp1025: streetlamp
+		Owner: Neutral
+		Location: 56,14
+	Lamp1026: streetlamp
+		Owner: Neutral
+		Location: 16,-16
+	Lamp1027: streetlamp
+		Owner: Neutral
+		Location: 39,16
+	Lamp1028: streetlamp
+		Owner: Neutral
+		Location: 117,8
+	Lamp1029: streetlamp
+		Owner: Neutral
+		Location: 85,44
+	Lamp1030: streetlamp
+		Owner: Neutral
+		Location: 68,-35
+	Lamp1031: streetlamp
+		Owner: Neutral
+		Location: 40,10
+	Lamp1032: streetlamp
+		Owner: Neutral
+		Location: 106,8
+	Lamp1033: streetlamp
+		Owner: Neutral
+		Location: 56,39
+# np021

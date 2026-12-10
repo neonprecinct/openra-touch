@@ -169,7 +169,7 @@ namespace OpenRA.Mods.Common.Widgets
 
 			mousePos = WorldRenderer.Viewport.ViewToWorldPx(mi.Location);
 
-			var useClassicMouseStyle = gameSettings.MouseControlStyle == MouseControlStyle.Classic || OperatingSystem.IsAndroid();
+			var useClassicMouseStyle = gameSettings.MouseControlStyle == MouseControlStyle.Classic || TouchInputAdapter.Active;
 			var actionButton = World.OrderGenerator.ActionButton;
 
 			var multiClick = mi.MultiTapCount >= 2;

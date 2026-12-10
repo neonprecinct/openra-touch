@@ -15,6 +15,7 @@ FileSystem: DefaultFileSystem
 		neonprecinct|bits
 		neonprecinct|uibits
 		neonprecinct|audio/sfx
+		neonprecinct|audio/music
 
 MapFolders:
 	neonprecinct|maps: System
@@ -30,6 +31,7 @@ Rules:
 	neonprecinct|rules/units.yaml
 	neonprecinct|rules/husks.yaml
 	neonprecinct|rules/misc.yaml
+	neonprecinct|rules/lighting.yaml
 
 Sequences:
 	neonprecinct|sequences/units.yaml
@@ -127,6 +129,9 @@ Voices:
 Notifications:
 	neonprecinct|audio/notifications.yaml
 
+Music:
+	neonprecinct|audio/music.yaml
+
 Hotkeys:
 	common|hotkeys/game.yaml
 	common|hotkeys/observer.yaml
@@ -197,7 +202,7 @@ DefaultOrderGenerator: UnitOrderGenerator
 
 SupportsMapsFrom: neonprecinct
 
-SoundFormats: Wav
+SoundFormats: Wav, Ogg
 
 SpriteFormats: PngSheet
 
@@ -209,7 +214,7 @@ SpriteSequenceFormat: DefaultSpriteSequence
 
 AssetBrowser:
 	SpriteExtensions: .png
-	AudioExtensions: .wav
+	AudioExtensions: .wav, .ogg
 
 GameSpeeds:
 	DefaultSpeed: default

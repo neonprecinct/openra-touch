@@ -978,3 +978,91 @@ cb33c:
 	idle:
 	damaged-idle:
 		Start: 1
+
+# np021-taxmark
+taxmark:
+	cb22a:
+		Filename: taxmark4.png
+		Length: 8
+		Tick: 120
+		ZOffset: 4
+		Offset: 0,-79
+	cb22b:
+		Filename: taxmark4.png
+		Length: 8
+		Tick: 120
+		ZOffset: 4
+		Offset: 0,-143
+	cb22c:
+		Filename: taxmark4.png
+		Length: 8
+		Tick: 120
+		ZOffset: 4
+		Offset: 0,-190
+	cb22d:
+		Filename: taxmark4.png
+		Length: 8
+		Tick: 120
+		ZOffset: 4
+		Offset: 0,-102
+	cb23a:
+		Filename: taxmark5.png
+		Length: 8
+		Tick: 120
+		ZOffset: 4
+		Offset: 0,-67
+	cb23b:
+		Filename: taxmark5.png
+		Length: 8
+		Tick: 120
+		ZOffset: 4
+		Offset: 0,-126
+	cb23c:
+		Filename: taxmark5.png
+		Length: 8
+		Tick: 120
+		ZOffset: 4
+		Offset: 0,-161
+	cb32a:
+		Filename: taxmark5.png
+		Length: 8
+		Tick: 120
+		ZOffset: 4
+		Offset: 0,-67
+	cb32b:
+		Filename: taxmark5.png
+		Length: 8
+		Tick: 120
+		ZOffset: 4
+		Offset: 0,-120
+	cb32c:
+		Filename: taxmark5.png
+		Length: 8
+		Tick: 120
+		ZOffset: 4
+		Offset: 0,-167
+	cb33a:
+		Filename: taxmark6.png
+		Length: 8
+		Tick: 120
+		ZOffset: 4
+		Offset: 0,-85
+	cb33b:
+		Filename: taxmark6.png
+		Length: 8
+		Tick: 120
+		ZOffset: 4
+		Offset: 0,-176
+	cb33c:
+		Filename: taxmark6.png
+		Length: 8
+		Tick: 120
+		ZOffset: 4
+		Offset: 0,-234
+
+# np021-lamp
+streetlamp:
+	idle:
+		Filename: streetlamp.png
+		Offset: -3,-28
+		ZOffset: 0

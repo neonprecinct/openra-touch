@@ -34,7 +34,7 @@ CAMERA:
 	Immobile:
 		OccupiesSpace: false
 	RevealsShroud:
-		Range: 10c0
+		Range: 15c0
 		Type: CenterPosition
 	BodyOrientation:
 		QuantizedFacings: 1
@@ -217,3 +217,228 @@ cb33c:
 	Building:
 		Footprint: xxx xxx xxx
 		Dimensions: 3,3
+
+# np021-tax
+^TaxBlock:
+	Inherits: ^CityBuilding
+	Inherits@shape: ^1x1Shape
+	-RadarColorFromTerrain:
+	Tooltip:
+		Name: actor-taxblock-name
+		ShowOwnerRow: true
+	Health:
+		HP: 200000
+	Armor:
+		Type: Concrete
+	DamageMultiplier@TOUGH:
+		Modifier: 50
+	Targetable:
+		TargetTypes: GroundActor, Structure
+	ChangesHealth:
+		PercentageStep: 1
+		Delay: 50
+		StartIfBelow: 100
+		DamageCooldown: 375
+	SoundOnDamageTransition:
+		DamagedSounds: expl_small.wav
+		DestroyedSounds: expl_building.wav
+	FireWarheadsOnDeath:
+		Type: Footprint
+		Weapon: BuildingExplode
+		EmptyWeapon: BuildingExplode
+	CaptureManager:
+		BeingCapturedCondition: being-captured
+	Capturable:
+		Types: cityblock
+	CapturableProgressBar:
+	CapturableProgressBlink:
+	CaptureNotification:
+		TextNotification: notification-taxblock-captured
+	GrantConditionOnCombatantOwner:
+		Condition: taxed
+	CashTrickler:
+		RequiresCondition: taxed
+		Interval: 375
+		InitialDelay: 375
+		Amount: 25
+		ShowTicks: true
+		DisplayDuration: 40
+	WithTextDecoration@TAX:
+		Text: $
+		Font: Bold
+		UsePlayerColor: true
+		Position: Top
+		Margin: 0, 4
+		RequiresCondition: taxed
+		ValidRelationships: Ally, Neutral, Enemy
+	MapEditorData:
+		Categories: City
+
+tx22a:
+	Inherits: ^TaxBlock
+	RenderSprites:
+		Image: cb22a
+	Building:
+		Footprint: xx xx
+		Dimensions: 2,2
+	WithIdleOverlay@TAXMARK:
+		Image: taxmark
+		Sequence: cb22a
+		Palette: player
+		IsPlayerPalette: true
+
+tx22b:
+	Inherits: ^TaxBlock
+	RenderSprites:
+		Image: cb22b
+	Building:
+		Footprint: xx xx
+		Dimensions: 2,2
+	WithIdleOverlay@TAXMARK:
+		Image: taxmark
+		Sequence: cb22b
+		Palette: player
+		IsPlayerPalette: true
+
+tx22c:
+	Inherits: ^TaxBlock
+	RenderSprites:
+		Image: cb22c
+	Building:
+		Footprint: xx xx
+		Dimensions: 2,2
+	WithIdleOverlay@TAXMARK:
+		Image: taxmark
+		Sequence: cb22c
+		Palette: player
+		IsPlayerPalette: true
+
+tx22d:
+	Inherits: ^TaxBlock
+	RenderSprites:
+		Image: cb22d
+	Building:
+		Footprint: xx xx
+		Dimensions: 2,2
+	WithIdleOverlay@TAXMARK:
+		Image: taxmark
+		Sequence: cb22d
+		Palette: player
+		IsPlayerPalette: true
+
+tx23a:
+	Inherits: ^TaxBlock
+	RenderSprites:
+		Image: cb23a
+	Building:
+		Footprint: xx xx xx
+		Dimensions: 2,3
+	WithIdleOverlay@TAXMARK:
+		Image: taxmark
+		Sequence: cb23a
+		Palette: player
+		IsPlayerPalette: true
+
+tx23b:
+	Inherits: ^TaxBlock
+	RenderSprites:
+		Image: cb23b
+	Building:
+		Footprint: xx xx xx
+		Dimensions: 2,3
+	WithIdleOverlay@TAXMARK:
+		Image: taxmark
+		Sequence: cb23b
+		Palette: player
+		IsPlayerPalette: true
+
+tx23c:
+	Inherits: ^TaxBlock
+	RenderSprites:
+		Image: cb23c
+	Building:
+		Footprint: xx xx xx
+		Dimensions: 2,3
+	WithIdleOverlay@TAXMARK:
+		Image: taxmark
+		Sequence: cb23c
+		Palette: player
+		IsPlayerPalette: true
+
+tx32a:
+	Inherits: ^TaxBlock
+	RenderSprites:
+		Image: cb32a
+	Building:
+		Footprint: xxx xxx
+		Dimensions: 3,2
+	WithIdleOverlay@TAXMARK:
+		Image: taxmark
+		Sequence: cb32a
+		Palette: player
+		IsPlayerPalette: true
+
+tx32b:
+	Inherits: ^TaxBlock
+	RenderSprites:
+		Image: cb32b
+	Building:
+		Footprint: xxx xxx
+		Dimensions: 3,2
+	WithIdleOverlay@TAXMARK:
+		Image: taxmark
+		Sequence: cb32b
+		Palette: player
+		IsPlayerPalette: true
+
+tx32c:
+	Inherits: ^TaxBlock
+	RenderSprites:
+		Image: cb32c
+	Building:
+		Footprint: xxx xxx
+		Dimensions: 3,2
+	WithIdleOverlay@TAXMARK:
+		Image: taxmark
+		Sequence: cb32c
+		Palette: player
+		IsPlayerPalette: true
+
+tx33a:
+	Inherits: ^TaxBlock
+	RenderSprites:
+		Image: cb33a
+	Building:
+		Footprint: xxx xxx xxx
+		Dimensions: 3,3
+	WithIdleOverlay@TAXMARK:
+		Image: taxmark
+		Sequence: cb33a
+		Palette: player
+		IsPlayerPalette: true
+
+tx33b:
+	Inherits: ^TaxBlock
+	RenderSprites:
+		Image: cb33b
+	Building:
+		Footprint: xxx xxx xxx
+		Dimensions: 3,3
+	WithIdleOverlay@TAXMARK:
+		Image: taxmark
+		Sequence: cb33b
+		Palette: player
+		IsPlayerPalette: true
+
+tx33c:
+	Inherits: ^TaxBlock
+	RenderSprites:
+		Image: cb33c
+	Building:
+		Footprint: xxx xxx xxx
+		Dimensions: 3,3
+	WithIdleOverlay@TAXMARK:
+		Image: taxmark
+		Sequence: cb33c
+		Palette: player
+		IsPlayerPalette: true

@@ -1,0 +1,635 @@
+# np021 lighting for faction buildings and units
+phq:
+	TerrainLightSource@NEON:
+		Range: 3c0
+		Intensity: 0.04
+		RedTint: 0.08
+		GreenTint: 0.14
+		BlueTint: 0.32
+
+psub:
+	TerrainLightSource@NEON:
+		Range: 3c0
+		Intensity: 0.04
+		RedTint: 0.08
+		GreenTint: 0.14
+		BlueTint: 0.32
+
+pdepot:
+	TerrainLightSource@NEON:
+		Range: 3c0
+		Intensity: 0.04
+		RedTint: 0.08
+		GreenTint: 0.14
+		BlueTint: 0.32
+
+pbar:
+	TerrainLightSource@NEON:
+		Range: 3c0
+		Intensity: 0.04
+		RedTint: 0.08
+		GreenTint: 0.14
+		BlueTint: 0.32
+
+pmotor:
+	TerrainLightSource@NEON:
+		Range: 3c0
+		Intensity: 0.04
+		RedTint: 0.08
+		GreenTint: 0.14
+		BlueTint: 0.32
+
+phpad:
+	TerrainLightSource@NEON:
+		Range: 3c0
+		Intensity: 0.04
+		RedTint: 0.08
+		GreenTint: 0.14
+		BlueTint: 0.32
+
+ptower:
+	TerrainLightSource@NEON:
+		Range: 3c0
+		Intensity: 0.04
+		RedTint: 0.08
+		GreenTint: 0.14
+		BlueTint: 0.32
+
+plab:
+	TerrainLightSource@NEON:
+		Range: 3c0
+		Intensity: 0.04
+		RedTint: 0.08
+		GreenTint: 0.14
+		BlueTint: 0.32
+
+puplink:
+	TerrainLightSource@NEON:
+		Range: 3c0
+		Intensity: 0.04
+		RedTint: 0.08
+		GreenTint: 0.14
+		BlueTint: 0.32
+
+pturret:
+	TerrainLightSource@NEON:
+		Range: 3c0
+		Intensity: 0.04
+		RedTint: 0.08
+		GreenTint: 0.14
+		BlueTint: 0.32
+	WithMuzzleLight:
+		Range: 2c512
+		Intensity: 0.3
+
+paa:
+	TerrainLightSource@NEON:
+		Range: 3c0
+		Intensity: 0.04
+		RedTint: 0.08
+		GreenTint: 0.14
+		BlueTint: 0.32
+	WithMuzzleLight:
+		Range: 2c512
+		Intensity: 0.3
+
+hhq:
+	TerrainLightSource@NEON:
+		Range: 3c0
+		Intensity: 0.04
+		RedTint: 0.28
+		GreenTint: 0.05
+		BlueTint: 0.26
+
+hgen:
+	TerrainLightSource@NEON:
+		Range: 3c0
+		Intensity: 0.04
+		RedTint: 0.28
+		GreenTint: 0.05
+		BlueTint: 0.26
+
+hden:
+	TerrainLightSource@NEON:
+		Range: 3c0
+		Intensity: 0.04
+		RedTint: 0.28
+		GreenTint: 0.05
+		BlueTint: 0.26
+
+hsafe:
+	TerrainLightSource@NEON:
+		Range: 3c0
+		Intensity: 0.04
+		RedTint: 0.28
+		GreenTint: 0.05
+		BlueTint: 0.26
+
+hchop:
+	TerrainLightSource@NEON:
+		Range: 3c0
+		Intensity: 0.04
+		RedTint: 0.28
+		GreenTint: 0.05
+		BlueTint: 0.26
+
+hnest:
+	TerrainLightSource@NEON:
+		Range: 3c0
+		Intensity: 0.04
+		RedTint: 0.28
+		GreenTint: 0.05
+		BlueTint: 0.26
+
+hsig:
+	TerrainLightSource@NEON:
+		Range: 3c0
+		Intensity: 0.04
+		RedTint: 0.28
+		GreenTint: 0.05
+		BlueTint: 0.26
+
+hfarm:
+	TerrainLightSource@NEON:
+		Range: 3c0
+		Intensity: 0.04
+		RedTint: 0.28
+		GreenTint: 0.05
+		BlueTint: 0.26
+
+hnode:
+	TerrainLightSource@NEON:
+		Range: 3c0
+		Intensity: 0.04
+		RedTint: 0.28
+		GreenTint: 0.05
+		BlueTint: 0.26
+
+hturret:
+	TerrainLightSource@NEON:
+		Range: 3c0
+		Intensity: 0.04
+		RedTint: 0.28
+		GreenTint: 0.05
+		BlueTint: 0.26
+	WithMuzzleLight:
+		Range: 2c512
+		Intensity: 0.3
+
+hsam:
+	TerrainLightSource@NEON:
+		Range: 3c0
+		Intensity: 0.04
+		RedTint: 0.28
+		GreenTint: 0.05
+		BlueTint: 0.26
+	WithMuzzleLight:
+		Range: 2c512
+		Intensity: 0.3
+
+riot:
+	WithMuzzleLight:
+		Range: 1c512
+		Intensity: 0.18
+
+intc:
+	DynamicTerrainLightSource@HEADLIGHTS:
+		LocalOffset: 1536,0,0
+		Range: 2c0
+		Intensity: 0.05
+		RedTint: 0.22
+		GreenTint: 0.21
+		BlueTint: 0.16
+		UpdateInterval: 3
+	WithMuzzleLight:
+		Range: 2c512
+		Intensity: 0.3
+
+papc:
+	DynamicTerrainLightSource@HEADLIGHTS:
+		LocalOffset: 1536,0,0
+		Range: 2c0
+		Intensity: 0.05
+		RedTint: 0.22
+		GreenTint: 0.21
+		BlueTint: 0.16
+		UpdateInterval: 3
+	WithMuzzleLight:
+		Range: 2c512
+		Intensity: 0.3
+
+swat:
+	DynamicTerrainLightSource@HEADLIGHTS:
+		LocalOffset: 1536,0,0
+		Range: 2c0
+		Intensity: 0.05
+		RedTint: 0.22
+		GreenTint: 0.21
+		BlueTint: 0.16
+		UpdateInterval: 3
+	WithMuzzleLight:
+		Range: 2c512
+		Intensity: 0.3
+
+rmech:
+	DynamicTerrainLightSource@HEADLIGHTS:
+		LocalOffset: 1536,0,0
+		Range: 2c0
+		Intensity: 0.05
+		RedTint: 0.22
+		GreenTint: 0.21
+		BlueTint: 0.16
+		UpdateInterval: 3
+	WithMuzzleLight:
+		Range: 2c512
+		Intensity: 0.3
+
+pdrone:
+	WithMuzzleLight:
+		Range: 2c512
+		Intensity: 0.3
+
+ptruck:
+	DynamicTerrainLightSource@HEADLIGHTS:
+		LocalOffset: 1536,0,0
+		Range: 2c0
+		Intensity: 0.05
+		RedTint: 0.22
+		GreenTint: 0.21
+		BlueTint: 0.16
+		UpdateInterval: 3
+
+pmcv:
+	DynamicTerrainLightSource@HEADLIGHTS:
+		LocalOffset: 1536,0,0
+		Range: 2c0
+		Intensity: 0.05
+		RedTint: 0.22
+		GreenTint: 0.21
+		BlueTint: 0.16
+		UpdateInterval: 3
+
+hkr:
+	WithMuzzleLight:
+		Range: 1c512
+		Intensity: 0.18
+
+cyb:
+	WithMuzzleLight:
+		Range: 1c512
+		Intensity: 0.18
+
+bike:
+	DynamicTerrainLightSource@HEADLIGHTS:
+		LocalOffset: 1536,0,0
+		Range: 2c0
+		Intensity: 0.05
+		RedTint: 0.22
+		GreenTint: 0.21
+		BlueTint: 0.16
+		UpdateInterval: 3
+	WithMuzzleLight:
+		Range: 2c512
+		Intensity: 0.3
+
+hcar:
+	DynamicTerrainLightSource@HEADLIGHTS:
+		LocalOffset: 1536,0,0
+		Range: 2c0
+		Intensity: 0.05
+		RedTint: 0.22
+		GreenTint: 0.21
+		BlueTint: 0.16
+		UpdateInterval: 3
+	WithMuzzleLight:
+		Range: 2c512
+		Intensity: 0.3
+
+spider:
+	DynamicTerrainLightSource@HEADLIGHTS:
+		LocalOffset: 1536,0,0
+		Range: 2c0
+		Intensity: 0.05
+		RedTint: 0.22
+		GreenTint: 0.21
+		BlueTint: 0.16
+		UpdateInterval: 3
+	WithMuzzleLight:
+		Range: 2c512
+		Intensity: 0.3
+
+gdrone:
+	WithMuzzleLight:
+		Range: 2c512
+		Intensity: 0.3
+
+hvan:
+	DynamicTerrainLightSource@HEADLIGHTS:
+		LocalOffset: 1536,0,0
+		Range: 2c0
+		Intensity: 0.05
+		RedTint: 0.22
+		GreenTint: 0.21
+		BlueTint: 0.16
+		UpdateInterval: 3
+
+hmcv:
+	DynamicTerrainLightSource@HEADLIGHTS:
+		LocalOffset: 1536,0,0
+		Range: 2c0
+		Intensity: 0.05
+		RedTint: 0.22
+		GreenTint: 0.21
+		BlueTint: 0.16
+		UpdateInterval: 3
+
+# np021-lights
+cb11a:
+	TerrainLightSource@NEON:
+		Range: 2c512
+		Intensity: 0.04
+		RedTint: 0.36
+		GreenTint: 0.27
+		BlueTint: 0.04
+
+cb11b:
+	DynamicTerrainLightSource@NEON:
+		Range: 2c512
+		Intensity: 0.05
+		RedTint: 0.05
+		GreenTint: 0.30
+		BlueTint: 0.36
+		FlickerInterval: 300
+		FlickerLength: 4
+
+cb11c:
+	TerrainLightSource@NEON:
+		Range: 2c512
+		Intensity: 0.04
+		RedTint: 0.36
+		GreenTint: 0.05
+		BlueTint: 0.30
+
+cb12a:
+	TerrainLightSource@NEON:
+		Range: 3c0
+		Intensity: 0.04
+		RedTint: 0.05
+		GreenTint: 0.30
+		BlueTint: 0.36
+
+cb12b:
+	TerrainLightSource@NEON:
+		Range: 3c0
+		Intensity: 0.04
+		RedTint: 0.36
+		GreenTint: 0.05
+		BlueTint: 0.30
+
+cb21a:
+	TerrainLightSource@NEON:
+		Range: 3c0
+		Intensity: 0.04
+		RedTint: 0.05
+		GreenTint: 0.30
+		BlueTint: 0.36
+
+cb21b:
+	DynamicTerrainLightSource@NEON:
+		Range: 3c0
+		Intensity: 0.05
+		RedTint: 0.36
+		GreenTint: 0.05
+		BlueTint: 0.30
+		FlickerInterval: 300
+		FlickerLength: 4
+
+cb22a:
+	TerrainLightSource@NEON:
+		Range: 3c512
+		Intensity: 0.04
+		RedTint: 0.36
+		GreenTint: 0.05
+		BlueTint: 0.30
+
+tx22a:
+	TerrainLightSource@NEON:
+		Range: 3c512
+		Intensity: 0.04
+		RedTint: 0.36
+		GreenTint: 0.05
+		BlueTint: 0.30
+
+cb22b:
+	TerrainLightSource@NEON:
+		Range: 3c512
+		Intensity: 0.04
+		RedTint: 0.36
+		GreenTint: 0.27
+		BlueTint: 0.04
+
+tx22b:
+	TerrainLightSource@NEON:
+		Range: 3c512
+		Intensity: 0.04
+		RedTint: 0.36
+		GreenTint: 0.27
+		BlueTint: 0.04
+
+cb22c:
+	DynamicTerrainLightSource@NEON:
+		Range: 3c512
+		Intensity: 0.05
+		RedTint: 0.05
+		GreenTint: 0.30
+		BlueTint: 0.36
+		FlickerInterval: 300
+		FlickerLength: 4
+
+tx22c:
+	DynamicTerrainLightSource@NEON:
+		Range: 3c512
+		Intensity: 0.05
+		RedTint: 0.05
+		GreenTint: 0.30
+		BlueTint: 0.36
+		FlickerInterval: 300
+		FlickerLength: 4
+
+cb22d:
+	TerrainLightSource@NEON:
+		Range: 3c512
+		Intensity: 0.04
+		RedTint: 0.36
+		GreenTint: 0.05
+		BlueTint: 0.30
+
+tx22d:
+	TerrainLightSource@NEON:
+		Range: 3c512
+		Intensity: 0.04
+		RedTint: 0.36
+		GreenTint: 0.05
+		BlueTint: 0.30
+
+cb23a:
+	TerrainLightSource@NEON:
+		Range: 4c0
+		Intensity: 0.04
+		RedTint: 0.36
+		GreenTint: 0.27
+		BlueTint: 0.04
+
+tx23a:
+	TerrainLightSource@NEON:
+		Range: 4c0
+		Intensity: 0.04
+		RedTint: 0.36
+		GreenTint: 0.27
+		BlueTint: 0.04
+
+cb23b:
+	TerrainLightSource@NEON:
+		Range: 4c0
+		Intensity: 0.04
+		RedTint: 0.05
+		GreenTint: 0.30
+		BlueTint: 0.36
+
+tx23b:
+	TerrainLightSource@NEON:
+		Range: 4c0
+		Intensity: 0.04
+		RedTint: 0.05
+		GreenTint: 0.30
+		BlueTint: 0.36
+
+cb23c:
+	TerrainLightSource@NEON:
+		Range: 4c0
+		Intensity: 0.04
+		RedTint: 0.36
+		GreenTint: 0.05
+		BlueTint: 0.30
+
+tx23c:
+	TerrainLightSource@NEON:
+		Range: 4c0
+		Intensity: 0.04
+		RedTint: 0.36
+		GreenTint: 0.05
+		BlueTint: 0.30
+
+cb32a:
+	TerrainLightSource@NEON:
+		Range: 4c0
+		Intensity: 0.04
+		RedTint: 0.36
+		GreenTint: 0.27
+		BlueTint: 0.04
+
+tx32a:
+	TerrainLightSource@NEON:
+		Range: 4c0
+		Intensity: 0.04
+		RedTint: 0.36
+		GreenTint: 0.27
+		BlueTint: 0.04
+
+cb32b:
+	TerrainLightSource@NEON:
+		Range: 4c0
+		Intensity: 0.04
+		RedTint: 0.05
+		GreenTint: 0.30
+		BlueTint: 0.36
+
+tx32b:
+	TerrainLightSource@NEON:
+		Range: 4c0
+		Intensity: 0.04
+		RedTint: 0.05
+		GreenTint: 0.30
+		BlueTint: 0.36
+
+cb32c:
+	TerrainLightSource@NEON:
+		Range: 4c0
+		Intensity: 0.04
+		RedTint: 0.36
+		GreenTint: 0.05
+		BlueTint: 0.30
+
+tx32c:
+	TerrainLightSource@NEON:
+		Range: 4c0
+		Intensity: 0.04
+		RedTint: 0.36
+		GreenTint: 0.05
+		BlueTint: 0.30
+
+cb33a:
+	TerrainLightSource@NEON:
+		Range: 4c512
+		Intensity: 0.04
+		RedTint: 0.05
+		GreenTint: 0.30
+		BlueTint: 0.36
+
+tx33a:
+	TerrainLightSource@NEON:
+		Range: 4c512
+		Intensity: 0.04
+		RedTint: 0.05
+		GreenTint: 0.30
+		BlueTint: 0.36
+
+cb33b:
+	TerrainLightSource@NEON:
+		Range: 4c512
+		Intensity: 0.04
+		RedTint: 0.36
+		GreenTint: 0.05
+		BlueTint: 0.30
+
+tx33b:
+	TerrainLightSource@NEON:
+		Range: 4c512
+		Intensity: 0.04
+		RedTint: 0.36
+		GreenTint: 0.05
+		BlueTint: 0.30
+
+cb33c:
+	TerrainLightSource@NEON:
+		Range: 4c512
+		Intensity: 0.04
+		RedTint: 0.36
+		GreenTint: 0.27
+		BlueTint: 0.04
+
+tx33c:
+	TerrainLightSource@NEON:
+		Range: 4c512
+		Intensity: 0.04
+		RedTint: 0.36
+		GreenTint: 0.27
+		BlueTint: 0.04
+
+streetlamp:
+	RenderSprites:
+	WithSpriteBody:
+	BodyOrientation:
+		QuantizedFacings: 1
+	HiddenUnderShroud:
+		Type: CenterPosition
+	Immobile:
+		OccupiesSpace: false
+	TerrainLightSource:
+		Range: 2c768
+		Intensity: 0.06
+		RedTint: 0.34
+		GreenTint: 0.21
+		BlueTint: 0.06
+	MapEditorData:
+		Categories: City

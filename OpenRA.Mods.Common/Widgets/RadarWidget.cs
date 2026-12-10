@@ -15,6 +15,7 @@ using System.Linq;
 using System.Numerics;
 using System.Runtime.InteropServices;
 using OpenRA.Graphics;
+using OpenRA.Mods.Common.Orders;
 using OpenRA.Mods.Common.Traits;
 using OpenRA.Primitives;
 using OpenRA.Traits;
@@ -332,7 +333,12 @@ namespace OpenRA.Mods.Common.Widgets
 				return true;
 
 			var worldCoords = MinimapPixelToWorldCoords(mi.Location);
-			if ((mi.Event == MouseInputEvent.Down && mi.Button != world.OrderGenerator.ActionButton) ||
+
+			// Touch: a tap or drag on the minimap always moves the camera (the classic-style action button is the same
+			// left "finger" button, so without this a tap was sent to the world as a click and the camera never moved).
+			// Targeting modes (support powers, A-move etc.) still receive the tap as a world click.
+			var touchMove = TouchInputAdapter.Active && mi.Button == MouseButton.Left && world.OrderGenerator is UnitOrderGenerator;
+			if ((mi.Event == MouseInputEvent.Down && (mi.Button != world.OrderGenerator.ActionButton || touchMove)) ||
 				(mi.Event == MouseInputEvent.Move && isMinimapMoving && mi.Button == minimapMoveButton))
 			{
 				worldRenderer.Viewport.Center(worldCoords);

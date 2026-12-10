@@ -16,8 +16,8 @@ phq:
 	Armor:
 		Type: Wood
 	RevealsShroud:
-		MinRange: 4c0
-		Range: 5c0
+		MinRange: 6c0
+		Range: 7c512
 		RevealGeneratedShroud: False
 	Production:
 		Produces: Building, Defense
@@ -26,9 +26,6 @@ phq:
 		Cost: 2000
 	Tooltip:
 		Name: actor-phq.name
-	SpawnActorsOnSell:
-		ActorTypes: e1,e1,e1,tecn,tecn2
-		GuaranteedActorTypes: e1, e6
 	BaseBuilding:
 	Transforms:
 		RequiresCondition: factundeploy
@@ -98,7 +95,7 @@ psub:
 	Armor:
 		Type: Wood
 	RevealsShroud:
-		Range: 4c0
+		Range: 6c0
 	Power:
 		Amount: 100
 	Targetable:
@@ -135,8 +132,8 @@ pdepot:
 	Armor:
 		Type: Wood
 	RevealsShroud:
-		MinRange: 4c0
-		Range: 5c0
+		MinRange: 6c0
+		Range: 7c512
 		RevealGeneratedShroud: False
 	Refinery:
 	DockHost:
@@ -192,8 +189,8 @@ pbar:
 	Armor:
 		Type: Wood
 	RevealsShroud:
-		MinRange: 4c0
-		Range: 5c0
+		MinRange: 6c0
+		Range: 7c512
 		RevealGeneratedShroud: False
 	RallyPoint:
 		ForceSetType: Infantry
@@ -248,8 +245,8 @@ pmotor:
 	Armor:
 		Type: Wood
 	RevealsShroud:
-		MinRange: 4c0
-		Range: 5c0
+		MinRange: 6c0
+		Range: 7c512
 		RevealGeneratedShroud: False
 	RallyPoint:
 		ForceSetType: Vehicle
@@ -301,8 +298,8 @@ phpad:
 	Armor:
 		Type: Wood
 	RevealsShroud:
-		MinRange: 4c0
-		Range: 5c0
+		MinRange: 6c0
+		Range: 7c512
 		RevealGeneratedShroud: False
 	Exit@1:
 		RequiresCondition: !being-captured
@@ -353,12 +350,12 @@ ptower:
 	Armor:
 		Type: Wood
 	RevealsShroud:
-		MinRange: 6c0
-		Range: 10c0
+		MinRange: 9c0
+		Range: 15c0
 		RequiresCondition: !disabled
 		RevealGeneratedShroud: False
 	RevealsShroud@Offline:
-		Range: 5c0
+		Range: 7c512
 		RequiresCondition: disabled
 	ProvidesRadar:
 		RequiresCondition: !disabled
@@ -392,8 +389,8 @@ plab:
 	Armor:
 		Type: Wood
 	RevealsShroud:
-		MinRange: 4c0
-		Range: 5c0
+		MinRange: 6c0
+		Range: 7c512
 		RevealGeneratedShroud: False
 	Targetable:
 		TargetTypes: GroundActor, C4, DetonateAttack, Structure, SpyInfiltrate
@@ -430,12 +427,12 @@ puplink:
 	Armor:
 		Type: Wood
 	RevealsShroud:
-		MinRange: 5c0
-		Range: 6c0
+		MinRange: 7c512
+		Range: 9c0
 		RequiresCondition: !disabled
 		RevealGeneratedShroud: False
 	RevealsShroud@Offline:
-		Range: 5c0
+		Range: 7c512
 		RequiresCondition: disabled
 	NukePower:
 		PauseOnCondition: disabled
@@ -500,8 +497,8 @@ pturret:
 	Armor:
 		Type: Heavy
 	RevealsShroud:
-		MinRange: 5c0
-		Range: 6c512
+		MinRange: 7c512
+		Range: 9c768
 		RevealGeneratedShroud: False
 	Turreted:
 		TurnSpeed: 48
@@ -544,8 +541,8 @@ paa:
 	Armor:
 		Type: Heavy
 	RevealsShroud:
-		MinRange: 5c0
-		Range: 6c0
+		MinRange: 7c512
+		Range: 12c512
 		RevealGeneratedShroud: False
 	Turreted:
 		TurnSpeed: 60
@@ -585,8 +582,8 @@ hhq:
 	Armor:
 		Type: Wood
 	RevealsShroud:
-		MinRange: 4c0
-		Range: 5c0
+		MinRange: 6c0
+		Range: 7c512
 		RevealGeneratedShroud: False
 	Production:
 		Produces: Building, Defense
@@ -595,9 +592,6 @@ hhq:
 		Cost: 2000
 	Tooltip:
 		Name: actor-hhq.name
-	SpawnActorsOnSell:
-		ActorTypes: e1,e1,e1,tecn,tecn2
-		GuaranteedActorTypes: e1, e6
 	BaseBuilding:
 	Transforms:
 		RequiresCondition: factundeploy
@@ -667,7 +661,7 @@ hgen:
 	Armor:
 		Type: Wood
 	RevealsShroud:
-		Range: 4c0
+		Range: 6c0
 	Power:
 		Amount: 100
 	Targetable:
@@ -704,8 +698,8 @@ hden:
 	Armor:
 		Type: Wood
 	RevealsShroud:
-		MinRange: 4c0
-		Range: 5c0
+		MinRange: 6c0
+		Range: 7c512
 		RevealGeneratedShroud: False
 	Refinery:
 	DockHost:
@@ -761,8 +755,8 @@ hsafe:
 	Armor:
 		Type: Wood
 	RevealsShroud:
-		MinRange: 4c0
-		Range: 5c0
+		MinRange: 6c0
+		Range: 7c512
 		RevealGeneratedShroud: False
 	RallyPoint:
 		ForceSetType: Infantry
@@ -817,8 +811,8 @@ hchop:
 	Armor:
 		Type: Wood
 	RevealsShroud:
-		MinRange: 4c0
-		Range: 5c0
+		MinRange: 6c0
+		Range: 7c512
 		RevealGeneratedShroud: False
 	RallyPoint:
 		ForceSetType: Vehicle
@@ -870,8 +864,8 @@ hnest:
 	Armor:
 		Type: Wood
 	RevealsShroud:
-		MinRange: 4c0
-		Range: 5c0
+		MinRange: 6c0
+		Range: 7c512
 		RevealGeneratedShroud: False
 	Exit@1:
 		RequiresCondition: !being-captured
@@ -922,12 +916,12 @@ hsig:
 	Armor:
 		Type: Wood
 	RevealsShroud:
-		MinRange: 6c0
-		Range: 10c0
+		MinRange: 9c0
+		Range: 15c0
 		RequiresCondition: !disabled
 		RevealGeneratedShroud: False
 	RevealsShroud@Offline:
-		Range: 5c0
+		Range: 7c512
 		RequiresCondition: disabled
 	ProvidesRadar:
 		RequiresCondition: !disabled
@@ -960,8 +954,8 @@ hfarm:
 	Armor:
 		Type: Wood
 	RevealsShroud:
-		MinRange: 4c0
-		Range: 5c0
+		MinRange: 6c0
+		Range: 7c512
 		RevealGeneratedShroud: False
 	Power:
 		Amount: -100
@@ -996,12 +990,12 @@ hnode:
 	Armor:
 		Type: Wood
 	RevealsShroud:
-		MinRange: 5c0
-		Range: 6c0
+		MinRange: 7c512
+		Range: 9c0
 		RequiresCondition: !disabled
 		RevealGeneratedShroud: False
 	RevealsShroud@Offline:
-		Range: 5c0
+		Range: 7c512
 		RequiresCondition: disabled
 	NukePower:
 		PauseOnCondition: disabled
@@ -1066,8 +1060,8 @@ hturret:
 	Armor:
 		Type: Heavy
 	RevealsShroud:
-		MinRange: 5c0
-		Range: 6c512
+		MinRange: 7c512
+		Range: 9c768
 		RevealGeneratedShroud: False
 	Turreted:
 		TurnSpeed: 48
@@ -1112,8 +1106,8 @@ hsam:
 	Armor:
 		Type: Heavy
 	RevealsShroud:
-		MinRange: 5c0
-		Range: 8c0
+		MinRange: 7c512
+		Range: 12c0
 		RevealGeneratedShroud: False
 	Turreted:
 		TurnSpeed: 120

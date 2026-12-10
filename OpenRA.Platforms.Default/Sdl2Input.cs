@@ -117,7 +117,7 @@ namespace OpenRA.Platforms.Default
 					case SDL.SDL_EventType.SDL_MOUSEBUTTONDOWN:
 					case SDL.SDL_EventType.SDL_MOUSEBUTTONUP:
 					{
-						if (OperatingSystem.IsAndroid())
+						if (TouchInputAdapter.Active)
 						{
 							// Ignore fake mouse events synthesized by SDL2 from touch input
 							if (e.button.which == SDL.SDL_TOUCH_MOUSEID)
@@ -203,7 +203,7 @@ namespace OpenRA.Platforms.Default
 
 					case SDL.SDL_EventType.SDL_MOUSEMOTION:
 					{
-						if (OperatingSystem.IsAndroid())
+						if (TouchInputAdapter.Active)
 						{
 							if (e.motion.which == SDL.SDL_TOUCH_MOUSEID)
 								break;
@@ -318,7 +318,7 @@ namespace OpenRA.Platforms.Default
 				}
 			}
 
-			if (OperatingSystem.IsAndroid())
+			if (TouchInputAdapter.Active)
 				touchAdapter.PumpInputs(inputHandler);
 
 			if (pendingMotion != null)

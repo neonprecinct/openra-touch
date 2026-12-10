@@ -6,6 +6,7 @@
 	Selection:
 	ControlGroups:
 	MusicPlaylist:
+		AllowMuteBackgroundMusic: true
 	TerrainGeometryOverlay:
 	DebugVisualizations:
 	Locomotor@FOOT:
@@ -112,6 +113,9 @@
 				Name: resource-data
 
 World:
+	TerrainLighting:
+		Intensity: 1
+		BinSize: 4
 	Inherits: ^BaseWorld
 	ChatCommands:
 	DevCommands:

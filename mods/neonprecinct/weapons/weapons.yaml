@@ -30,6 +30,10 @@
 		ImpactSounds: expl_small.wav
 		ValidTargets: Water, Underwater
 		InvalidTargets: Bridge
+	Warhead@Light: LightFlash
+		Range: 2c512
+		Intensity: 0.3
+		Duration: 10
 
 25mm:
 	Inherits: ^Cannon
@@ -52,6 +56,10 @@
 		-ImpactSounds:
 	Warhead@4EffWater: CreateEffect
 		-ImpactSounds:
+	Warhead@Light: LightFlash
+		Range: 2c512
+		Intensity: 0.3
+		Duration: 10
 
 90mm:
 	Inherits: ^Cannon
@@ -103,6 +111,10 @@ TurretGun:
 		ImpactSounds: expl_small.wav
 		ValidTargets: Water, Underwater
 		InvalidTargets: Bridge
+	Warhead@Light: LightFlash
+		Range: 2c512
+		Intensity: 0.3
+		Duration: 10
 
 UnitExplode:
 	Inherits: ^Explosion
@@ -113,6 +125,10 @@ UnitExplodeHeli:
 	Inherits: UnitExplode
 	Warhead@2Eff: CreateEffect
 		Explosions: napalm
+	Warhead@Light: LightFlash
+		Range: 4c0
+		Intensity: 0.45
+		Duration: 16
 
 UnitExplodeSmall:
 	Inherits: ^Explosion
@@ -121,6 +137,10 @@ UnitExplodeSmall:
 	Warhead@2Eff: CreateEffect
 		Explosions: large_explosion
 		ImpactSounds: expl_large.wav
+	Warhead@Light: LightFlash
+		Range: 4c0
+		Intensity: 0.45
+		Duration: 16
 
 BuildingExplode:
 	ValidTargets: Ground, Water, GroundActor, WaterActor
@@ -130,11 +150,19 @@ BuildingExplode:
 		SmudgeType: Crater
 		ValidTargets: GroundActor
 		InvalidTargets: Wall
+	Warhead@Light: LightFlash
+		Range: 4c0
+		Intensity: 0.45
+		Duration: 16
 
 SmallBuildingExplode:
 	Inherits: BuildingExplode
 	Warhead@2Eff: CreateEffect
 		Explosions: building, building_napalm, large_explosion, self_destruct
+	Warhead@Light: LightFlash
+		Range: 4c0
+		Intensity: 0.45
+		Duration: 16
 
 OreExplosion:
 	ValidTargets: Ground, Water, GroundActor, WaterActor
@@ -155,6 +183,10 @@ OreExplosion:
 		Explosions: med_explosion
 		ImpactSounds: expl_large.wav
 		ImpactActors: false
+	Warhead@Light: LightFlash
+		Range: 2c512
+		Intensity: 0.3
+		Duration: 10
 
 ^AntiGroundMissile:
 	ReloadDelay: 50
@@ -195,6 +227,10 @@ OreExplosion:
 		ImpactSounds: expl_small.wav
 		ValidTargets: Water, Underwater
 		InvalidTargets: Bridge
+	Warhead@Light: LightFlash
+		Range: 2c512
+		Intensity: 0.3
+		Duration: 10
 
 ^AntiAirMissile:
 	Inherits: ^AntiGroundMissile
@@ -205,6 +241,10 @@ OreExplosion:
 			Light: 100
 	Warhead@3Eff: CreateEffect
 		ImpactActors: false
+	Warhead@Light: LightFlash
+		Range: 2c512
+		Intensity: 0.3
+		Duration: 10
 
 Dragon:
 	Inherits: ^AntiGroundMissile
@@ -246,6 +286,10 @@ HellfireAA:
 		Damage: 3000
 	Warhead@3Eff: CreateEffect
 		Explosions: med_explosion_air
+	Warhead@Light: LightFlash
+		Range: 2c512
+		Intensity: 0.3
+		Duration: 10
 
 Nike:
 	Inherits: ^AntiAirMissile
@@ -264,6 +308,10 @@ Nike:
 	Warhead@3Eff: CreateEffect
 		Explosions: med_explosion_air
 		ImpactSounds: expl_large.wav
+	Warhead@Light: LightFlash
+		Range: 2c512
+		Intensity: 0.3
+		Duration: 10
 
 RedEye:
 	Inherits: Nike
@@ -290,6 +338,10 @@ RedEye:
 	Warhead@2Eff: CreateEffect
 		Explosions: small_explosion_air
 		ValidTargets: Air, Ground, Water, Trees
+	Warhead@Light: LightFlash
+		Range: 2c512
+		Intensity: 0.3
+		Duration: 10
 
 ZSU-23:
 	Inherits: ^AACannon
@@ -323,6 +375,10 @@ ZSU-23:
 		Explosions: water_piffs
 		ValidTargets: Water, Underwater
 		InvalidTargets: Bridge
+	Warhead@Light: LightFlash
+		Range: 2c512
+		Intensity: 0.3
+		Duration: 10
 
 ^LightMG:
 	Inherits: ^HeavyMG
@@ -341,6 +397,10 @@ ZSU-23:
 	Warhead@3EffWater: CreateEffect
 		Explosions: water_piff
 		Inaccuracy: 171
+	Warhead@Light: LightFlash
+		Range: 2c512
+		Intensity: 0.3
+		Duration: 10
 
 ChainGun:
 	Inherits: ^HeavyMG
@@ -385,6 +445,10 @@ M1Carbine:
 		InvalidTargets: Bridge
 		Explosions: water_piff
 		Inaccuracy: 171
+	Warhead@Light: LightFlash
+		Range: 2c512
+		Intensity: 0.3
+		Duration: 10
 
 M60mg:
 	Inherits: ^LightMG
@@ -399,6 +463,10 @@ M60mg:
 		Inaccuracy: 213
 	Warhead@3EffWater: CreateEffect
 		Inaccuracy: 213
+	Warhead@Light: LightFlash
+		Range: 2c512
+		Intensity: 0.3
+		Duration: 10
 
 OrbitalStrike:
 	ValidTargets: Ground, Water, GroundActor, WaterActor, Underwater, AirborneActor, Trees
@@ -507,6 +575,13 @@ OrbitalStrike:
 		Duration: 20
 		FlashType: Nuke
 	Report: orbital_lock.wav
+	Warhead@Light: LightFlash
+		Range: 12c0
+		Intensity: 0.9
+		RedTint: 0.5
+		GreenTint: 0.6
+		BlueTint: 0.9
+		Duration: 75
 
 BlackoutVirus:
 	ValidTargets: Ground, Water, GroundActor, WaterActor, Underwater, AirborneActor, Trees
@@ -626,3 +701,10 @@ BlackoutVirus:
 		Delay: 10
 		ImpactActors: false
 		ValidTargets: Ground, Water, Air
+	Warhead@Light: LightFlash
+		Range: 10c0
+		Intensity: 0.6
+		RedTint: 0.6
+		GreenTint: 0.1
+		BlueTint: 0.6
+		Duration: 60

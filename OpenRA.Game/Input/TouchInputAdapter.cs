@@ -21,6 +21,9 @@ namespace OpenRA
 
 		public static TouchInputAdapter Instance { get; } = new();
 
+		/// <summary>True on Android, or on desktop when OPENRA_TOUCH_EMULATION=1 (left mouse acts as a finger; used for testing).</summary>
+		public static bool Active { get; } = OperatingSystem.IsAndroid() || Environment.GetEnvironmentVariable("OPENRA_TOUCH_EMULATION") == "1";
+
 		readonly Func<int2, bool> isUIInteraction;
 
 		public TouchInputAdapter(Func<int2, bool> isUIInteraction = null)

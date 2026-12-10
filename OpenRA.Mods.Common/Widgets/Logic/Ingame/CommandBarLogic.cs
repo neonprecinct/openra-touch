@@ -304,7 +304,7 @@ namespace OpenRA.Mods.Common.Widgets
 					var elapsed = Game.RunTime - mouseDownTime;
 					var groupActors = world.ControlGroups.GetActorsInControlGroup(groupIndex).ToList();
 
-					if (elapsed >= 450 && !OperatingSystem.IsAndroid()) // OpenRA Touch: no long-press on Android
+					if (elapsed >= 450 && !TouchInputAdapter.Active) // OpenRA Touch: no long-press on Android
 					{
 						// Long press: assign selection or clear group
 						if (world.Selection.Actors.Count > 0)

@@ -1,6 +1,6 @@
 ## Metadata
 mod-title = Neon Precinct
-mod-windowtitle = OpenRA - Neon Precinct
+mod-windowtitle = Neon Precinct
 
 ## LogoStripeLoadScreen
 notification-orbital-charging = Orbital uplink charging.
@@ -23,3 +23,9 @@ support-power-timer = { $player }'s { $support-power }: { $time }
 
 ## MainMenu
 label-main-menu-title = NEON PRECINCT
+
+## Tax blocks
+actor-taxblock-name = Tax Block
+notification-taxblock-captured = City block captured. Tax revenue incoming.
+
+actor-streetlamp-name = Street lamp

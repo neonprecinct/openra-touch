@@ -317,7 +317,7 @@ namespace OpenRA.Mods.Common.Widgets
 
 			var gs = Game.Settings.Game;
 			var scrollButton = gs.MouseControlStyle == MouseControlStyle.Classic ^ gs.UseAlternateScrollButton ? MouseButton.Right : MouseButton.Middle;
-			var isTouchPan = OperatingSystem.IsAndroid() && mi.Button.HasFlag(MouseButton.Middle);
+			var isTouchPan = TouchInputAdapter.Active && mi.Button.HasFlag(MouseButton.Middle);
 			var scrollType = isTouchPan
 				? (gs.MouseScroll == MouseScrollType.Inverted ? MouseScrollType.Inverted : MouseScrollType.Standard)
 				: (mi.Button.HasFlag(scrollButton) ? gs.MouseScroll : MouseScrollType.Disabled);
