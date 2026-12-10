@@ -63,6 +63,18 @@ namespace OpenRA.Mods.Common.Widgets
 		{
 			this.world = world;
 			this.worldRenderer = worldRenderer;
+		}
+
+		bool built;
+
+		// Built lazily on first use so we can see which order buttons this mod's chrome really has
+		// (Red Alert, Tiberian Dawn and Dune 2000 all differ a little). Missing ones are simply left out.
+		void EnsureBuilt()
+		{
+			if (built || Ui.Root == null)
+				return;
+
+			built = true;
 			var touch = TouchInputAdapter.Instance;
 
 			AddProxy("A-MOVE", "ATTACK_MOVE");
@@ -114,10 +126,42 @@ namespace OpenRA.Mods.Common.Widgets
 					Disabled = () => world.ControlGroups == null || (!assignGroupMode && !world.ControlGroups.GetActorsInControlGroup(group).Any())
 				});
 			}
+
+			// Stances (the small stance bar is hidden on touch)
+			AddProxy("AGGRO", "STANCE_ATTACKANYTHING");
+			AddProxy("DEFEND", "STANCE_DEFEND");
+			AddProxy("RETURN", "STANCE_RETURNFIRE");
+			AddProxy("HOLD", "STANCE_HOLDFIRE");
+
+			// Sidebar actions as finger-sized buttons (only the ones this mod has).
+			AddProxy("SELL", "SELL_BUTTON");
+			AddProxy("REPAIR", "REPAIR_BUTTON");
+			AddProxy("POWER", "POWER_BUTTON");
+			// Back to the game picker. Needs two taps (first arms it for 3 s) so a stray tap can't end a match.
+			var gamesArmedUntil = 0L;
+			var games = new TouchButton { Label = "GAMES" };
+			games.Click = () =>
+			{
+				var now = Game.RunTime;
+				if (now < gamesArmedUntil)
+					Game.ExitToPickerOrQuit();
+				else
+					gamesArmedUntil = now + 3000;
+			};
+			games.Active = () =>
+			{
+				var armed = Game.RunTime < gamesArmedUntil;
+				games.Label = armed ? "SURE?" : "GAMES";
+				return armed;
+			};
+			buttons.Add(games);
 		}
 
 		void AddProxy(string label, string id, bool danger = false)
 		{
+			if (Ui.Root?.GetOrNull<ButtonWidget>(id) == null)
+				return;
+
 			buttons.Add(new TouchButton
 			{
 				Label = label,
@@ -188,6 +232,7 @@ namespace OpenRA.Mods.Common.Widgets
 
 		Rectangle ButtonRect(int index)
 		{
+			EnsureBuilt();
 			var rb = RenderBounds;
 			var w = (rb.Width - Gap * (Columns + 1)) / Columns;
 			var col = index % Columns;
@@ -199,6 +244,7 @@ namespace OpenRA.Mods.Common.Widgets
 		{
 			get
 			{
+				EnsureBuilt();
 				var rb = RenderBounds;
 				var rows = (buttons.Count + Columns - 1) / Columns;
 				return new Rectangle(rb.X, rb.Y, rb.Width, Gap + rows * (ButtonHeight + Gap));
@@ -207,6 +253,7 @@ namespace OpenRA.Mods.Common.Widgets
 
 		int HitTest(int2 pos)
 		{
+			EnsureBuilt();
 			for (var i = 0; i < buttons.Count; i++)
 				if (ButtonRect(i).Contains(pos))
 					return i;
@@ -284,6 +331,7 @@ namespace OpenRA.Mods.Common.Widgets
 
 		void DrawInner()
 		{
+			EnsureBuilt();
 
 			WidgetUtils.FillRectWithColor(EventBounds, Panel);
 			var font = Game.Renderer.Fonts[Font];

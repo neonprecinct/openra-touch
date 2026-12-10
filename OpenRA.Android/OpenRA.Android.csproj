@@ -5,8 +5,8 @@
     <OutputType>Exe</OutputType>
     <Nullable>disable</Nullable>
     <ApplicationId>com.nathanr.openratouch</ApplicationId>
-    <ApplicationVersion>2</ApplicationVersion>
-    <ApplicationDisplayVersion>0.1.1-touch</ApplicationDisplayVersion>
+    <ApplicationVersion>3</ApplicationVersion>
+    <ApplicationDisplayVersion>0.1.2-touch</ApplicationDisplayVersion>
     <ApplicationTitle>OpenRA Touch</ApplicationTitle>
     <RootNamespace>OpenRA.Android</RootNamespace>
     <AssemblyName>OpenRA.Android</AssemblyName>
@@ -62,6 +62,7 @@
   </ItemGroup>
   <ItemGroup>
     <AndroidAsset Include="assets\openra-data.zip" />
+    <AndroidAsset Include="assets\content-tests.txt" />
     <AndroidAsset Include="assets\ra-content.zip" Condition="Exists('assets\ra-content.zip')" />
   </ItemGroup>
   <ItemGroup>

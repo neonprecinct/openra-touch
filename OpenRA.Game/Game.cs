@@ -1102,6 +1102,18 @@ namespace OpenRA
 			}
 		}
 
+		/// <summary>OpenRA Touch (Android): set by the Android host. Restarts into the game picker.</summary>
+		public static Action AndroidReturnToPicker;
+
+		/// <summary>Leave to the game picker on Android, or quit normally elsewhere.</summary>
+		public static void ExitToPickerOrQuit()
+		{
+			if (OperatingSystem.IsAndroid() && AndroidReturnToPicker != null)
+				AndroidReturnToPicker();
+			else
+				Exit();
+		}
+
 		public static void Exit()
 		{
 			Console.WriteLine($"[OpenRA] Game.Exit called from:\n{Environment.StackTrace}");

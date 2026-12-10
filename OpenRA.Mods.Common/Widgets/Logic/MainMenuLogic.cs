@@ -112,7 +112,10 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 
 			mainMenu.Get<ButtonWidget>("EXTRAS_BUTTON").OnClick = () => SwitchMenu(MenuType.Extras);
 
-			mainMenu.Get<ButtonWidget>("QUIT_BUTTON").OnClick = Game.Exit;
+			var quitButton = mainMenu.Get<ButtonWidget>("QUIT_BUTTON");
+			quitButton.OnClick = Game.ExitToPickerOrQuit;
+			if (OperatingSystem.IsAndroid())
+				quitButton.GetText = () => "Game Picker";
 
 			// Singleplayer menu
 			var singleplayerMenu = widget.Get("SINGLEPLAYER_MENU");

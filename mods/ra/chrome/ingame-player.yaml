@@ -375,11 +375,11 @@ Container@PLAYER_WIDGETS:
 							ImageName: hold-fire
 		TouchCommandButtons@TOUCH_COMMANDS:
 			X: 6
-			Y: WINDOW_HEIGHT - 262
-			Width: 344
-			Height: 256
+			Y: WINDOW_HEIGHT - 394
+			Width: 360
+			Height: 388
 			Columns: 4
-			ButtonHeight: 58
+			ButtonHeight: 60
 		Container@MUTE_INDICATOR:
 			Logic: MuteIndicatorLogic
 			X: WINDOW_WIDTH - WIDTH - 260

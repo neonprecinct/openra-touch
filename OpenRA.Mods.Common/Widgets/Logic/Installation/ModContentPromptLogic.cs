@@ -34,7 +34,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			CheckRequiredContentInstalled();
 
 			var continueMessage = FluentProvider.GetMessage(Continue);
-			var quitMessage = FluentProvider.GetMessage(Quit);
+			var quitMessage = OperatingSystem.IsAndroid() ? "Back to games" : FluentProvider.GetMessage(Quit);
 
 			var panel = widget.Get("CONTENT_PROMPT_PANEL");
 			var headerLabel = panel.Get<LabelWidget>("HEADER_LABEL");
@@ -80,7 +80,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 				if (requiredContentInstalled)
 					continueLoading();
 				else
-					Game.Exit();
+					Game.ExitToPickerOrQuit();
 			};
 
 			Game.RunAfterTick(Ui.ResetTooltips);

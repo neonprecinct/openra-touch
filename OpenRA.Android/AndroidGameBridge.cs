@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using Java.Interop;
 using OpenRA.Platforms.Default;
 
@@ -104,6 +105,46 @@ namespace OpenRA.Android
 			}
 		}
 
+		static global::Android.App.Activity GetSdlActivity()
+		{
+			var classRef = global::Android.Runtime.JNIEnv.FindClass("org/libsdl/app/SDLActivity");
+			if (classRef == IntPtr.Zero)
+				return null;
+			var getContextMethod = global::Android.Runtime.JNIEnv.GetStaticMethodID(classRef, "getContext", "()Landroid/content/Context;");
+			if (getContextMethod == IntPtr.Zero)
+				return null;
+			var ptr = global::Android.Runtime.JNIEnv.CallStaticObjectMethod(classRef, getContextMethod);
+			return ptr == IntPtr.Zero ? null : Java.Lang.Object.GetObject<global::Android.App.Activity>(ptr, global::Android.Runtime.JniHandleOwnership.TransferLocalRef);
+		}
+
+		/// <summary>Start the picker (main process) and end this game process. Called by the in-game GAMES / quit buttons.</summary>
+		static void ReturnToPicker()
+		{
+			try
+			{
+				try { Game.Settings.Save(); } catch { }
+				var ctx = global::Android.App.Application.Context;
+				var intent = new global::Android.Content.Intent();
+				intent.SetClassName(ctx, "com.nathanr.openratouch.PickerActivity");
+				intent.AddFlags(global::Android.Content.ActivityFlags.NewTask | global::Android.Content.ActivityFlags.ClearTop | global::Android.Content.ActivityFlags.ClearTask);
+				ctx.StartActivity(intent);
+			}
+			catch (Exception ex)
+			{
+				Console.WriteLine($"[OpenRA.Android] ReturnToPicker failed to start the picker: {ex}");
+				return; // stay in the game rather than kill it with nowhere to go
+			}
+
+			// Give the picker a moment to come up, then end the game process so the next start is clean.
+			var killer = new System.Threading.Thread(() =>
+			{
+				System.Threading.Thread.Sleep(450);
+				global::Android.OS.Process.KillProcess(global::Android.OS.Process.MyPid());
+			})
+			{ IsBackground = true };
+			killer.Start();
+		}
+
 		public static void RunManagedGame(IntPtr env, IntPtr clazz)
 		{
 			Console.WriteLine("[AndroidGameBridge] runManagedGame called from SDLThread!");
@@ -189,6 +230,17 @@ namespace OpenRA.Android
 				}
 
 				var activeMod = "ra";
+				string requestedMod = null;
+				try
+				{
+					var sdlActivity = GetSdlActivity();
+					requestedMod = sdlActivity?.Intent?.GetStringExtra("openra_mod");
+				}
+				catch (Exception ex)
+				{
+					Console.WriteLine($"[OpenRA.Android] Could not read requested mod: {ex.Message}");
+				}
+
 				var settingsFile = Path.Combine(supportDir, "settings.yaml");
 				if (File.Exists(settingsFile))
 				{
@@ -218,7 +270,12 @@ namespace OpenRA.Android
 					}
 				}
 
-				Console.WriteLine($"[OpenRA.Android] Starting with active mod: {activeMod}");
+				// The game picker passes the chosen mod (ra, cnc, d2k or <id>-content) in the launch intent.
+				if (!string.IsNullOrWhiteSpace(requestedMod) && requestedMod.All(c => char.IsLetterOrDigit(c) || c == '-' || c == '_'))
+					activeMod = requestedMod;
+
+				Game.AndroidReturnToPicker = ReturnToPicker;
+				Console.WriteLine($"[OpenRA.Android] Starting with active mod: {activeMod} (requested: {requestedMod ?? "none"})");
 
 				// OpenRA Touch: show the report from a previous crash (if any) before starting.
 				var soundOff = CrashReporter.ShowPendingIfAny();

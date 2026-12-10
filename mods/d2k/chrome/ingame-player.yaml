@@ -26,6 +26,7 @@ Container@PLAYER_WIDGETS:
 					HotkeyPrefix: SupportPower
 					HotkeyCount: 6
 		Image@COMMAND_BAR_BACKGROUND:
+			Visible: False
 			X: 0
 			Y: WINDOW_HEIGHT - HEIGHT
 			Width: 451
@@ -35,6 +36,7 @@ Container@PLAYER_WIDGETS:
 			ClickThrough: False
 		Container@COMMAND_BAR:
 			Logic: CommandBarLogic
+			Visible: False
 			X: 24
 			Y: WINDOW_HEIGHT - HEIGHT - 9
 			Width: 275
@@ -182,6 +184,7 @@ Container@PLAYER_WIDGETS:
 							ImageName: queue-orders
 		Container@STANCE_BAR:
 			Logic: StanceSelectorLogic
+			Visible: False
 			X: 316
 			Y: WINDOW_HEIGHT - HEIGHT - 11
 			Width: 138
@@ -258,6 +261,13 @@ Container@PLAYER_WIDGETS:
 							Y: 5
 							ImageCollection: stance-icons
 							ImageName: hold-fire
+		TouchCommandButtons@TOUCH_COMMANDS:
+			X: 6
+			Y: WINDOW_HEIGHT - 394
+			Width: 360
+			Height: 388
+			Columns: 4
+			ButtonHeight: 60
 		Container@MUTE_INDICATOR:
 			Logic: MuteIndicatorLogic
 			X: WINDOW_WIDTH - WIDTH - 231
