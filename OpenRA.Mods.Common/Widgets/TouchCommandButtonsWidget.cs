@@ -84,6 +84,12 @@ namespace OpenRA.Mods.Common.Widgets
 			AddProxy("STOP", "STOP", danger: true);
 			AddProxy("DEPLOY", "DEPLOY");
 			buttons.Add(new TouchButton { Label = "ALL", Click = SelectAllOnScreen });
+			buttons.Add(new TouchButton
+			{
+				Label = "CLEAR",
+				Click = () => { world.CancelInputMode(); world.Selection.Clear(); },
+				Disabled = () => world.Selection.Actors.Count == 0
+			});
 
 			// One stance button: each tap moves the selection to the next stance; the label shows the current one.
 			var stance = new TouchButton { Label = "STANCE" };
