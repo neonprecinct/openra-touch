@@ -46,12 +46,16 @@ namespace OpenRA
 			Channel = System.Threading.Channels.Channel.CreateUnbounded<ChannelData>();
 			ChannelWriter = Channel.Writer;
 
-			Thread = new Thread(DoWork)
+			// Browser (WebAssembly) builds are single-threaded: log synchronously instead.
+			if (!OperatingSystem.IsBrowser())
 			{
-				Name = "OpenRA Logging Thread"
-			};
+				Thread = new Thread(DoWork)
+				{
+					Name = "OpenRA Logging Thread"
+				};
 
-			Thread.Start(CancellationToken.Token);
+				Thread.Start(CancellationToken.Token);
+			}
 
 			Timer = new Timer(FlushToDisk, CancellationToken.Token, FlushInterval, Timeout.InfiniteTimeSpan);
 		}
@@ -88,6 +92,19 @@ namespace OpenRA
 				WriteValue(item);
 
 			FlushToDisk();
+		}
+
+		static void WriteBrowser(ChannelData item)
+		{
+			if (item.Channel != "perf" && item.Channel != "sound" && item.Channel != "sync")
+				Console.WriteLine($"[{item.Channel}] {item.Text}");
+			try
+			{
+				WriteValue(item);
+			}
+			catch (Exception)
+			{
+			}
 		}
 
 		static void WriteValue(ChannelData item)
@@ -159,11 +176,23 @@ namespace OpenRA
 
 		public static void Write(string channelName, string value)
 		{
+			if (OperatingSystem.IsBrowser())
+			{
+				WriteBrowser(new ChannelData(channelName, value));
+				return;
+			}
+
 			ChannelWriter.TryWrite(new ChannelData(channelName, value));
 		}
 
 		public static void Write(string channelName, Exception e)
 		{
+			if (OperatingSystem.IsBrowser())
+			{
+				WriteBrowser(new ChannelData(channelName, $"{e.Message}{Environment.NewLine}{e.StackTrace}"));
+				return;
+			}
+
 			ChannelWriter.TryWrite(new ChannelData(channelName, $"{e.Message}{Environment.NewLine}{e.StackTrace}"));
 		}
 
@@ -171,7 +200,7 @@ namespace OpenRA
 		{
 			CancellationToken.Cancel();
 			Timer.Dispose();
-			Thread.Join();
+			Thread?.Join();
 		}
 	}
 }

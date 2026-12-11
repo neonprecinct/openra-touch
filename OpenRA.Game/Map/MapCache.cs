@@ -379,6 +379,13 @@ namespace OpenRA
 				previewLoaderThreadShutDown = false;
 			}
 
+			// Browser (WebAssembly) builds are single-threaded: generate minimaps on the main thread.
+			if (launchPreviewLoaderThread && OperatingSystem.IsBrowser())
+			{
+				Game.RunAfterTick(GenerateMinimapsInline);
+				return;
+			}
+
 			if (launchPreviewLoaderThread)
 				Game.RunAfterTick(() =>
 				{
@@ -392,6 +399,33 @@ namespace OpenRA
 					};
 					previewLoaderThread.Start();
 				});
+		}
+
+		void GenerateMinimapsInline()
+		{
+			List<MapPreview> todo;
+			lock (syncRoot)
+			{
+				todo = generateMinimap.Where(p => p.GetMinimap() == null).ToList();
+				generateMinimap.Clear();
+				previewLoaderThreadShutDown = true;
+			}
+
+			foreach (var p in todo)
+			{
+				if (p.Preview == null)
+					continue;
+
+				try
+				{
+					p.SetMinimap(sheetBuilder.Add(p.Preview));
+				}
+				catch (Exception e)
+				{
+					Log.Write("debug", "Failed to load minimap with exception:");
+					Log.Write("debug", e);
+				}
+			}
 		}
 
 		bool IsSuitableInitialMap(MapPreview map)

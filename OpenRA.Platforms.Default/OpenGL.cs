@@ -289,7 +289,7 @@ namespace OpenRA.Platforms.Default
 		public delegate void PixelStorei(int paramName, int param);
 		public static PixelStorei glPixelStorei { get; private set; }
 
-		public delegate int GetIntegerv(int pname, out int param);
+		public delegate void GetIntegerv(int pname, out int param);
 		public static GetIntegerv glGetIntegerv { get; private set; }
 
 		public delegate void Finish();
@@ -313,7 +313,7 @@ namespace OpenRA.Platforms.Default
 		public delegate void CompileShader(uint shader);
 		public static CompileShader glCompileShader { get; private set; }
 
-		public delegate int GetShaderiv(uint shader, int name, out int param);
+		public delegate void GetShaderiv(uint shader, int name, out int param);
 		public static GetShaderiv glGetShaderiv { get; private set; }
 
 		public delegate void AttachShader(uint program, uint shader);
@@ -699,7 +699,8 @@ namespace OpenRA.Platforms.Default
 				// Core features are defined as the shared feature set of GL 3.2 and (GLES 3 + derivatives, BGRA extensions)
 				var hasBGRA = SDL.SDL_GL_ExtensionSupported("GL_EXT_texture_format_BGRA8888") == SDL.SDL_bool.SDL_TRUE
 					|| SDL.SDL_GL_ExtensionSupported("GL_APPLE_texture_format_BGRA8888") == SDL.SDL_bool.SDL_TRUE
-					|| OperatingSystem.IsAndroid();
+					|| OperatingSystem.IsAndroid()
+					|| OperatingSystem.IsBrowser(); // WebGL2: BGRA data is swizzled to RGBA on upload (see Texture.cs)
 				var hasDerivatives = SDL.SDL_GL_ExtensionSupported("GL_OES_standard_derivatives") == SDL.SDL_bool.SDL_TRUE
 					|| major >= 3;
 

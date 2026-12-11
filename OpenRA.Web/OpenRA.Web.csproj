@@ -8,13 +8,15 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <Nullable>disable</Nullable>
     <InvariantGlobalization>true</InvariantGlobalization>
+    <PredefinedCulturesOnly>false</PredefinedCulturesOnly>
     <WasmBuildNative>true</WasmBuildNative>
     <WasmAllowUndefinedSymbols>true</WasmAllowUndefinedSymbols>
+    <WasmEmitSymbolMap>true</WasmEmitSymbolMap>
     <WasmEnableThreads>false</WasmEnableThreads>
     <PublishTrimmed>false</PublishTrimmed>
     <RunAOTCompilation Condition="'$(RunAOTCompilation)' == ''">false</RunAOTCompilation>
     <EmccInitialHeapSize>536870912</EmccInitialHeapSize>
-    <EmccExtraLDFlags>-sUSE_SDL=2 -lopenal -lidbfs.js -sMAX_WEBGL_VERSION=2 -sMIN_WEBGL_VERSION=2 -sGL_ENABLE_GET_PROC_ADDRESS=1 -sALLOW_MEMORY_GROWTH=1 -sFORCE_FILESYSTEM=1</EmccExtraLDFlags>
+    <EmccExtraLDFlags>-sUSE_SDL=2 -lopenal -lidbfs.js -sMAX_WEBGL_VERSION=2 -sMIN_WEBGL_VERSION=2 -sGL_ENABLE_GET_PROC_ADDRESS=1 -sALLOW_MEMORY_GROWTH=1 -sFORCE_FILESYSTEM=1 -sSUPPORT_LONGJMP=wasm</EmccExtraLDFlags>
     <NoWarn>$(NoWarn);SA1518;SA1633;SA1101;SA1300;SA1600;CS1591;CA1416;CS0618</NoWarn>
   </PropertyGroup>
   <ItemGroup>
@@ -33,4 +35,8 @@
     <NativeFileReference Include="$(MSBuildThisFileDirectory)../../wasm/lua51.a" />
     <NativeFileReference Include="$(MSBuildThisFileDirectory)../../wasm/soft_oal.a" />
   </ItemGroup>
+  <!-- NPDEBUG: report missing interp-to-native signatures -->
+  <Target Name="NpPatchM2N" AfterTargets="_GenerateManagedToNative" Condition="'$(NpDebugM2N)' == 'true'">
+    <Exec Command="python3 $(MSBuildProjectDirectory)/../../wasm/patch_m2n.py $(_WasmInterpToNativeTablePath)" />
+  </Target>
 </Project>

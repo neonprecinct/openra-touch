@@ -19,6 +19,11 @@ namespace OpenRA.Web
 		public static void Main(string[] args)
 		{
 			Console.WriteLine("[web] starting OpenRA (WebAssembly)");
+
+			// Never true: keeps the signature stubs referenced so the trampolines are generated.
+			if (Environment.GetEnvironmentVariable("NP_NEVER_SET_THIS") == "touch-gl-stubs")
+				GLSignatureStubs.Touch();
+
 			var a = new[] { "Engine.EngineDir=/openra", "Engine.SupportDir=/support", "Game.Mod=neonprecinct" };
 			try
 			{

@@ -69,9 +69,54 @@ namespace OpenRA.Platforms.Default
 			OpenGL.CheckGLError();
 		}
 
+		// WebGL2 has no BGRA texture format: convert to RGBA on the CPU before upload.
+		static unsafe byte[] SwizzleBGRA(IntPtr data, int stride, int xoffset, int yoffset, int width, int height)
+		{
+			var outData = new byte[4 * width * height];
+			var src = (byte*)data;
+			var o = 0;
+			for (var y = 0; y < height; y++)
+			{
+				var row = src + 4 * ((y + yoffset) * stride + xoffset);
+				for (var x = 0; x < width; x++)
+				{
+					outData[o] = row[2];
+					outData[o + 1] = row[1];
+					outData[o + 2] = row[0];
+					outData[o + 3] = row[3];
+					row += 4;
+					o += 4;
+				}
+			}
+
+			return outData;
+		}
+
 		void SetData(IntPtr data, int width, int height)
 		{
 			PrepareTexture();
+			if (OperatingSystem.IsBrowser() && data == IntPtr.Zero)
+			{
+				OpenGL.glTexImage2D(OpenGL.GL_TEXTURE_2D, 0, OpenGL.GL_RGBA8, width, height,
+					0, OpenGL.GL_RGBA, OpenGL.GL_UNSIGNED_BYTE, IntPtr.Zero);
+				OpenGL.CheckGLError();
+				return;
+			}
+
+			if (OperatingSystem.IsBrowser())
+			{
+				var rgba = SwizzleBGRA(data, width, 0, 0, width, height);
+				unsafe
+				{
+					fixed (byte* p = &rgba[0])
+						OpenGL.glTexImage2D(OpenGL.GL_TEXTURE_2D, 0, OpenGL.GL_RGBA8, width, height,
+							0, OpenGL.GL_RGBA, OpenGL.GL_UNSIGNED_BYTE, new IntPtr(p));
+				}
+
+				OpenGL.CheckGLError();
+				return;
+			}
+
 			var glInternalFormat = OpenGL.Profile == GLProfile.Embedded ? OpenGL.GL_BGRA : OpenGL.GL_RGBA8;
 			OpenGL.glTexImage2D(OpenGL.GL_TEXTURE_2D, 0, glInternalFormat, width, height,
 				0, OpenGL.GL_BGRA, OpenGL.GL_UNSIGNED_BYTE, data);
@@ -95,6 +140,19 @@ namespace OpenRA.Platforms.Default
 		void SetSubData(IntPtr data, int xoffset, int yoffset, int width, int height)
 		{
 			PrepareTexture();
+			if (OperatingSystem.IsBrowser())
+			{
+				var rgba = SwizzleBGRA(data, Size.Width, xoffset, yoffset, width, height);
+				unsafe
+				{
+					fixed (byte* p = &rgba[0])
+						OpenGL.glTexSubImage2D(OpenGL.GL_TEXTURE_2D, 0, xoffset, yoffset, width, height,
+							OpenGL.GL_RGBA, OpenGL.GL_UNSIGNED_BYTE, new IntPtr(p));
+				}
+
+				OpenGL.CheckGLError();
+				return;
+			}
 
 			OpenGL.glPixelStorei(OpenGL.GL_UNPACK_ROW_LENGTH, Size.Width);
 			OpenGL.glPixelStorei(OpenGL.GL_UNPACK_SKIP_PIXELS, xoffset);
