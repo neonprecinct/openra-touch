@@ -14,9 +14,12 @@
     <PublishTrimmed>false</PublishTrimmed>
     <RunAOTCompilation Condition="'$(RunAOTCompilation)' == ''">false</RunAOTCompilation>
     <EmccInitialHeapSize>536870912</EmccInitialHeapSize>
-    <EmccExtraLDFlags>-sUSE_SDL=2 -lopenal -lidbfs.js -sMAX_WEBGL_VERSION=2 -sMIN_WEBGL_VERSION=2 -sGL_ENABLE_GET_PROC_ADDRESS=1 -sALLOW_MEMORY_GROWTH=1</EmccExtraLDFlags>
+    <EmccExtraLDFlags>-sUSE_SDL=2 -lopenal -lidbfs.js -sMAX_WEBGL_VERSION=2 -sMIN_WEBGL_VERSION=2 -sGL_ENABLE_GET_PROC_ADDRESS=1 -sALLOW_MEMORY_GROWTH=1 -sFORCE_FILESYSTEM=1</EmccExtraLDFlags>
     <NoWarn>$(NoWarn);SA1518;SA1633;SA1101;SA1300;SA1600;CS1591;CA1416;CS0618</NoWarn>
   </PropertyGroup>
+  <ItemGroup>
+    <EmccExportedRuntimeMethod Include="FS" />
+  </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\OpenRA.Game\OpenRA.Game.csproj" />
     <ProjectReference Include="..\OpenRA.Platforms.Default\OpenRA.Platforms.Default.csproj" />
@@ -29,12 +32,5 @@
     <NativeFileReference Include="$(MSBuildThisFileDirectory)../../wasm/freetype6.a" />
     <NativeFileReference Include="$(MSBuildThisFileDirectory)../../wasm/lua51.a" />
     <NativeFileReference Include="$(MSBuildThisFileDirectory)../../wasm/soft_oal.a" />
-  </ItemGroup>
-  <ItemGroup>
-    <WasmFilesToIncludeInFileSystem Include="$(MSBuildThisFileDirectory)../mods/common/**/*" TargetPath="openra/mods/common/%(RecursiveDir)%(Filename)%(Extension)" />
-    <WasmFilesToIncludeInFileSystem Include="$(MSBuildThisFileDirectory)../mods/neonprecinct/**/*" TargetPath="openra/mods/neonprecinct/%(RecursiveDir)%(Filename)%(Extension)" />
-    <WasmFilesToIncludeInFileSystem Include="$(MSBuildThisFileDirectory)../glsl/**/*" TargetPath="openra/glsl/%(RecursiveDir)%(Filename)%(Extension)" />
-    <WasmFilesToIncludeInFileSystem Include="$(MSBuildThisFileDirectory)../VERSION" TargetPath="openra/VERSION" />
-    <WasmFilesToIncludeInFileSystem Include="$(MSBuildThisFileDirectory)../AUTHORS" TargetPath="openra/AUTHORS" />
   </ItemGroup>
 </Project>
