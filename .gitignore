@@ -65,3 +65,7 @@ __pycache__/
 /*.png
 mods/polanie/
 
+
+bin-web/
+OpenRA.Web/bin/
+OpenRA.Web/obj/

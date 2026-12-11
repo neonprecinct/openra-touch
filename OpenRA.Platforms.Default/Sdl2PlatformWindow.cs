@@ -151,6 +151,12 @@ namespace OpenRA.Platforms.Default
 					supportedProfiles = [GLProfile.Embedded];
 					profile = GLProfile.Embedded;
 				}
+				else if (OperatingSystem.IsBrowser())
+				{
+					// WebAssembly: WebGL2 == GLES 3.0
+					supportedProfiles = [GLProfile.Embedded];
+					profile = GLProfile.Embedded;
+				}
 				else
 				{
 					// Decide which OpenGL profile to use.
@@ -362,7 +368,7 @@ namespace OpenRA.Platforms.Default
 			// If the calling thread is the main game thread, this means it can run more logic and render ticks.
 			// This is disabled when running in windowed mode on Windows because it breaks the ability to minimize/restore the window.
 			// On Android, the SDL thread owns the EGL context, so run synchronously on the SDL thread.
-			if ((Platform.CurrentPlatform == PlatformType.Windows && windowMode == WindowMode.Windowed) || OperatingSystem.IsAndroid())
+			if ((Platform.CurrentPlatform == PlatformType.Windows && windowMode == WindowMode.Windowed) || OperatingSystem.IsAndroid() || OperatingSystem.IsBrowser())
 			{
 				var ctx = new Sdl2GraphicsContext(this);
 				ctx.InitializeOpenGL();

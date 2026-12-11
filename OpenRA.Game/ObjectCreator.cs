@@ -45,7 +45,7 @@ namespace OpenRA
 
 		static void LoadAssembly(List<Assembly> assemblyList, string resolvedPath)
 		{
-			if (OperatingSystem.IsAndroid())
+			if (OperatingSystem.IsAndroid() || OperatingSystem.IsBrowser())
 			{
 				var asmName = Path.GetFileNameWithoutExtension(resolvedPath);
 				var existing = AppDomain.CurrentDomain.GetAssemblies()

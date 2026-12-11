@@ -67,6 +67,15 @@ namespace OpenRA.Mods.Common.Widgets
 			this.worldRenderer = worldRenderer;
 		}
 
+		public override void Initialize(WidgetArgs args)
+		{
+			base.Initialize(args);
+
+			// Browser (WebAssembly) build: standard mouse + keyboard controls, no touch command bar.
+			if (OperatingSystem.IsBrowser())
+				IsVisible = () => false;
+		}
+
 		bool built;
 
 		// Built lazily on first use so we can see which order buttons this mod's chrome really has
