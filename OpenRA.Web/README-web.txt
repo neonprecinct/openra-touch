@@ -20,5 +20,11 @@ serve.py has to be used (not file://): it sends the COOP/COEP headers, runs the 
 /proxy?url= for anything else the game fetches (news, mirror lists). Without --local it listens on 0.0.0.0, so
 anyone on your LAN can use that proxy.
 
-Known limits: Lua map scripts are skipped in the browser, so campaign missions and scripted maps do not work
-(skirmish does). Only tested in headless desktop Chromium.
+Campaign missions and Lua map scripts work (Singleplayer > Missions in RA, TD and D2K; shellmaps animate).
+
+Speed: the game chooser has a "Render resolution" option (100/80/67/50%). Lower values render fewer pixels and
+scale the picture up, which helps a lot on slow or software-rendered GPUs. Below about 67% the menus get
+cramped. You can also open http://localhost:8080/?scale=0.67 . The choice is remembered.
+
+Known limits: only tested in headless desktop Chromium (software GPU). Audio, Firefox, mobile browsers and
+real-GPU speed have not been tested yet.

@@ -158,7 +158,7 @@ async function launch(mod) {
     const qs = new URLSearchParams(location.search);
     const rs = Math.min(1, Math.max(0.25, parseFloat(qs.get('scale') || localStorage.getItem('npRenderScale') || '1') || 1));
     const sizeArg = Math.max(640, Math.floor(window.innerWidth * rs)) + ',' + Math.max(480, Math.floor(window.innerHeight * rs));
-    const runtime = await dotnet.withModuleConfig({ canvas }).withApplicationArguments(sizeArg, 'mod=' + mod, 'rs=' + (Math.max(640, Math.floor(window.innerWidth * rs)) / Math.max(1, window.innerWidth)).toFixed(4)).create();
+    const runtime = await dotnet.withModuleConfig({ canvas }).withApplicationArguments(sizeArg, 'mod=' + mod, 'rs=1').create();
     globalThis.npRuntime = runtime;
     const FS = runtime.Module.FS;
     setStatus('Downloading game data…');
