@@ -42,7 +42,7 @@ class H(http.server.SimpleHTTPRequestHandler):
                 for k in ('Content-Type', 'Content-Length', 'Last-Modified'):
                     if r.headers.get(k): self.send_header(k, r.headers[k])
                 self.end_headers()
-                if not head: shutil.copyfileobj(r, self.wfile, 1 << 16)
+                if not head: shutil.copyfileobj(r, self.wfile, 1 << 20)
         except urllib.error.HTTPError as e:
             self.send_error(e.code, 'proxy: upstream ' + str(e.code))
         except Exception as e:

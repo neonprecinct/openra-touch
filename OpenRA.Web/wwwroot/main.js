@@ -100,7 +100,8 @@ async function mountSupport(FS) {
     FS.mount(FS.filesystems.IDBFS, {}, '/support');
     await new Promise(r => FS.syncfs(true, () => r()));
     let syncing = false;
-    const sync = () => { if (syncing) return; syncing = true; FS.syncfs(false, () => { syncing = false; }); };
+    let again = false;
+    const sync = () => { if (syncing) { again = true; return; } syncing = true; FS.syncfs(false, () => { syncing = false; if (again) { again = false; sync(); } }); };
     setInterval(sync, 5000);
     window.npSync = sync;
     window.addEventListener('beforeunload', () => FS.syncfs(false, () => {}));
@@ -158,4 +159,5 @@ async function launch(mod) {
 const m = /(?:^#|&)play=([a-z0-9_-]+)/i.exec(location.hash) || /[?&]mod=([a-z0-9_-]+)/i.exec(location.search);
 if (m) launch(m[1]); else renderPicker();
 window.npLaunch = launch;
+globalThis.npSyncFs = () => { try { window.npSync?.(); } catch {} };
 globalThis.npProxyBase = () => location.origin + '/proxy?url=';

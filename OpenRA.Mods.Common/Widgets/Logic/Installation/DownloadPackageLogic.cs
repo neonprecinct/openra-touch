@@ -262,6 +262,8 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 								}
 							}
 
+							OpenRA.Support.HttpClientFactory.BrowserSyncFs?.Invoke();
+
 							Game.RunAfterTick(() =>
 							{
 								Ui.CloseWindow();

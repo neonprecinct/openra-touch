@@ -27,6 +27,9 @@ namespace OpenRA.Support
 		/// </summary>
 		public static string BrowserProxyBase;
 
+		/// <summary>Browser builds: flush the IndexedDB-backed support dir (set by the web host).</summary>
+		public static Action BrowserSyncFs;
+
 		public static HttpClient Create()
 		{
 			return new HttpClient(Handler.Value, false);
@@ -43,6 +46,7 @@ namespace OpenRA.Support
 				if (BrowserProxyBase != null && uri != null && uri.IsAbsoluteUri && !BrowserProxyBase.StartsWith(uri.GetLeftPart(UriPartial.Authority) + "/", StringComparison.OrdinalIgnoreCase))
 					request.RequestUri = new Uri(BrowserProxyBase + Uri.EscapeDataString(uri.AbsoluteUri));
 
+				request.Options.Set(new HttpRequestOptionsKey<bool>("WebAssemblyEnableStreamingResponse"), false);
 				return base.SendAsync(request, cancellationToken);
 			}
 		}

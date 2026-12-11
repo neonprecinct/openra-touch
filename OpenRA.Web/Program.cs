@@ -44,6 +44,7 @@ namespace OpenRA.Web
 			try
 			{
 				OpenRA.Support.HttpClientFactory.BrowserProxyBase = ProxyBase();
+				OpenRA.Support.HttpClientFactory.BrowserSyncFs = SyncFs;
 			}
 			catch (Exception e)
 			{
@@ -61,6 +62,9 @@ namespace OpenRA.Web
 				throw;
 			}
 		}
+
+		[JSImport("globalThis.npSyncFs")]
+		internal static partial void SyncFs();
 
 		[JSImport("globalThis.npProxyBase")]
 		internal static partial string ProxyBase();

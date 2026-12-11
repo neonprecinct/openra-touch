@@ -20,7 +20,7 @@ namespace OpenRA.Platforms.Default
 		uint texture;
 		TextureScaleFilter scaleFilter;
 
-		public uint ID => texture;
+		public uint ID => disposed && OperatingSystem.IsBrowser() ? 0 : texture;
 		public Size Size { get; private set; }
 
 		bool disposed;

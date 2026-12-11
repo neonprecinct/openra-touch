@@ -773,6 +773,10 @@ namespace OpenRA.Platforms.Default
 			if ((Features & GLFeatures.DebugMessagesCallback) == GLFeatures.DebugMessagesCallback)
 				return;
 
+			// WebGL: glGetError forces a synchronous GPU round trip (was ~94% of frame time)
+			if (OperatingSystem.IsBrowser())
+				return;
+
 			var type = glGetError();
 			if (type == GL_NO_ERROR)
 				return;
