@@ -539,3 +539,68 @@ pdumpster:
 		OccupiesSpace: false
 	MapEditorData:
 		Categories: City
+
+# np031-cityblock
+^BuildableCityBlock:
+	Inherits: ^Building
+	Inherits@shape: ^2x2Shape
+	RenderSprites:
+		Image: cityblock
+	Tooltip:
+		Name: actor-cityblock-name
+		ShowOwnerRow: true
+	Valued:
+		Cost: 1200
+	Building:
+		Footprint: xx xx
+		Dimensions: 2,2
+	Selectable:
+		Bounds: 2900, 3600, 0, -900
+	Health:
+		HP: 120000
+	Armor:
+		Type: Concrete
+	RevealsShroud:
+		Range: 4c0
+	-MustBeDestroyed:
+	CustomSellValue:
+		Value: 600
+	GrantConditionOnCombatantOwner:
+		Condition: taxed
+	CashTrickler:
+		RequiresCondition: taxed && !build-incomplete
+		Interval: 250
+		InitialDelay: 250
+		Amount: 75
+		ShowTicks: true
+		DisplayDuration: 40
+	WithTextDecoration@TAX:
+		Text: $
+		Font: Bold
+		UsePlayerColor: true
+		Position: Top
+		Margin: 0, 4
+		RequiresCondition: taxed && !build-incomplete
+		ValidRelationships: Ally, Neutral, Enemy
+	WithIdleOverlay@TAXMARK:
+		Image: taxmark
+		Sequence: cb22a
+		Palette: player
+		IsPlayerPalette: true
+		RequiresCondition: !build-incomplete
+
+pcity:
+	Inherits: ^BuildableCityBlock
+	Buildable:
+		Queue: Building
+		BuildPaletteOrder: 65
+		Prerequisites: ~structures.police, ~techlevel.infonly
+		Description: actor-pcity-description
+
+hcity:
+	Inherits: ^BuildableCityBlock
+	Buildable:
+		Queue: Building
+		BuildPaletteOrder: 65
+		Prerequisites: ~structures.hackers, ~techlevel.infonly
+		Description: actor-hcity-description

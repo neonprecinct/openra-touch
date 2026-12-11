@@ -38,3 +38,10 @@ actor-pbench-name = Street prop
 actor-pnews-name = Street prop
 actor-phydrant-name = Street prop
 actor-pdumpster-name = Street prop
+
+actor-cityblock-name = City Block
+actor-pcity-name = City Block
+actor-hcity-name = City Block
+actor-cityblock-description = Taxes the neighbourhood: pays $75 every 10 seconds to its owner until it is destroyed.
+actor-pcity-description = Taxes the neighbourhood: pays $75 every 10 seconds to its owner until it is destroyed.
+actor-hcity-description = Taxes the neighbourhood: pays $75 every 10 seconds to its owner until it is destroyed.

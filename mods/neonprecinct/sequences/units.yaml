@@ -1115,3 +1115,19 @@ pdumpster:
 		Filename: pdumpster.png
 		Offset: 0,-10
 		ZOffset: 0
+
+# np031-cityblock
+cityblock:
+	Defaults:
+		Filename: cb22a.png
+		Offset: 0,-34
+	idle:
+	damaged-idle:
+		Start: 1
+	make:
+		Start: 0
+		Length: 1
+		Tick: 600
+	icon:
+		Filename: cityblock-icon.png
+		Offset: 0,0

@@ -78,6 +78,8 @@ Player:
 		NewProductionCashThreshold: 7000
 		DefenseTypes: pturret, hturret, paa, hsam
 		BuildingLimits:
+			pcity: 3
+			hcity: 3
 			hsafe: 7
 			pbar: 7
 			ptower: 1
@@ -87,6 +89,8 @@ Player:
 			plab: 1
 			hfarm: 1
 		BuildingFractions:
+			pcity: 1
+			hcity: 1
 			psub: 1
 			hgen: 1
 			pdepot: 1
@@ -106,6 +110,8 @@ Player:
 			puplink: 1
 			hnode: 1
 		BuildingDelays:
+			pcity: 6000
+			hcity: 6000
 			ptower: 7000
 			hsig: 7000
 			pturret: 3000
@@ -129,6 +135,8 @@ Player:
 		NewProductionCashThreshold: 8000
 		DefenseTypes: pturret, hturret, paa, hsam
 		BuildingLimits:
+			pcity: 4
+			hcity: 4
 			hsafe: 7
 			pbar: 7
 			ptower: 1
@@ -140,6 +148,8 @@ Player:
 			plab: 1
 			hfarm: 1
 		BuildingFractions:
+			pcity: 2
+			hcity: 2
 			psub: 1
 			hgen: 1
 			pdepot: 1
@@ -161,6 +171,8 @@ Player:
 			puplink: 1
 			hnode: 1
 		BuildingDelays:
+			pcity: 5000
+			hcity: 5000
 			ptower: 6000
 			hsig: 6000
 			pturret: 2000
@@ -181,6 +193,8 @@ Player:
 		ProductionTypes: hsafe, pbar, pmotor, hchop
 		DefenseTypes: pturret, hturret, paa, hsam
 		BuildingLimits:
+			pcity: 4
+			hcity: 4
 			hsafe: 1
 			pbar: 1
 			ptower: 1
@@ -192,6 +206,8 @@ Player:
 			plab: 1
 			hfarm: 1
 		BuildingFractions:
+			pcity: 2
+			hcity: 2
 			psub: 1
 			hgen: 1
 			pdepot: 1
@@ -213,6 +229,8 @@ Player:
 			puplink: 1
 			hnode: 1
 		BuildingDelays:
+			pcity: 5000
+			hcity: 5000
 			ptower: 5000
 			hsig: 5000
 			plab: 7000
