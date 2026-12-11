@@ -367,12 +367,16 @@ namespace OpenRA
 		}
 
 		/// <summary>Browser (WebAssembly) builds: run the game loop until it would sleep. Called once per animation frame.</summary>
+		static bool loopRendered;
+
 		public static bool BrowserFrame()
 		{
 			if (state != RunStatus.Running)
 				return false;
+			// Run logic ticks until one frame has been rendered (or the loop would sleep)
+			loopRendered = false;
 			for (var i = 0; i < 16 && state == RunStatus.Running; i++)
-				if (!LoopIteration())
+				if (!LoopIteration() || loopRendered)
 					break;
 			return state == RunStatus.Running;
 		}
@@ -1071,6 +1075,7 @@ namespace OpenRA
 					forcedNextRender = now + maxRenderInterval;
 
 					RenderTick();
+					loopRendered = true;
 					renderBeforeNextTick = false;
 				}
 

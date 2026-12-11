@@ -62,6 +62,8 @@ namespace OpenRA.Platforms.Default
 			return new int2(x, y);
 		}
 
+		static int debugMouseEvents = 10;
+
 		public void PumpInput(Sdl2PlatformWindow device, IInputHandler inputHandler, int2? lockedMousePosition)
 		{
 			var mods = MakeModifiers((int)SDL.SDL_GetModState());
@@ -117,6 +119,9 @@ namespace OpenRA.Platforms.Default
 					case SDL.SDL_EventType.SDL_MOUSEBUTTONDOWN:
 					case SDL.SDL_EventType.SDL_MOUSEBUTTONUP:
 					{
+						if (OperatingSystem.IsBrowser() && debugMouseEvents-- > 0)
+							Console.WriteLine($"[input] {e.type} button={e.button.button} at {e.button.x},{e.button.y} which={e.button.which}");
+
 						if (TouchInputAdapter.Active)
 						{
 							// Ignore fake mouse events synthesized by SDL2 from touch input

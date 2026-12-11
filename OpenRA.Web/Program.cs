@@ -10,6 +10,7 @@
 #endregion
 
 using System;
+using System.Collections.Generic;
 using System.Runtime.InteropServices.JavaScript;
 
 namespace OpenRA.Web
@@ -24,10 +25,18 @@ namespace OpenRA.Web
 			if (Environment.GetEnvironmentVariable("NP_NEVER_SET_THIS") == "touch-gl-stubs")
 				GLSignatureStubs.Touch();
 
-			var a = new[] { "Engine.EngineDir=/openra", "Engine.SupportDir=/support", "Game.Mod=neonprecinct" };
+			var a = new List<string> { "Engine.EngineDir=/openra", "Engine.SupportDir=/support", "Game.Mod=neonprecinct" };
+
+			// main.js passes the canvas size so the game renders at the page's resolution
+			if (args.Length > 0 && args[0].Contains(','))
+			{
+				a.Add("Graphics.Mode=Windowed");
+				a.Add("Graphics.WindowedSize=" + args[0]);
+			}
+
 			try
 			{
-				Game.InitializeAndRun(a);
+				Game.InitializeAndRun(a.ToArray());
 				Console.WriteLine("[web] initialized");
 			}
 			catch (Exception e)

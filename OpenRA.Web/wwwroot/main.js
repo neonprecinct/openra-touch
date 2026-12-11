@@ -42,13 +42,15 @@ async function mountSupport(FS) {
   try {
     FS.mount(FS.filesystems.IDBFS, {}, '/support');
     await new Promise(r => FS.syncfs(true, () => r()));
-    setInterval(() => FS.syncfs(false, () => {}), 5000);
+    let syncing = false;
+    setInterval(() => { if (syncing) return; syncing = true; FS.syncfs(false, () => { syncing = false; }); }, 5000);
     window.addEventListener('beforeunload', () => FS.syncfs(false, () => {}));
   } catch (e) { console.warn('IDBFS unavailable, settings will not persist', e); }
 }
 
 try {
-  const runtime = await dotnet.withModuleConfig({ canvas }).create();
+  const sizeArg = Math.max(640, Math.floor(window.innerWidth)) + ',' + Math.max(480, Math.floor(window.innerHeight));
+  const runtime = await dotnet.withModuleConfig({ canvas }).withApplicationArguments(sizeArg).create();
   globalThis.npRuntime = runtime;
   const FS = runtime.Module.FS;
   await loadData(FS);
@@ -64,7 +66,10 @@ try {
   window.npReady = true;
   const tick = () => {
     let alive = true;
+    const t0 = performance.now();
     try { alive = frame(); } catch (e) { console.error(e); setStatus('Engine error: ' + e); window.npError = String(e); return; }
+    window.npFrames = (window.npFrames || 0) + 1;
+    window.npFrameMs = (window.npFrameMs || 0) * 0.9 + (performance.now() - t0) * 0.1;
     if (alive) requestAnimationFrame(tick); else setStatus('Game exited. Reload the page to play again.');
   };
   requestAnimationFrame(tick);
