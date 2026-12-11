@@ -43,6 +43,13 @@ namespace OpenRA.Platforms.Default
 
 		static int2 EventPosition(Sdl2PlatformWindow device, int x, int y)
 		{
+			// Browser render scale: SDL reports CSS pixels, the canvas has fewer pixels
+			if (Platform.BrowserInputScale != 1f)
+			{
+				x = (int)(x * Platform.BrowserInputScale);
+				y = (int)(y * Platform.BrowserInputScale);
+			}
+
 			// On Windows and Linux (X11) events are given in surface coordinates
 			// These must be scaled to our effective window coordinates
 			// Round fractional components up to avoid rounding small deltas to 0

@@ -87,7 +87,9 @@ namespace OpenRA.Platforms.Default
 			// Cache viewport rect to restore when unbinding
 			cv = ViewportRectangle();
 
-			OpenGL.glFlush();
+			// WebGL submits at the end of the frame; an explicit flush per FBO switch only costs time there
+			if (!OperatingSystem.IsBrowser())
+				OpenGL.glFlush();
 			OpenGL.CheckGLError();
 			OpenGL.glBindFramebuffer(OpenGL.GL_FRAMEBUFFER, framebuffer);
 			OpenGL.CheckGLError();
@@ -105,7 +107,9 @@ namespace OpenRA.Platforms.Default
 				throw new InvalidOperationException("Attempting to unbind FrameBuffer with an active scissor region.");
 
 			VerifyThreadAffinity();
-			OpenGL.glFlush();
+			// WebGL submits at the end of the frame; an explicit flush per FBO switch only costs time there
+			if (!OperatingSystem.IsBrowser())
+				OpenGL.glFlush();
 			OpenGL.CheckGLError();
 			OpenGL.glBindFramebuffer(OpenGL.GL_FRAMEBUFFER, 0);
 			OpenGL.CheckGLError();

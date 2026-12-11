@@ -81,6 +81,12 @@ async function renderPicker() {
   }
 }
 document.getElementById('mode').onclick = () => { contentMode = !contentMode; renderPicker(); };
+{
+  // Render resolution: fewer pixels = faster on weak or software GPUs; the browser upscales the canvas
+  const sel = document.getElementById('rscale');
+  sel.value = localStorage.getItem('npRenderScale') || '1';
+  sel.onchange = () => localStorage.setItem('npRenderScale', sel.value);
+}
 
 // ---------- engine ----------
 async function loadPack(FS, name) {
@@ -148,8 +154,11 @@ async function launch(mod) {
   const game = mod.replace(/-content$/, '');
   try {
     setStatus('Loading engine…');
-    const sizeArg = Math.max(640, Math.floor(window.innerWidth)) + ',' + Math.max(480, Math.floor(window.innerHeight));
-    const runtime = await dotnet.withModuleConfig({ canvas }).withApplicationArguments(sizeArg, 'mod=' + mod).create();
+    // Render scale (?scale=0.75 or the picker setting): render fewer pixels and let the browser upscale the canvas
+    const qs = new URLSearchParams(location.search);
+    const rs = Math.min(1, Math.max(0.25, parseFloat(qs.get('scale') || localStorage.getItem('npRenderScale') || '1') || 1));
+    const sizeArg = Math.max(640, Math.floor(window.innerWidth * rs)) + ',' + Math.max(480, Math.floor(window.innerHeight * rs));
+    const runtime = await dotnet.withModuleConfig({ canvas }).withApplicationArguments(sizeArg, 'mod=' + mod, 'rs=' + (Math.max(640, Math.floor(window.innerWidth * rs)) / Math.max(1, window.innerWidth)).toFixed(4)).create();
     globalThis.npRuntime = runtime;
     const FS = runtime.Module.FS;
     setStatus('Downloading game data…');

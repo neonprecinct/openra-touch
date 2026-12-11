@@ -32,6 +32,8 @@ namespace OpenRA.Web
 			{
 				if (arg.StartsWith("mod=", StringComparison.Ordinal))
 					mod = arg[4..];
+				else if (arg.StartsWith("rs=", StringComparison.Ordinal))
+					Platform.BrowserInputScale = float.Parse(arg[3..], System.Globalization.CultureInfo.InvariantCulture);
 				else if (arg.Contains(','))
 				{
 					a.Add("Graphics.Mode=Windowed");

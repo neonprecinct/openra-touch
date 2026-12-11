@@ -119,7 +119,7 @@ namespace Eluant
         public static extern int lua_gettop(IntPtr L);
 
         [DllImport(LUA_DLL, CallingConvention=LUA_CALLING_CONVENTION)]
-        public static extern int lua_insert(IntPtr L, int index);
+        public static extern void lua_insert(IntPtr L, int index);
 
         [DllImport(LUA_DLL, CallingConvention=LUA_CALLING_CONVENTION)]
         public static extern int lua_iscfunction(IntPtr L, int index);

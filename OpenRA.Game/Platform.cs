@@ -26,6 +26,9 @@ namespace OpenRA
 		public static Architecture CurrentArchitecture => RuntimeInformation.ProcessArchitecture;
 		public static readonly Guid SessionGUID = Guid.NewGuid();
 
+		/// <summary>Browser builds: canvas pixels per CSS pixel when rendering below the page resolution.</summary>
+		public static float BrowserInputScale = 1f;
+
 		static readonly Lazy<PlatformType> LazyCurrentPlatform = Exts.Lazy(GetCurrentPlatform);
 
 		static bool engineDirAccessed;

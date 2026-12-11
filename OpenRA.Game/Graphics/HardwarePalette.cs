@@ -129,8 +129,29 @@ namespace OpenRA.Graphics
 				CopyPaletteToBuffer(indices[kvp.Key], kvp.Value);
 		}
 
+		byte[] uploadedBuffer;
+		float[] uploadedColorShifts;
+
 		void CopyBufferToTexture()
 		{
+			// Browser: texture uploads are expensive (CPU swizzle + copy to the GPU process); skip unchanged palettes
+			if (OperatingSystem.IsBrowser())
+			{
+				if (uploadedBuffer == null || uploadedBuffer.Length != buffer.Length || !buffer.AsSpan().SequenceEqual(uploadedBuffer))
+				{
+					Texture.SetData(buffer, Palette.Size, Height);
+					uploadedBuffer = (byte[])buffer.Clone();
+				}
+
+				if (uploadedColorShifts == null || uploadedColorShifts.Length != colorShiftBuffer.Length || !colorShiftBuffer.AsSpan().SequenceEqual(uploadedColorShifts))
+				{
+					ColorShifts.SetFloatData(colorShiftBuffer, 2, Height);
+					uploadedColorShifts = (float[])colorShiftBuffer.Clone();
+				}
+
+				return;
+			}
+
 			Texture.SetData(buffer, Palette.Size, Height);
 			ColorShifts.SetFloatData(colorShiftBuffer, 2, Height);
 		}
