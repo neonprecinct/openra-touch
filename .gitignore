@@ -71,3 +71,6 @@ OpenRA.Web/bin/
 OpenRA.Web/obj/
 thirdparty/Eluant.Web/obj/
 thirdparty/Eluant.Web/bin/
+
+# Generated Android asset bundle (build artifact, regenerate before building the APK)
+OpenRA.Android/assets/openra-data.zip
