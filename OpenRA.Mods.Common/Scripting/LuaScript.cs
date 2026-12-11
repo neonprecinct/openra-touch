@@ -41,6 +41,13 @@ namespace OpenRA.Mods.Common.Scripting
 
 		void IWorldLoaded.WorldLoaded(World world, WorldRenderer worldRenderer)
 		{
+			// Browser (WebAssembly): Eluant needs native->managed callbacks, which wasm cannot create for delegates.
+			if (System.OperatingSystem.IsBrowser())
+			{
+				Log.Write("debug", "Lua map scripts are not supported in the browser build; skipping.");
+				return;
+			}
+
 			var scripts = info.Scripts ?? Enumerable.Empty<string>();
 			Context = new ScriptContext(world, worldRenderer, scripts);
 			Context.WorldLoaded();
@@ -48,7 +55,7 @@ namespace OpenRA.Mods.Common.Scripting
 
 		void ITick.Tick(Actor self)
 		{
-			Context.Tick();
+			Context?.Tick();
 		}
 
 		void INotifyActorDisposing.Disposing(Actor self)
@@ -61,6 +68,6 @@ namespace OpenRA.Mods.Common.Scripting
 			disposed = true;
 		}
 
-		public bool FatalErrorOccurred => Context.FatalErrorOccurred;
+		public bool FatalErrorOccurred => Context?.FatalErrorOccurred ?? false;
 	}
 }
