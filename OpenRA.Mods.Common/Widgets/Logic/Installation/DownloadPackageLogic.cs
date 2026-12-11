@@ -402,7 +402,8 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 							var total = st.GetProperty("total").GetInt64();
 							var read = st.GetProperty("read").GetInt64();
 							var pct = total > 0 ? (int)(read * 100 / total) : 0;
-							Game.RunAfterTick(() => onProgress(total, read, pct));
+							if (read > 0)
+								Game.RunAfterTick(() => onProgress(total, read, pct));
 							break;
 						}
 
