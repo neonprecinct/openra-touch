@@ -1,0 +1,3 @@
+<Project>
+  <!-- Stand-alone: do not inherit the OpenRA engine build settings/analyzers -->
+</Project>

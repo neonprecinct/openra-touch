@@ -69,3 +69,5 @@ mods/polanie/
 bin-web/
 OpenRA.Web/bin/
 OpenRA.Web/obj/
+thirdparty/Eluant.Web/obj/
+thirdparty/Eluant.Web/bin/

@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- OpenRA-Eluant (MIT, https://github.com/OpenRA/Eluant) patched for WebAssembly: the Lua->CLR callbacks are
+       [UnmanagedCallersOnly] function pointers instead of marshalled delegates (which wasm cannot create).
+       Only used by the browser build (-p:NpWeb=true); every other build keeps the OpenRA-Eluant package. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>Eluant</AssemblyName>
+    <RootNamespace>Eluant</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Optimize>true</Optimize>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <NoWarn>$(NoWarn);CS0618;CS0649;CS0168;CS0219;CS1591</NoWarn>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <RunAnalyzersDuringBuild>false</RunAnalyzersDuringBuild>
+    <IsTrimmable>false</IsTrimmable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="**/*.cs" Exclude="obj/**;bin/**" />
+    <EmbeddedResource Include="BindingSupport.lua" LogicalName="Eluant.BindingSupport.lua" />
+  </ItemGroup>
+</Project>

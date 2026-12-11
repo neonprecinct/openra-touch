@@ -16,6 +16,11 @@
     <WasmBuildNative>true</WasmBuildNative>
     <WasmAllowUndefinedSymbols>true</WasmAllowUndefinedSymbols>
     <WasmEmitSymbolMap>true</WasmEmitSymbolMap>
+    <!-- Speed over size for the AOT-compiled managed code (default is -Oz), no DWARF/names in the shipped wasm -->
+    <EmccCompileOptimizationFlag>-O2</EmccCompileOptimizationFlag>
+    <EmccLinkOptimizationFlag>-O2</EmccLinkOptimizationFlag>
+    <WasmNativeDebugSymbols>false</WasmNativeDebugSymbols>
+    <WasmNativeStrip>true</WasmNativeStrip>
     <WasmEnableThreads>false</WasmEnableThreads>
     <RunAOTCompilation Condition="'$(RunAOTCompilation)' == ''">false</RunAOTCompilation>
     <EmccInitialHeapSize>536870912</EmccInitialHeapSize>
@@ -30,6 +35,7 @@
     <TrimmerRootAssembly Include="OpenRA.Mods.Cnc" />
     <TrimmerRootAssembly Include="OpenRA.Mods.D2k" />
     <TrimmerRootAssembly Include="OpenRA.Platforms.Default" />
+    <TrimmerRootAssembly Include="Eluant" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\OpenRA.Game\OpenRA.Game.csproj" />
