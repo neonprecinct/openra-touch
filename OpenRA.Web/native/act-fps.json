@@ -1,0 +1,1 @@
+[{"wait":8},{"eval":"JSON.stringify([window.npFrames, window.npFrameMs])"},{"wait":5},{"eval":"JSON.stringify([window.npFrames, window.npFrameMs])"}]

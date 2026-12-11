@@ -195,4 +195,8 @@ class H(http.server.SimpleHTTPRequestHandler):
         return super().do_HEAD()
 
 print('Serving', root, 'on http://localhost:%d/  (Ctrl+C to stop)' % port)
-http.server.ThreadingHTTPServer((host, port), functools.partial(H, directory=root)).serve_forever()
+class Server(http.server.ThreadingHTTPServer):
+    request_queue_size = 256
+    daemon_threads = True
+
+Server((host, port), functools.partial(H, directory=root)).serve_forever()

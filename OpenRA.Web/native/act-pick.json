@@ -1,0 +1,1 @@
+[{"wait":2},{"shot":"/tmp/p1.png"},{"eval":"JSON.stringify([...document.querySelectorAll('.card')].map(c=>{const r=c.getBoundingClientRect();return [c.dataset.mod,Math.round(r.x+r.width/2),Math.round(r.y+r.height/2)]}))"}]

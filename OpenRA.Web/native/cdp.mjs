@@ -12,7 +12,7 @@ await new Promise(r => ws.onopen = r);
 const t0 = Date.now();
 ws.onmessage = m => { const d = JSON.parse(m.data); if (d.id && pend.has(d.id)) { pend.get(d.id)(d); pend.delete(d.id); }
   if (d.method === 'Runtime.consoleAPICalled') console.log('[' + ((Date.now() - t0) / 1000).toFixed(1) + 's] ' + d.params.args.map(a => a.value ?? a.description ?? '').join(' ').slice(0, 4000));
-  if (d.method === 'Runtime.exceptionThrown') console.log('[exc] ' + JSON.stringify(d.params.exceptionDetails).slice(0, 800)); };
+  if (d.method === 'Runtime.exceptionThrown') console.log('[exc] ' + (d.params.exceptionDetails.exception?.description || d.params.exceptionDetails.text || '').slice(0, 300).replace(/\n/g, ' | ')); };
 const send = (method, params = {}) => new Promise(r => { const i = ++id; pend.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
 await send('Runtime.enable'); await send('Page.enable');
 await send('Emulation.setDeviceMetricsOverride', { width: +(process.env.VW||1600), height: +(process.env.VH||900), deviceScaleFactor: 1, mobile: false });
