@@ -563,6 +563,11 @@ pdumpster:
 	RevealsShroud:
 		Range: 4c0
 	-MustBeDestroyed:
+	RequiresBuildableArea:
+		AreaTypes: building
+		Adjacent: 6
+	BaseProvider:
+		Range: 8c0
 	CustomSellValue:
 		Value: 600
 	GrantConditionOnCombatantOwner:

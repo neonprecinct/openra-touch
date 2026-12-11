@@ -466,7 +466,7 @@
 	Building:
 		Dimensions: 1,1
 		Footprint: x
-		TerrainTypes: Clear,Road
+		TerrainTypes: Clear,Road,Sidewalk,Building
 		RequiresBaseProvider: True
 		BuildSounds: place.wav
 		UndeploySounds: cash.wav
@@ -474,6 +474,7 @@
 		PreviewAlpha: 0.65
 	RequiresBuildableArea:
 		AreaTypes: building
+		Adjacent: 4
 	SoundOnDamageTransition:
 		DamagedSounds: expl_small.wav
 		DestroyedSounds: expl_building.wav

@@ -114,7 +114,7 @@
 
 World:
 	TerrainLighting:
-		Intensity: 0.85
+		Intensity: 0.82
 		BinSize: 4
 	Inherits: ^BaseWorld
 	ChatCommands:
