@@ -25,13 +25,29 @@ namespace OpenRA.Web
 			if (Environment.GetEnvironmentVariable("NP_NEVER_SET_THIS") == "touch-gl-stubs")
 				GLSignatureStubs.Touch();
 
-			var a = new List<string> { "Engine.EngineDir=/openra", "Engine.SupportDir=/support", "Game.Mod=neonprecinct" };
-
-			// main.js passes the canvas size so the game renders at the page's resolution
-			if (args.Length > 0 && args[0].Contains(','))
+			// main.js passes the canvas size ("W,H") and the game picked in the web game picker ("mod=<id>")
+			var mod = "neonprecinct";
+			var a = new List<string> { "Engine.EngineDir=/openra", "Engine.SupportDir=/support" };
+			foreach (var arg in args)
 			{
-				a.Add("Graphics.Mode=Windowed");
-				a.Add("Graphics.WindowedSize=" + args[0]);
+				if (arg.StartsWith("mod=", StringComparison.Ordinal))
+					mod = arg[4..];
+				else if (arg.Contains(','))
+				{
+					a.Add("Graphics.Mode=Windowed");
+					a.Add("Graphics.WindowedSize=" + arg);
+				}
+			}
+
+			a.Add("Game.Mod=" + mod);
+
+			try
+			{
+				OpenRA.Support.HttpClientFactory.BrowserProxyBase = ProxyBase();
+			}
+			catch (Exception e)
+			{
+				Console.WriteLine("[web] no download proxy: " + e.Message);
 			}
 
 			try
@@ -45,6 +61,9 @@ namespace OpenRA.Web
 				throw;
 			}
 		}
+
+		[JSImport("globalThis.npProxyBase")]
+		internal static partial string ProxyBase();
 
 		[JSExport]
 		public static bool Frame()

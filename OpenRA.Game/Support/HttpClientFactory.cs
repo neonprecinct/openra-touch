@@ -21,13 +21,37 @@ namespace OpenRA.Support
 
 		static readonly Lazy<HttpMessageHandler> Handler = new(GetHandler);
 
+		/// <summary>
+		/// Browser (WebAssembly) builds: cross-origin requests are routed through the CORS proxy in serve.py
+		/// ("<origin>/proxy?url="). Set by OpenRA.Web at startup.
+		/// </summary>
+		public static string BrowserProxyBase;
+
 		public static HttpClient Create()
 		{
 			return new HttpClient(Handler.Value, false);
 		}
 
+		sealed class BrowserProxyHandler : DelegatingHandler
+		{
+			public BrowserProxyHandler()
+				: base(new HttpClientHandler()) { }
+
+			protected override System.Threading.Tasks.Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, System.Threading.CancellationToken cancellationToken)
+			{
+				var uri = request.RequestUri;
+				if (BrowserProxyBase != null && uri != null && uri.IsAbsoluteUri && !BrowserProxyBase.StartsWith(uri.GetLeftPart(UriPartial.Authority) + "/", StringComparison.OrdinalIgnoreCase))
+					request.RequestUri = new Uri(BrowserProxyBase + Uri.EscapeDataString(uri.AbsoluteUri));
+
+				return base.SendAsync(request, cancellationToken);
+			}
+		}
+
 		static HttpMessageHandler GetHandler()
 		{
+			if (OperatingSystem.IsBrowser())
+				return new BrowserProxyHandler();
+
 			return new SocketsHttpHandler
 			{
 				// https://github.com/dotnet/corefx/issues/26895
