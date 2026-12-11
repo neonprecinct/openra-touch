@@ -116,6 +116,8 @@ namespace OpenRA.Widgets
 			Root.DrawOuter();
 		}
 
+		static int debugUiClicks = 12;
+
 		public static bool HandleInput(MouseInput mi)
 		{
 			var wasMouseOver = MouseOverWidget;
@@ -129,6 +131,9 @@ namespace OpenRA.Widgets
 
 			if (!handled && Root.HandleMouseInputOuter(mi))
 				handled = true;
+
+			if (OperatingSystem.IsBrowser() && mi.Event != MouseInputEvent.Move && debugUiClicks-- > 0)
+				Console.WriteLine($"[ui] {mi.Event} {mi.Button} at {mi.Location} tap={mi.MultiTapCount} handled={handled} focus={MouseFocusWidget?.Id} over={MouseOverWidget?.Id}");
 
 			if (mi.Event == MouseInputEvent.Move)
 			{
