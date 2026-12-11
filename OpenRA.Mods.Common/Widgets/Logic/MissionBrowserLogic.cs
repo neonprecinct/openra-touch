@@ -85,6 +85,15 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 		readonly Dictionary<string, string> missionOptions = [];
 		PanelType panel = PanelType.MissionInfo;
 
+		// Browser (WebAssembly) builds are single-threaded: run the work on the main thread after this tick instead
+		static void RunBackground(Action action)
+		{
+			if (OperatingSystem.IsBrowser())
+				Game.RunAfterTick(action);
+			else
+				new Thread(() => action()).Start();
+		}
+
 		[ObjectCreator.UseCtor]
 		public MissionBrowserLogic(Widget widget, ModData modData, World world, Action onStart, Action onExit, string initialMap)
 		{
@@ -208,11 +217,11 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			}
 
 			// Preload map preview to reduce jank
-			new Thread(() =>
+			RunBackground(() =>
 			{
 				foreach (var p in allPreviews)
 					p.GetMinimap();
-			}).Start();
+			});
 
 			var startButton = widget.Get<ButtonWidget>("STARTGAME_BUTTON");
 			startButton.OnClick = () => StartMissionClicked(onExit);
@@ -288,7 +297,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			var infoVideo = "";
 			var infoVideoVisible = false;
 
-			new Thread(() =>
+			RunBackground(() =>
 			{
 				var missionData = preview.WorldActorInfo.TraitInfoOrDefault<MissionDataInfo>();
 				if (missionData != null)
@@ -313,7 +322,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 						}
 					});
 				}
-			}).Start();
+			});
 
 			startBriefingVideoButton.IsVisible = () => briefingVideoVisible && playingVideo != PlayingVideo.Briefing;
 			startBriefingVideoButton.OnClick = () => PlayVideo(videoPlayer, briefingVideo, PlayingVideo.Briefing);
