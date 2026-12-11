@@ -53,6 +53,9 @@ namespace OpenRA
 		internal static OrderManager OrderManager;
 		static Server.Server server;
 
+		/// <summary>The in-process server, used by browser builds to connect without sockets.</summary>
+		internal static Server.Server LocalServer => server;
+
 		public static MersenneTwister CosmeticRandom = new(); // not synced
 
 		public static Renderer Renderer;
@@ -552,6 +555,8 @@ namespace OpenRA
 			worldRenderer?.Dispose();
 			worldRenderer = null;
 			server?.Shutdown();
+			if (OperatingSystem.IsBrowser())
+				server?.BrowserPump();
 			OrderManager?.Dispose();
 
 			if (ModData != null)
@@ -568,17 +573,22 @@ namespace OpenRA
 
 			ModData = new ModData(manifest, Mods, true);
 
+			BootTrace("moddata");
 			LocalPlayerProfile = new LocalPlayerProfile(Path.Combine(Platform.SupportDir, Settings.Game.AuthProfile), ModData.GetOrCreate<PlayerDatabase>());
 
 			if (!ModData.LoadScreen.BeforeLoad(ModData))
 				return;
 
+			BootTrace("beforeload");
 			ModData.InitializeLoaders(ModData.DefaultFileSystem);
+			BootTrace("loaders");
 			Renderer.InitializeFonts(ModData);
 
+			BootTrace("fonts");
 			using (new PerfTimer("LoadMaps"))
 				ModData.MapCache.LoadMaps(ModData);
 
+			BootTrace("maps");
 			Cursor?.Dispose();
 			Cursor = new CursorManager(ModData);
 
@@ -593,6 +603,7 @@ namespace OpenRA
 			PerfHistory.Items["render_flip"].HasNormalTick = false;
 			PerfHistory.Items["terrain_lighting"].HasNormalTick = false;
 
+			BootTrace("cursor");
 			JoinLocal();
 
 			try
@@ -602,7 +613,14 @@ namespace OpenRA
 			}
 			catch { }
 
+			BootTrace("joinlocal");
 			ModData.LoadScreen.StartGame(args);
+		}
+
+		static void BootTrace(string step)
+		{
+			if (OperatingSystem.IsBrowser())
+				Console.WriteLine($"[boot] {step} t={RunTime}");
 		}
 
 		public static string GetCustomContentPath()
@@ -986,6 +1004,9 @@ namespace OpenRA
 		/// <summary>One pass of the game loop. Returns false when it would have slept (browser builds yield to the JS event loop instead).</summary>
 		static bool LoopIteration()
 		{
+			if (OperatingSystem.IsBrowser())
+				server?.BrowserPump();
+
 			ref var nextLogic = ref loopNextLogic;
 			ref var nextRender = ref loopNextRender;
 			ref var forcedNextRender = ref loopForcedNextRender;
@@ -1161,6 +1182,8 @@ namespace OpenRA
 		public static void CloseServer()
 		{
 			server?.Shutdown();
+			if (OperatingSystem.IsBrowser())
+				server?.BrowserPump();
 		}
 
 		public static T CreateObject<T>(string name)
@@ -1187,7 +1210,7 @@ namespace OpenRA
 				Name = "Skirmish Game",
 				Map = map,
 				AdvertiseOnline = false,
-				AdvertiseOnLocalNetwork = !isSkirmish
+				AdvertiseOnLocalNetwork = !isSkirmish && !OperatingSystem.IsBrowser()
 			};
 
 			// Always connect to local games using the same loopback connection

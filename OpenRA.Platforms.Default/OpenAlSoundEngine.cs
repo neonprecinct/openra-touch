@@ -655,6 +655,10 @@ namespace OpenRA.Platforms.Default
 				cts.Cancel();
 			}
 
+			// Browser builds are single-threaded: the task cannot complete while we block, it observes the cancellation instead
+			if (OperatingSystem.IsBrowser())
+				return;
+
 			try
 			{
 				playTask.Wait();

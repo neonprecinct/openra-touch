@@ -111,9 +111,30 @@ namespace OpenRA.Network
 		volatile int clientId;
 		bool disposed;
 
+		// Browser (WebAssembly) in-memory connection to the local server
+		readonly LocalPipe pipe;
+		readonly List<byte> pipeReadBuffer = [];
+		bool pipeHandshakeDone;
+
 		public NetworkConnection(ConnectionTarget target)
 		{
 			Target = target;
+			if (OperatingSystem.IsBrowser())
+			{
+				var server = Game.LocalServer;
+				if (server == null)
+				{
+					ErrorMessage = "Only the local server is available in the browser";
+					connectionState = ConnectionState.NotConnected;
+					return;
+				}
+
+				pipe = new LocalPipe();
+				EndPoint = new IPEndPoint(IPAddress.Loopback, 0);
+				server.ConnectLocalPipe(pipe);
+				return;
+			}
+
 			new Thread(NetworkConnectionConnect)
 			{
 				Name = $"{GetType().Name} (connect to {target})",
@@ -121,7 +142,61 @@ namespace OpenRA.Network
 			}.Start();
 		}
 
-		public ConnectionState ConnectionState => connectionState;
+		public ConnectionState ConnectionState
+		{
+			get
+			{
+				PumpLocalPipe();
+				return connectionState;
+			}
+		}
+
+		void PumpLocalPipe()
+		{
+			if (pipe == null || disposed)
+				return;
+
+			Game.LocalServer?.BrowserPump();
+
+			while (pipe.ToClient.TryDequeue(out var chunk))
+				pipeReadBuffer.AddRange(chunk);
+
+			if (!pipeHandshakeDone)
+			{
+				if (pipeReadBuffer.Count < 8)
+					return;
+
+				var handshakeProtocol = BitConverter.ToInt32(pipeReadBuffer.GetRange(0, 4).ToArray(), 0);
+				clientId = BitConverter.ToInt32(pipeReadBuffer.GetRange(4, 4).ToArray(), 0);
+				pipeReadBuffer.RemoveRange(0, 8);
+				if (handshakeProtocol != ProtocolVersion.Handshake)
+				{
+					ErrorMessage = "Connection failed";
+					connectionState = ConnectionState.NotConnected;
+					pipe.ClientClosed = true;
+					return;
+				}
+
+				pipeHandshakeDone = true;
+				connectionState = ConnectionState.Connected;
+			}
+
+			while (pipeReadBuffer.Count >= 8)
+			{
+				var header = pipeReadBuffer.GetRange(0, 8).ToArray();
+				var len = BitConverter.ToInt32(header, 0);
+				var client = BitConverter.ToInt32(header, 4);
+				if (pipeReadBuffer.Count < 8 + len)
+					break;
+
+				var buf = pipeReadBuffer.GetRange(8, len).ToArray();
+				pipeReadBuffer.RemoveRange(0, 8 + len);
+				receivedPackets.Enqueue((client, buf));
+			}
+
+			if (pipe.ServerClosed && pipe.ToClient.Count == 0)
+				connectionState = ConnectionState.NotConnected;
+		}
 
 		public IPEndPoint EndPoint { get; private set; }
 
@@ -274,7 +349,13 @@ namespace OpenRA.Network
 				}
 
 				queuedSyncPackets.Clear();
-				ms.WriteTo(tcp.GetStream());
+				if (pipe != null)
+				{
+					if (!pipe.ServerClosed)
+						pipe.ToServer.Enqueue(ms.ToArray());
+				}
+				else
+					ms.WriteTo(tcp.GetStream());
 			}
 			catch (SocketException) { /* drop this on the floor; we'll pick up the disconnect from the reader thread */ }
 			catch (ObjectDisposedException) { /* ditto */ }
@@ -284,6 +365,8 @@ namespace OpenRA.Network
 
 		void IConnection.Receive(OrderManager orderManager)
 		{
+			PumpLocalPipe();
+
 			// Locally generated orders
 			while (sentImmediateOrders.TryDequeue(out var i))
 			{
@@ -380,6 +463,8 @@ namespace OpenRA.Network
 			// Closing the stream will cause any reads on the receiving thread to throw.
 			// This will mark the connection as no longer connected and the thread will terminate cleanly.
 			tcp?.Close();
+			if (pipe != null)
+				pipe.ClientClosed = true;
 
 			Recorder?.Dispose();
 		}

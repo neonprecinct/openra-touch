@@ -9,11 +9,14 @@
     <Nullable>disable</Nullable>
     <InvariantGlobalization>true</InvariantGlobalization>
     <PredefinedCulturesOnly>false</PredefinedCulturesOnly>
+    <!-- AOT requires trimming; partial mode only trims framework assemblies. OpenRA uses heavy reflection. -->
+    <PublishTrimmed Condition="'$(RunAOTCompilation)' == 'true'">true</PublishTrimmed>
+    <TrimMode>partial</TrimMode>
+    <SuppressTrimAnalysisWarnings>true</SuppressTrimAnalysisWarnings>
     <WasmBuildNative>true</WasmBuildNative>
     <WasmAllowUndefinedSymbols>true</WasmAllowUndefinedSymbols>
     <WasmEmitSymbolMap>true</WasmEmitSymbolMap>
     <WasmEnableThreads>false</WasmEnableThreads>
-    <PublishTrimmed>false</PublishTrimmed>
     <RunAOTCompilation Condition="'$(RunAOTCompilation)' == ''">false</RunAOTCompilation>
     <EmccInitialHeapSize>536870912</EmccInitialHeapSize>
     <EmccExtraLDFlags>-sUSE_SDL=2 -lopenal -lidbfs.js -sMAX_WEBGL_VERSION=2 -sMIN_WEBGL_VERSION=2 -sGL_ENABLE_GET_PROC_ADDRESS=1 -sALLOW_MEMORY_GROWTH=1 -sFORCE_FILESYSTEM=1 -sSUPPORT_LONGJMP=wasm</EmccExtraLDFlags>
@@ -21,6 +24,10 @@
   </PropertyGroup>
   <ItemGroup>
     <EmccExportedRuntimeMethod Include="FS" />
+    <TrimmerRootAssembly Include="OpenRA.Game" />
+    <TrimmerRootAssembly Include="OpenRA.Mods.Common" />
+    <TrimmerRootAssembly Include="OpenRA.Mods.Cnc" />
+    <TrimmerRootAssembly Include="OpenRA.Platforms.Default" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\OpenRA.Game\OpenRA.Game.csproj" />

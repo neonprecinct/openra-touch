@@ -18,6 +18,7 @@ using System.Linq;
 using System.Net;
 using System.Net.Sockets;
 using System.Threading;
+using OpenRA.Network;
 
 namespace OpenRA.Server
 {
@@ -55,6 +56,95 @@ namespace OpenRA.Server
 				Name = $"Client communication ({EndPoint}",
 				IsBackground = true
 			}.Start((server, socket));
+		}
+
+		// Browser (WebAssembly) in-memory connection state
+		readonly LocalPipe pipe;
+		readonly Server pipeServer;
+		readonly List<byte> pipeReadBuffer = [];
+		readonly Stopwatch pipeLastPingSent = Stopwatch.StartNew();
+		ReceiveState pipeState = ReceiveState.Header;
+		int pipeExpectLength = 8;
+		int pipeFrame;
+		bool pipeDone;
+
+		public Connection(Server server, LocalPipe pipe, string authToken)
+		{
+			PlayerIndex = server.ChooseFreePlayerIndex();
+			AuthToken = authToken;
+			EndPoint = new IPEndPoint(IPAddress.Loopback, 0);
+			this.pipe = pipe;
+			pipeServer = server;
+		}
+
+		/// <summary>Single-threaded equivalent of SendReceiveLoop for in-memory connections.</summary>
+		public void PumpLocalPipe()
+		{
+			if (pipe == null || pipeDone)
+				return;
+
+			while (pipe.ToServer.TryDequeue(out var chunk))
+			{
+				pipeReadBuffer.AddRange(chunk);
+				lastReceivedTime = Game.RunTime;
+				TimeoutMessageShown = false;
+			}
+
+			while (pipeReadBuffer.Count >= pipeExpectLength)
+			{
+				var bytes = pipeReadBuffer.GetRange(0, pipeExpectLength).ToArray();
+				pipeReadBuffer.RemoveRange(0, pipeExpectLength);
+
+				if (pipeState == ReceiveState.Header)
+				{
+					pipeExpectLength = BitConverter.ToInt32(bytes, 0) - 4;
+					pipeFrame = BitConverter.ToInt32(bytes, 4);
+					pipeState = ReceiveState.Data;
+					if (pipeExpectLength < 0)
+					{
+						ClosePipe();
+						return;
+					}
+				}
+				else
+				{
+					if (pipeExpectLength == 10 && bytes[0] == (byte)OrderType.Ping)
+					{
+						if (pingHistory.Count == MaxPingSamples)
+							pingHistory.Dequeue();
+
+						pingHistory.Enqueue((int)(Game.RunTime - BitConverter.ToInt64(bytes, 1)));
+						pipeServer.OnConnectionPing(this, pingHistory.ToArray(), bytes[9]);
+					}
+					else
+						pipeServer.OnConnectionPacket(this, pipeFrame, bytes);
+
+					pipeExpectLength = 8;
+					pipeState = ReceiveState.Header;
+				}
+			}
+
+			if (sendQueue.IsCompleted || pipe.ClientClosed)
+			{
+				ClosePipe();
+				return;
+			}
+
+			if (pipeLastPingSent.ElapsedMilliseconds > 1000 && TrySendData(CreatePingFrame()))
+				pipeLastPingSent.Restart();
+
+			while (sendQueue.TryTake(out var data, 0))
+				pipe.ToClient.Enqueue(data);
+		}
+
+		void ClosePipe()
+		{
+			if (pipeDone)
+				return;
+
+			pipeDone = true;
+			pipe.ServerClosed = true;
+			pipeServer.OnConnectionDisconnect(this);
 		}
 
 		static byte[] CreatePingFrame()
