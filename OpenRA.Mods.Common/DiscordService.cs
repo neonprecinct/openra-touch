@@ -63,6 +63,10 @@ namespace OpenRA.Mods.Common
 			if (Game.Renderer == null)
 				return;
 
+			// Discord RPC needs Process/IPC, unavailable in the browser
+			if (System.OperatingSystem.IsBrowser())
+				return;
+
 			client = new DiscordRpcClient(ApplicationId, autoEvents: true)
 			{
 				SkipIdenticalPresence = false
