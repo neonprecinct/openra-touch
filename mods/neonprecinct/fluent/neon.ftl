@@ -29,3 +29,12 @@ actor-taxblock-name = Tax Block
 notification-taxblock-captured = City block captured. Tax revenue incoming.
 
 actor-streetlamp-name = Street lamp
+
+actor-ptree1-name = Street prop
+actor-ptree2-name = Street prop
+actor-pcrates-name = Street prop
+actor-pbarrier-name = Street prop
+actor-pbench-name = Street prop
+actor-pnews-name = Street prop
+actor-phydrant-name = Street prop
+actor-pdumpster-name = Street prop

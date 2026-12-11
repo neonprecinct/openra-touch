@@ -7328,3 +7328,9 @@ Actors:
 		Owner: Neutral
 		Location: 53,18
 # np021
+	Prop0: pbench
+		Owner: Neutral
+		Location: 54,47
+	Prop1: pnews
+		Owner: Neutral
+		Location: 53,36

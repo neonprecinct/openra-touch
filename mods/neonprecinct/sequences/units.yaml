@@ -1066,3 +1066,52 @@ streetlamp:
 		Filename: streetlamp.png
 		Offset: -3,-28
 		ZOffset: 0
+
+# np030-props
+ptree1:
+	idle:
+		Filename: ptree1.png
+		Offset: 0,-21
+		ZOffset: 0
+
+ptree2:
+	idle:
+		Filename: ptree2.png
+		Offset: 0,-16
+		ZOffset: 0
+
+pcrates:
+	idle:
+		Filename: pcrates.png
+		Offset: 0,-11
+		ZOffset: 0
+
+pbarrier:
+	idle:
+		Filename: pbarrier.png
+		Offset: 0,-8
+		ZOffset: 0
+
+pbench:
+	idle:
+		Filename: pbench.png
+		Offset: 0,-8
+		ZOffset: 0
+
+pnews:
+	idle:
+		Filename: pnews.png
+		Offset: 0,-9
+		ZOffset: 0
+
+phydrant:
+	idle:
+		Filename: phydrant.png
+		Offset: 0,-7
+		ZOffset: 0
+
+pdumpster:
+	idle:
+		Filename: pdumpster.png
+		Offset: 0,-10
+		ZOffset: 0

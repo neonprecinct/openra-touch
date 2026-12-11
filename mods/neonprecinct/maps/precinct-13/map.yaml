@@ -2985,3 +2985,45 @@ Actors:
 		Owner: Neutral
 		Location: 56,39
 # np021
+	Prop0: pbench
+		Owner: Neutral
+		Location: 69,62
+	Prop1: pnews
+		Owner: Neutral
+		Location: 20,6
+	Prop2: pcrates
+		Owner: Neutral
+		Location: 68,33
+	Prop3: phydrant
+		Owner: Neutral
+		Location: 75,38
+	Prop4: pbench
+		Owner: Neutral
+		Location: 68,15
+	Prop5: phydrant
+		Owner: Neutral
+		Location: 68,4
+	Prop6: pnews
+		Owner: Neutral
+		Location: 75,8
+	Prop7: ptree1
+		Owner: Neutral
+		Location: 68,-4
+	Prop8: phydrant
+		Owner: Neutral
+		Location: 75,1
+	Prop9: pbench
+		Owner: Neutral
+		Location: 68,-23
+	Prop10: pcrates
+		Owner: Neutral
+		Location: 68,-28
+	Prop11: pbench
+		Owner: Neutral
+		Location: 116,6
+	Prop12: ptree1
+		Owner: Neutral
+		Location: 68,-47
+	Prop13: phydrant
+		Owner: Neutral
+		Location: 124,-6
