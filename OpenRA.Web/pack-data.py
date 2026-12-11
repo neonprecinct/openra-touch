@@ -20,7 +20,7 @@ def walk(path):
     return res
 
 packs = {
-    'core': [f for f in ('VERSION', 'AUTHORS') if os.path.exists(os.path.join(src, f))] + walk('glsl') + walk('mods/common') + tracked('mods/common-content'),
+    'core': [f for f in ('VERSION', 'AUTHORS', 'global mix database.dat') if os.path.exists(os.path.join(src, f))] + walk('glsl') + walk('mods/common') + tracked('mods/common-content'),
     'neonprecinct': walk('mods/neonprecinct'),
     'ra': tracked('mods/ra') + tracked('mods/ra-content'),
     'cnc': tracked('mods/cnc') + tracked('mods/cnc-content'),

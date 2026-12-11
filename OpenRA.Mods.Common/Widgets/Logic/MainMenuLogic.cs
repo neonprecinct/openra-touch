@@ -352,7 +352,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 									DisplayNews(newNews);
 
 									if (currentNews == null || newNews.Any(n => !currentNews.Select(c => c.DateTime).Contains(n.DateTime)))
-										OpenNewsPanel(newsButton);
+										OpenNewsPanel(newsButton, true);
 								});
 							}
 							catch (Exception e)
@@ -368,10 +368,10 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			}
 		}
 
-		void OpenNewsPanel(DropDownButtonWidget button)
+		void OpenNewsPanel(DropDownButtonWidget button, bool automatic = false)
 		{
 			newsOpen = true;
-			button.AttachPanel(newsPanel, () => newsOpen = false);
+			button.AttachPanel(newsPanel, () => newsOpen = false, automatic);
 		}
 
 		void OnRemoteDirectConnect(ConnectionTarget endpoint)
@@ -475,7 +475,6 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 		void StartSkirmishGame()
 		{
 			if (OperatingSystem.IsBrowser())
-				Console.WriteLine("[web] StartSkirmishGame");
 
 			SwitchMenu(MenuType.None);
 

@@ -116,9 +116,6 @@ namespace OpenRA.Widgets
 			Root.DrawOuter();
 		}
 
-		static int debugUiClicks = 12;
-		public static Widget DebugLastHandler;
-
 		public static bool HandleInput(MouseInput mi)
 		{
 			var wasMouseOver = MouseOverWidget;
@@ -130,12 +127,8 @@ namespace OpenRA.Widgets
 			if (MouseFocusWidget != null && MouseFocusWidget.HandleMouseInputOuter(mi))
 				handled = true;
 
-			DebugLastHandler = null;
 			if (!handled && Root.HandleMouseInputOuter(mi))
 				handled = true;
-
-			if (OperatingSystem.IsBrowser() && mi.Event != MouseInputEvent.Move && debugUiClicks-- > 0)
-				Console.WriteLine($"[ui] {mi.Event} {mi.Button} at {mi.Location} tap={mi.MultiTapCount} handled={handled} focus={MouseFocusWidget?.Id} over={MouseOverWidget?.Id} by={DebugLastHandler?.GetType().Name}:{DebugLastHandler?.Id} parent={DebugLastHandler?.Parent?.Id}");
 
 			if (mi.Event == MouseInputEvent.Move)
 			{
@@ -460,10 +453,7 @@ namespace OpenRA.Widgets
 			if (mi.Event == MouseInputEvent.Move && Ui.MouseOverWidget == null && !IgnoreMouseOver)
 				Ui.MouseOverWidget = this;
 
-			var h = HandleMouseInput(mi);
-			if (h && OperatingSystem.IsBrowser() && mi.Event != MouseInputEvent.Move)
-				Ui.DebugLastHandler = this;
-			return h;
+			return HandleMouseInput(mi);
 		}
 
 		public virtual bool HandleKeyPress(KeyInput e) { return false; }

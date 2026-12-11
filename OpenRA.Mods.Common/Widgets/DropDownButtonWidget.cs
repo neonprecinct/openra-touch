@@ -124,7 +124,11 @@ namespace OpenRA.Mods.Common.Widgets
 		}
 
 		public void AttachPanel(Widget p) { AttachPanel(p, null); }
-		public void AttachPanel(Widget p, Action onCancel)
+		public void AttachPanel(Widget p, Action onCancel) { AttachPanel(p, onCancel, false); }
+
+		/// <param name="passThroughClicks">Clicking outside closes the panel and still reaches the widget underneath
+		/// (for panels that open by themselves, e.g. the news, so the player's first click is not swallowed).</param>
+		public void AttachPanel(Widget p, Action onCancel, bool passThroughClicks)
 		{
 			if (panel != null)
 			{
@@ -138,7 +142,8 @@ namespace OpenRA.Mods.Common.Widgets
 			// Mask to prevent any clicks from being sent to other widgets
 			fullscreenMask = new MaskWidget
 			{
-				Bounds = new WidgetBounds(0, 0, Game.Renderer.Resolution.Width, Game.Renderer.Resolution.Height)
+				Bounds = new WidgetBounds(0, 0, Game.Renderer.Resolution.Width, Game.Renderer.Resolution.Height),
+				PassThrough = passThroughClicks
 			};
 
 			fullscreenMask.OnMouseDown += mi => { Game.Sound.PlayNotification(ModRules, null, "Sounds", ClickSound, null); RemovePanel(); };
@@ -237,11 +242,13 @@ namespace OpenRA.Mods.Common.Widgets
 	public class MaskWidget : Widget
 	{
 		public event Action<MouseInput> OnMouseDown = _ => { };
+		public bool PassThrough;
 		public MaskWidget() { }
 		public MaskWidget(MaskWidget other)
 			: base(other)
 		{
 			OnMouseDown = other.OnMouseDown;
+			PassThrough = other.PassThrough;
 		}
 
 		public override bool HandleMouseInput(MouseInput mi)
@@ -252,7 +259,7 @@ namespace OpenRA.Mods.Common.Widgets
 			if (mi.Event == MouseInputEvent.Down)
 				OnMouseDown(mi);
 
-			return true;
+			return !PassThrough;
 		}
 
 		public override string GetCursor(int2 pos) { return null; }
