@@ -1,0 +1,1 @@
+[{"wait":15},{"eval":"(()=>{try{return JSON.stringify(npRuntime.Module.FS.readdir('/support/Content/d2k/v3').length)}catch(e){return String(e)}})()"},{"nav":"about:blank"},{"wait":2},{"nav":"http://127.0.0.1:8099/?mod=d2k"},{"wait":12},{"eval":"'second load done'"}]

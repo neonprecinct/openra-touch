@@ -27,6 +27,7 @@ for (const a of acts) {
   if (a.key) { await send('Input.dispatchKeyEvent', { type: 'keyDown', key: a.key, code: a.code || a.key, windowsVirtualKeyCode: a.vk || 0 }); await sleep(50); await send('Input.dispatchKeyEvent', { type: 'keyUp', key: a.key, code: a.code || a.key, windowsVirtualKeyCode: a.vk || 0 }); }
   if (a.eval) { const r = await send('Runtime.evaluate', { expression: a.eval, returnByValue: true }); console.log('[eval] ' + JSON.stringify(r.result?.result?.value)); }
   if (a.profile) { await send('Profiler.enable'); await send('Profiler.setSamplingInterval',{interval:500}); await send('Profiler.start'); await sleep(a.profile*1000); const r = await send('Profiler.stop'); const pr = r.result.profile; const self = new Map(); const dt = pr.timeDeltas; const byId = new Map(pr.nodes.map(n=>[n.id,n])); const cnt=new Map(); for (const sId of pr.samples) cnt.set(sId,(cnt.get(sId)||0)+1); let tot=0; for (const [nid,c] of cnt) { const n=byId.get(nid); const k=(n.callFrame.functionName||'(anon)')+' @'+(n.callFrame.url||'').split('/').pop(); self.set(k,(self.get(k)||0)+c); tot+=c; } console.log('[prof] samples '+tot); for (const [k,c] of [...self].sort((a,b)=>b[1]-a[1]).slice(0,a.top||30)) console.log('[prof] '+(100*c/tot).toFixed(1)+'% '+k); }
+  if (a.nav) { console.log('[nav] ' + a.nav); await send('Page.navigate', { url: a.nav }); }
   if (a.shot) await shotAt(a.shot);
 }
 while (Date.now() < end) await sleep(500);
