@@ -40,6 +40,11 @@ def reset():
     fo = bpy.data.objects.new('fill', fill); sc.collection.objects.link(fo)
     fo.rotation_euler = (math.radians(60), 0, math.radians(-45))
     fill.cycles.cast_shadow = False if hasattr(fill.cycles,'cast_shadow') else None
+    # 0.3.0 rim lights from behind: cool cyan back-left, magenta back-right (no shadows)
+    for nm, col, az, en in (('rimc', (0.25, 0.7, 1.0), 180 - 40, 1.4), ('rimm', (1.0, 0.25, 0.85), 180 + 40, 1.0)):
+        L = bpy.data.lights.new(nm, 'SUN'); L.energy = en; L.color = col; L.angle = math.radians(4)
+        L.use_shadow = False
+        o = bpy.data.objects.new(nm, L); sc.collection.objects.link(o); o.rotation_euler = (math.radians(70), 0, math.radians(az))
     # shadow catcher
     bpy.ops.mesh.primitive_plane_add(size=40, location=(0, 0, 0))
     g = bpy.context.active_object; g.name = 'ground'
@@ -180,7 +185,7 @@ def render_to(path):
 
 def clear_models():
     for o in list(bpy.context.scene.objects):
-        if o.type in ('MESH', 'EMPTY') and o.name != 'ground':
+        if o.type in ('MESH', 'EMPTY', 'FONT', 'CURVE') and o.name != 'ground':
             bpy.data.objects.remove(o, do_unlink=True)
     for me in list(bpy.data.meshes):
         if me.users == 0: bpy.data.meshes.remove(me)

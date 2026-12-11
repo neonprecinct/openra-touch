@@ -5,6 +5,8 @@ import bpy
 import blib as B
 import manifest as A
 import models as MD
+import detail030 as D
+US = A.UNIT_SCALE
 TMP = os.path.join(os.path.dirname(__file__), 'tmp')
 args = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 FAC = lambda i: 'police' if i[0] == 'p' or i in ('riot', 'swat', 'intc', 'rmech') else 'hackers'
@@ -43,23 +45,25 @@ JOBS = []
 def job(sheet, w, h, n, kind='sprite', **kw):
     JOBS.append(dict(sheet=sheet, w=w, h=h, n=n, kind=kind, **kw))
 
-def render_facings(sheet, w, h, build, n=32, ground=True, override=None):
+def render_facings(sheet, w, h, build, n=32, ground=True, override=None, scale=1.0):
     d = out_dir(sheet)
     setup(w, h, ground=ground)
     M = B.std_mats(); m = B.Model(); build(m, M)
+    m.root.scale = (scale, scale, scale)
     if override is not None: bpy.context.scene.view_layers[0].material_override = override
     for i in range(n):
         m.root.rotation_euler = (0, 0, math.radians(i * 360 / n))
         B.render_to(os.path.join(d, '%04d.png' % i))
     job(sheet, w, h, n)
 
-def render_icon(sheet, build, span, yaw=150, zoff=0.0, ground=False, anchor=None):
+def render_icon(sheet, build, span, yaw=150, zoff=0.0, ground=False, anchor=None, scale=1.0):
     d = out_dir(sheet)
     iw, ih = A.ICON
     setup(iw, ih, ortho=span, ground=ground)
     cam = bpy.context.scene.camera
     cam.location = (cam.location[0], cam.location[1] + zoff * 0.5, cam.location[2] + zoff * 0.866)
     M = B.std_mats(); m = B.Model(); build(m, M)
+    m.root.scale = (scale, scale, scale)
     m.root.rotation_euler = (0, 0, math.radians(yaw))
     B.render_to(os.path.join(d, '0000.png'))
     job(sheet, iw, ih, 1, kind='icon')
@@ -72,16 +76,19 @@ def do_vehicle(vid):
 def _do_vehicle(vid):
     sz, tur = A.VEHICLES[vid]
     body, turret = MD.VEH[vid]
-    render_facings(vid, sz, sz, lambda m, M: body(m, M))
+    fac = FAC(vid)
+    def bodyd(m, M):
+        body(m, M); D.vehicle(m, M, fac, turret=bool(tur))
+    render_facings(vid, sz, sz, bodyd, scale=US)
     if tur:
         dz = -0.125 if vid == 'intc' else 0.0
         ts = A.TURRET_SIZE[vid]
-        render_facings(vid + '-turret', ts, ts, lambda m, M: (turret(m, M, dz) if vid == 'intc' else turret(m, M)), ground=False)
+        render_facings(vid + '-turret', ts, ts, lambda m, M: (turret(m, M, dz) if vid == 'intc' else turret(m, M)), ground=False, scale=US)
     def both(m, M):
-        body(m, M)
+        bodyd(m, M)
         if turret and vid != 'bike': turret(m, M)
-    render_facings(vid + '.husk', sz, sz, both, override=charred())
-    render_icon(vid + '-icon', both, sz / 24 * 0.95, zoff=0.12)
+    render_facings(vid + '.husk', sz, sz, both, override=charred(), scale=US)
+    render_icon(vid + '-icon', both, sz / 24 * 0.95, zoff=0.12 * US, scale=US)
 
 def do_aircraft(aid):
     B.btex.FLAGS.update(panels=True, livery=FAC(aid))
@@ -90,8 +97,13 @@ def do_aircraft(aid):
 
 def _do_aircraft(aid):
     sz = A.AIRCRAFT[aid]
-    render_facings(aid, sz, sz, lambda m, M: MD.AIR[aid](m, M), ground=False)
-    render_icon(aid + '-icon', lambda m, M: MD.AIR[aid](m, M), sz / 24 * 0.85)
+    def bd(m, M):
+        MD.AIR[aid](m, M); D.vehicle(m, M, FAC(aid), aircraft=True)
+        if aid == 'pdrone': D.searchlight(m, M)
+    def bi(m, M):
+        MD.AIR[aid](m, M); D.vehicle(m, M, FAC(aid), aircraft=True)
+    render_facings(aid, sz, sz, bd, ground=False, scale=US)
+    render_icon(aid + '-icon', bi, sz / 24 * 0.85, scale=US)
 
 def do_infantry(iid):
     # 0.2.1: brighter cool rim/fill so small infantry read against dark streets
@@ -106,7 +118,7 @@ def _do_infantry(iid):
         nonlocal k
         setup(A.INF_SIZE, A.INF_SIZE)
         M = B.std_mats(); m = B.Model(); MD.infantry(m, M, iid, pose, t)
-        m.root.scale = (1.15, 1.15, 1.15)
+        m.root.scale = (1.15 * US, 1.15 * US, 1.15 * US)
         m.root.rotation_euler = (0, 0, math.radians(fac * 45))
         B.render_to(os.path.join(d, '%04d.png' % k)); k += 1
     for f in range(8): frame('stand', 0, f)
@@ -118,7 +130,7 @@ def _do_infantry(iid):
     for i in range(6): frame('die2', i / 5, 3)
     frame('crushed', 1, 5)
     job(iid, A.INF_SIZE, A.INF_SIZE, k)
-    render_icon(iid + '-icon', lambda m, M: MD.infantry(m, M, iid, 'stand', 0), 0.75, yaw=160, zoff=0.25)
+    render_icon(iid + '-icon', lambda m, M: MD.infantry(m, M, iid, 'stand', 0), 0.75 * US, yaw=160, zoff=0.25 * US, scale=US)
 
 def do_building(bid):
     w, h, height, zs = A.BUILDINGS[bid]
@@ -127,6 +139,7 @@ def do_building(bid):
     fac = 'police' if bid[0] == 'p' else 'hackers'
     def build(m, M):
         MD.building(m, M, bid, w, h, fac)
+        D.faction(m, M, bid, w, h, fac, zs)
         m.root.scale = (1, 1, zs)
         m.root.rotation_euler = (0, 0, math.radians(-45))
     for k in range(2 + A.MAKE_FRAMES):
@@ -158,7 +171,7 @@ def do_city(cid):
     seed = sum(ord(c) * (i + 3) for i, c in enumerate(cid))
     for k in range(2):
         setup(W, H, anchor_px=cy, ground=False)
-        M = B.std_mats(); m = B.Model(); MD.skyscraper(m, M, w, h, height, seed)
+        M = B.std_mats(); m = B.Model(); MD.skyscraper(m, M, w, h, height, seed); D.city(m, M, w, h, height, seed)
         m.root.rotation_euler = (0, 0, math.radians(-45))
         if k == 1: dim_emission(list(m.root.children_recursive))
         B.render_to(os.path.join(d, '%04d.png' % k))

@@ -11,14 +11,17 @@ MAKE_FRAMES = 12
 ISO = True
 HEIGHT_PX = 29.39
 # vehicles: id -> (frame size, has_turret)
-VEHICLES = {
+# 0.3.0: units 1.4x bigger (UNIT_SCALE applied to the models, frames grown to match)
+UNIT_SCALE = 1.4
+_u = lambda px: int(round(px * UNIT_SCALE / 4.0)) * 4
+VEHICLES = {k: (_u(v), t) for k, (v, t) in {
  'intc': (56, True), 'papc': (64, False), 'swat': (68, True), 'rmech': (76, True), 'ptruck': (76, False), 'pmcv': (88, False),
  'bike': (56, False), 'hcar': (60, True), 'spider': (88, True), 'hvan': (76, False), 'hmcv': (96, False),
-}
-TURRET_SIZE = {'intc': 44, 'swat': 56, 'rmech': 64, 'hcar': 48, 'spider': 64}
-AIRCRAFT = {'pdrone': 76, 'gdrone': 84}
+}.items()}
+TURRET_SIZE = {k: _u(v) for k, v in {'intc': 44, 'swat': 56, 'rmech': 64, 'hcar': 48, 'spider': 64}.items()}
+AIRCRAFT = {k: _u(v) for k, v in {'pdrone': 76, 'gdrone': 84}.items()}
 INFANTRY = ['riot', 'peng', 'hkr', 'cyb', 'heng']
-INF_SIZE = 40
+INF_SIZE = 56
 # buildings: id -> (cells w, cells h, model height in cells after z-scale, z-scale applied to the model)
 BUILDINGS = {
  'phq': (3, 3, 4.6, 1.9), 'psub': (2, 2, 1.3, 1.4), 'pdepot': (3, 3, 1.8, 1.4), 'pbar': (2, 2, 1.6, 1.5), 'pmotor': (3, 3, 1.4, 1.5), 'phpad': (2, 2, 0.5, 1.0),

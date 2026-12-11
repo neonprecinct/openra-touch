@@ -1255,6 +1255,7 @@ tx33c:
 		BlueTint: 0.022
 		UpdateInterval: 50
 
+# np030 brighter streetlamp pools
 streetlamp:
 	RenderSprites:
 	WithSpriteBody:
@@ -1265,10 +1266,10 @@ streetlamp:
 	Immobile:
 		OccupiesSpace: false
 	TerrainLightSource:
-		Range: 3c0
-		Intensity: 0.05
-		RedTint: 0.30
-		GreenTint: 0.18
-		BlueTint: 0.04
+		Range: 4c0
+		Intensity: 0.11
+		RedTint: 0.34
+		GreenTint: 0.24
+		BlueTint: 0.10
 	MapEditorData:
 		Categories: City
