@@ -10,11 +10,23 @@ function fit() {
 }
 fit();
 
+async function fetchRetry(url, kind) {
+  let last;
+  for (let i = 0; i < 4; i++) {
+    try {
+      const r = await fetch(url, { cache: 'no-store' });
+      if (!r.ok) throw new Error(url + ': HTTP ' + r.status);
+      return kind === 'json' ? await r.json() : await r.arrayBuffer();
+    } catch (e) { last = e; console.warn('[web] fetch retry ' + url + ': ' + e); await new Promise(r => setTimeout(r, 500 * (i + 1))); }
+  }
+  throw last;
+}
+
 async function loadData(FS) {
   setStatus('Downloading game data…');
   const [idx, blob] = await Promise.all([
-    fetch('data/np-data.json').then(r => r.json()),
-    fetch('data/np-data.bin').then(r => r.arrayBuffer())
+    fetchRetry('data/np-data.json', 'json'),
+    fetchRetry('data/np-data.bin', 'bin')
   ]);
   const bytes = new Uint8Array(blob);
   for (const [path, off, len] of idx) {
@@ -44,7 +56,9 @@ try {
   setStatus('Starting engine…');
   await new Promise(r => setTimeout(r, 30));
   await runtime.runMain();
-  const exports = await runtime.getAssemblyExports('OpenRA.Web.dll');
+  let exports = await runtime.getAssemblyExports('OpenRA.Web.dll');
+  if (!exports?.OpenRA) exports = await runtime.getAssemblyExports('OpenRA.Web');
+  console.log('[web] exports: ' + JSON.stringify(Object.keys(exports || {})));
   const frame = exports.OpenRA.Web.Program.Frame;
   setStatus('');
   window.npReady = true;

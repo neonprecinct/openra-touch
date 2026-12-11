@@ -24,6 +24,7 @@
   </PropertyGroup>
   <ItemGroup>
     <EmccExportedRuntimeMethod Include="FS" />
+    <TrimmerRootAssembly Include="OpenRA.Web" />
     <TrimmerRootAssembly Include="OpenRA.Game" />
     <TrimmerRootAssembly Include="OpenRA.Mods.Common" />
     <TrimmerRootAssembly Include="OpenRA.Mods.Cnc" />
@@ -42,6 +43,14 @@
     <NativeFileReference Include="$(MSBuildThisFileDirectory)../../wasm/lua51.a" />
     <NativeFileReference Include="$(MSBuildThisFileDirectory)../../wasm/soft_oal.a" />
   </ItemGroup>
+  <!-- Directory.Build.props strips all analyzers in Release; JSExport needs its source generator back -->
+  <Target Name="NpRestoreJSGenerator" AfterTargets="DisableAnalyzers" BeforeTargets="CoreCompile">
+    <ItemGroup>
+      <Analyzer Include="$(NetCoreTargetingPackRoot)/Microsoft.NETCore.App.Ref/$(BundledNETCoreAppPackageVersion)/analyzers/dotnet/cs/Microsoft.Interop.JavaScript.JSImportGenerator.dll" />
+      <Analyzer Include="$(NetCoreTargetingPackRoot)/Microsoft.NETCore.App.Ref/$(BundledNETCoreAppPackageVersion)/analyzers/dotnet/cs/Microsoft.Interop.SourceGeneration.dll" />
+    </ItemGroup>
+  </Target>
+
   <!-- NPDEBUG: report missing interp-to-native signatures -->
   <Target Name="NpPatchM2N" AfterTargets="_GenerateManagedToNative" Condition="'$(NpDebugM2N)' == 'true'">
     <Exec Command="python3 $(MSBuildProjectDirectory)/../../wasm/patch_m2n.py $(_WasmInterpToNativeTablePath)" />
