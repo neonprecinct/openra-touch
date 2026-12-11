@@ -30,6 +30,16 @@ namespace OpenRA.Support
 		/// <summary>Browser builds: flush the IndexedDB-backed support dir (set by the web host).</summary>
 		public static Action BrowserSyncFs;
 
+		/// <summary>Browser builds: origin of the page (serve.py), or null.</summary>
+		public static string BrowserServerBase
+		{
+			get
+			{
+				var i = BrowserProxyBase?.IndexOf("/proxy", StringComparison.Ordinal) ?? -1;
+				return i < 0 ? null : BrowserProxyBase[..i];
+			}
+		}
+
 		public static HttpClient Create()
 		{
 			return new HttpClient(Handler.Value, false);

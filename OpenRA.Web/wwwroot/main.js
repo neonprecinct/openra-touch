@@ -108,6 +108,30 @@ async function mountSupport(FS) {
   } catch (e) { console.warn('IDBFS unavailable, settings will not persist', e); }
 }
 
+async function importServerContent(FS, game) {
+  // serve.py can provide game content: an existing OpenRA install (~/.config/openra/Content/<mod>) or one it
+  // downloaded and unpacked itself. Copy anything missing into the IndexedDB-backed support dir.
+  let idx;
+  try {
+    const r = await fetch('np-content/index?mod=' + encodeURIComponent(game));
+    if (!r.ok) return;
+    idx = await r.json();
+  } catch { return; }
+  const todo = (idx.files || []).filter(([path, size]) => {
+    try { return FS.stat('/support/' + path).size !== size; } catch { return true; }
+  });
+  let n = 0;
+  for (const [path] of todo) {
+    setStatus('Loading game content from serve.py… ' + (++n) + '/' + todo.length);
+    const r = await fetch('np-content/file?path=' + encodeURIComponent(path));
+    if (!r.ok) continue;
+    const full = '/support/' + path;
+    FS.mkdirTree(full.substring(0, full.lastIndexOf('/')));
+    FS.writeFile(full, new Uint8Array(await r.arrayBuffer()));
+  }
+  if (todo.length) { console.log('[web] imported ' + todo.length + ' content files from ' + idx.root); window.npSync?.(); }
+}
+
 function backToPicker() {
   // The engine cannot be restarted in-page: reload into the picker
   try { window.npSync?.(); } catch {}
@@ -131,6 +155,7 @@ async function launch(mod) {
     setStatus('Downloading game data…');
     await Promise.all([loadPack(FS, 'core'), loadPack(FS, game)]);
     await mountSupport(FS);
+    if (['ra', 'cnc', 'd2k'].includes(game)) await importServerContent(FS, game);
     setStatus('Starting engine…');
     await new Promise(r => setTimeout(r, 30));
     await runtime.runMain();

@@ -294,6 +294,8 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 				}, token);
 			}
 
+			void StartInBrowser()
+			{
 			if (download.MirrorList != null)
 			{
 				Log.Write("install", "Fetching mirrors from " + download.MirrorList);
@@ -319,6 +321,131 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			}
 			else
 				DownloadUrl(download.URL);
+			}
+
+			// Browser build served by serve.py: let the server download and unpack natively, then copy the files in
+			if (OperatingSystem.IsBrowser() && HttpClientFactory.BrowserServerBase != null)
+			{
+				var tokenSource = new CancellationTokenSource();
+				cancelButton.OnClick = () =>
+				{
+					tokenSource.Cancel();
+					Game.RunAfterTick(Ui.CloseWindow);
+				};
+
+				retryButton.OnClick = ShowDownloadDialog;
+				Task.Run(() => InstallViaServer(OnDownloadProgress, OnExtractProgress, OnError, StartInBrowser, tokenSource.Token));
+			}
+			else
+				StartInBrowser();
+		}
+
+		async Task InstallViaServer(Action<long, long, int> onProgress, Action<string> onStatus, Action<string> onError, Action fallback, CancellationToken token)
+		{
+			var server = HttpClientFactory.BrowserServerBase;
+			try
+			{
+				var client = HttpClientFactory.Create();
+				string body;
+				using (var ms = new MemoryStream())
+				{
+					using (var w = new System.Text.Json.Utf8JsonWriter(ms))
+					{
+						w.WriteStartObject();
+						w.WriteString("mirrorList", download.MirrorList);
+						w.WriteString("url", download.URL);
+						w.WriteString("sha1", download.SHA1);
+						w.WriteString("type", download.Type);
+						w.WriteStartObject("extract");
+						foreach (var kv in download.Extract)
+							w.WriteString(kv.Key, kv.Value);
+						w.WriteEndObject();
+						w.WriteEndObject();
+					}
+
+					body = System.Text.Encoding.UTF8.GetString(ms.ToArray());
+				}
+
+				HttpResponseMessage start;
+				try
+				{
+					start = await client.PostAsync(server + "/np-content/install", new StringContent(body, System.Text.Encoding.UTF8, "application/json"), token);
+				}
+				catch (HttpRequestException)
+				{
+					start = null;
+				}
+
+				if (start == null || !start.IsSuccessStatusCode)
+				{
+					Log.Write("install", "serve.py content installer unavailable, installing in the browser");
+					Game.RunAfterTick(fallback);
+					return;
+				}
+
+				var job = System.Text.Json.JsonDocument.Parse(await start.Content.ReadAsStringAsync(token)).RootElement.GetProperty("job").GetString();
+				Log.Write("install", "serve.py install job " + job);
+
+				string[] files = null;
+				while (files == null)
+				{
+					await Task.Delay(400, token);
+					var st = System.Text.Json.JsonDocument.Parse(await client.GetStringAsync(server + "/np-content/status?job=" + job, token)).RootElement;
+					var state = st.GetProperty("state").GetString();
+					if (st.TryGetProperty("host", out var host) && host.ValueKind == System.Text.Json.JsonValueKind.String)
+						downloadHost = host.GetString();
+
+					switch (state)
+					{
+						case "downloading":
+						{
+							var total = st.GetProperty("total").GetInt64();
+							var read = st.GetProperty("read").GetInt64();
+							var pct = total > 0 ? (int)(read * 100 / total) : 0;
+							Game.RunAfterTick(() => onProgress(total, read, pct));
+							break;
+						}
+
+						case "error":
+							onError(st.GetProperty("error").GetString());
+							return;
+						case "done":
+							var list = new List<string>();
+							foreach (var e in st.GetProperty("files").EnumerateArray())
+								list.Add(e.GetString());
+							files = list.ToArray();
+							break;
+						default:
+							Game.RunAfterTick(() => { progressBar.Indeterminate = true; getStatusText = () => FluentProvider.GetMessage(Extracting); });
+							break;
+					}
+				}
+
+				// Copy the unpacked files into the (IndexedDB-backed) support dir
+				for (var i = 0; i < files.Length; i++)
+				{
+					var path = files[i];
+					onStatus(FluentProvider.GetMessage(ExtractingEntry, "entry", Path.GetFileName(path)));
+					var bytes = await client.GetByteArrayAsync(server + "/np-content/file?path=" + Uri.EscapeDataString(path), token);
+					var target = Platform.ResolvePath("^SupportDir|" + path);
+					Directory.CreateDirectory(Path.GetDirectoryName(target));
+					await File.WriteAllBytesAsync(target, bytes, token);
+					Log.Write("install", $"Installed {path} ({bytes.Length} bytes)");
+				}
+
+				HttpClientFactory.BrowserSyncFs?.Invoke();
+				Game.RunAfterTick(() =>
+				{
+					Ui.CloseWindow();
+					onSuccess();
+				});
+			}
+			catch (OperationCanceledException) { }
+			catch (Exception e)
+			{
+				Log.Write("install", "serve.py install failed: " + e);
+				onError(e.Message);
+			}
 		}
 	}
 }
