@@ -1,0 +1,1312 @@
+# np031 pools x0.85
+# np021e realistic pools (see cyber-rts/gen/patch_021e.py)
+# np021 lighting for faction buildings and units
+phq:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -2027,2027,0
+		Range: 2c102
+		Intensity: 0.0408
+		RedTint: 0.051
+		GreenTint: 0.0892
+		BlueTint: 0.204
+		UpdateInterval: 50
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 2027,2027,0
+		Range: 2c102
+		Intensity: 0.0306
+		RedTint: 0.0382
+		GreenTint: 0.0672
+		BlueTint: 0.153
+		UpdateInterval: 50
+
+psub:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -1665,1665,0
+		Range: 2c102
+		Intensity: 0.0408
+		RedTint: 0.051
+		GreenTint: 0.0892
+		BlueTint: 0.204
+		UpdateInterval: 50
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 1665,1665,0
+		Range: 2c102
+		Intensity: 0.0306
+		RedTint: 0.0382
+		GreenTint: 0.0672
+		BlueTint: 0.153
+		UpdateInterval: 50
+
+pdepot:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -2027,2027,0
+		Range: 2c102
+		Intensity: 0.0408
+		RedTint: 0.051
+		GreenTint: 0.0892
+		BlueTint: 0.204
+		UpdateInterval: 50
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 2027,2027,0
+		Range: 2c102
+		Intensity: 0.0306
+		RedTint: 0.0382
+		GreenTint: 0.0672
+		BlueTint: 0.153
+		UpdateInterval: 50
+
+pbar:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -1665,1665,0
+		Range: 2c102
+		Intensity: 0.0408
+		RedTint: 0.051
+		GreenTint: 0.0892
+		BlueTint: 0.204
+		UpdateInterval: 50
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 1665,1665,0
+		Range: 2c102
+		Intensity: 0.0306
+		RedTint: 0.0382
+		GreenTint: 0.0672
+		BlueTint: 0.153
+		UpdateInterval: 50
+
+pmotor:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -2027,2027,0
+		Range: 2c102
+		Intensity: 0.0408
+		RedTint: 0.051
+		GreenTint: 0.0892
+		BlueTint: 0.204
+		UpdateInterval: 50
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 2027,2027,0
+		Range: 2c102
+		Intensity: 0.0306
+		RedTint: 0.0382
+		GreenTint: 0.0672
+		BlueTint: 0.153
+		UpdateInterval: 50
+
+phpad:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -1665,1665,0
+		Range: 2c102
+		Intensity: 0.0408
+		RedTint: 0.051
+		GreenTint: 0.0892
+		BlueTint: 0.204
+		UpdateInterval: 50
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 1665,1665,0
+		Range: 2c102
+		Intensity: 0.0306
+		RedTint: 0.0382
+		GreenTint: 0.0672
+		BlueTint: 0.153
+		UpdateInterval: 50
+
+ptower:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -1665,1665,0
+		Range: 2c102
+		Intensity: 0.0408
+		RedTint: 0.051
+		GreenTint: 0.0892
+		BlueTint: 0.204
+		UpdateInterval: 50
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 1665,1665,0
+		Range: 2c102
+		Intensity: 0.0306
+		RedTint: 0.0382
+		GreenTint: 0.0672
+		BlueTint: 0.153
+		UpdateInterval: 50
+
+plab:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -1665,1665,0
+		Range: 2c102
+		Intensity: 0.0408
+		RedTint: 0.051
+		GreenTint: 0.0892
+		BlueTint: 0.204
+		UpdateInterval: 50
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 1665,1665,0
+		Range: 2c102
+		Intensity: 0.0306
+		RedTint: 0.0382
+		GreenTint: 0.0672
+		BlueTint: 0.153
+		UpdateInterval: 50
+
+puplink:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -1303,1303,0
+		Range: 2c102
+		Intensity: 0.0408
+		RedTint: 0.051
+		GreenTint: 0.0892
+		BlueTint: 0.204
+		UpdateInterval: 50
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 1665,1665,0
+		Range: 2c102
+		Intensity: 0.0306
+		RedTint: 0.0382
+		GreenTint: 0.0672
+		BlueTint: 0.153
+		UpdateInterval: 50
+
+pturret:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -1303,1303,0
+		Range: 2c102
+		Intensity: 0.0408
+		RedTint: 0.051
+		GreenTint: 0.0892
+		BlueTint: 0.204
+		UpdateInterval: 50
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 1303,1303,0
+		Range: 2c102
+		Intensity: 0.0306
+		RedTint: 0.0382
+		GreenTint: 0.0672
+		BlueTint: 0.153
+		UpdateInterval: 50
+	WithMuzzleLight:
+		Range: 2c512
+		Intensity: 0.3
+
+paa:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -1303,1303,0
+		Range: 2c102
+		Intensity: 0.0408
+		RedTint: 0.051
+		GreenTint: 0.0892
+		BlueTint: 0.204
+		UpdateInterval: 50
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 1303,1303,0
+		Range: 2c102
+		Intensity: 0.0306
+		RedTint: 0.0382
+		GreenTint: 0.0672
+		BlueTint: 0.153
+		UpdateInterval: 50
+	WithMuzzleLight:
+		Range: 2c512
+		Intensity: 0.3
+
+hhq:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -2027,2027,0
+		Range: 2c102
+		Intensity: 0.0408
+		RedTint: 0.1785
+		GreenTint: 0.0323
+		BlueTint: 0.1658
+		UpdateInterval: 50
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 2027,2027,0
+		Range: 2c102
+		Intensity: 0.0306
+		RedTint: 0.1343
+		GreenTint: 0.0238
+		BlueTint: 0.1241
+		UpdateInterval: 50
+
+hgen:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -1665,1665,0
+		Range: 2c102
+		Intensity: 0.0408
+		RedTint: 0.1785
+		GreenTint: 0.0323
+		BlueTint: 0.1658
+		UpdateInterval: 50
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 1665,1665,0
+		Range: 2c102
+		Intensity: 0.0306
+		RedTint: 0.1343
+		GreenTint: 0.0238
+		BlueTint: 0.1241
+		UpdateInterval: 50
+
+hden:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -2027,2027,0
+		Range: 2c102
+		Intensity: 0.0408
+		RedTint: 0.1785
+		GreenTint: 0.0323
+		BlueTint: 0.1658
+		UpdateInterval: 50
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 2027,2027,0
+		Range: 2c102
+		Intensity: 0.0306
+		RedTint: 0.1343
+		GreenTint: 0.0238
+		BlueTint: 0.1241
+		UpdateInterval: 50
+
+hsafe:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -1665,1665,0
+		Range: 2c102
+		Intensity: 0.0408
+		RedTint: 0.1785
+		GreenTint: 0.0323
+		BlueTint: 0.1658
+		UpdateInterval: 50
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 1665,1665,0
+		Range: 2c102
+		Intensity: 0.0306
+		RedTint: 0.1343
+		GreenTint: 0.0238
+		BlueTint: 0.1241
+		UpdateInterval: 50
+
+hchop:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -2027,2027,0
+		Range: 2c102
+		Intensity: 0.0408
+		RedTint: 0.1785
+		GreenTint: 0.0323
+		BlueTint: 0.1658
+		UpdateInterval: 50
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 2027,2027,0
+		Range: 2c102
+		Intensity: 0.0306
+		RedTint: 0.1343
+		GreenTint: 0.0238
+		BlueTint: 0.1241
+		UpdateInterval: 50
+
+hnest:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -1665,1665,0
+		Range: 2c102
+		Intensity: 0.0408
+		RedTint: 0.1785
+		GreenTint: 0.0323
+		BlueTint: 0.1658
+		UpdateInterval: 50
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 1665,1665,0
+		Range: 2c102
+		Intensity: 0.0306
+		RedTint: 0.1343
+		GreenTint: 0.0238
+		BlueTint: 0.1241
+		UpdateInterval: 50
+
+hsig:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -1665,1665,0
+		Range: 2c102
+		Intensity: 0.0408
+		RedTint: 0.1785
+		GreenTint: 0.0323
+		BlueTint: 0.1658
+		UpdateInterval: 50
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 1665,1665,0
+		Range: 2c102
+		Intensity: 0.0306
+		RedTint: 0.1343
+		GreenTint: 0.0238
+		BlueTint: 0.1241
+		UpdateInterval: 50
+
+hfarm:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -1665,1665,0
+		Range: 2c102
+		Intensity: 0.0408
+		RedTint: 0.1785
+		GreenTint: 0.0323
+		BlueTint: 0.1658
+		UpdateInterval: 50
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 2027,2027,0
+		Range: 2c102
+		Intensity: 0.0306
+		RedTint: 0.1343
+		GreenTint: 0.0238
+		BlueTint: 0.1241
+		UpdateInterval: 50
+
+hnode:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -1303,1303,0
+		Range: 2c102
+		Intensity: 0.0408
+		RedTint: 0.1785
+		GreenTint: 0.0323
+		BlueTint: 0.1658
+		UpdateInterval: 50
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 1665,1665,0
+		Range: 2c102
+		Intensity: 0.0306
+		RedTint: 0.1343
+		GreenTint: 0.0238
+		BlueTint: 0.1241
+		UpdateInterval: 50
+
+hturret:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -1303,1303,0
+		Range: 2c102
+		Intensity: 0.0408
+		RedTint: 0.1785
+		GreenTint: 0.0323
+		BlueTint: 0.1658
+		UpdateInterval: 50
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 1303,1303,0
+		Range: 2c102
+		Intensity: 0.0306
+		RedTint: 0.1343
+		GreenTint: 0.0238
+		BlueTint: 0.1241
+		UpdateInterval: 50
+	WithMuzzleLight:
+		Range: 2c512
+		Intensity: 0.3
+
+hsam:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -1303,1303,0
+		Range: 2c102
+		Intensity: 0.0408
+		RedTint: 0.1785
+		GreenTint: 0.0323
+		BlueTint: 0.1658
+		UpdateInterval: 50
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 1665,1665,0
+		Range: 2c102
+		Intensity: 0.0306
+		RedTint: 0.1343
+		GreenTint: 0.0238
+		BlueTint: 0.1241
+		UpdateInterval: 50
+	WithMuzzleLight:
+		Range: 2c512
+		Intensity: 0.3
+
+riot:
+	WithMuzzleLight:
+		Range: 1c512
+		Intensity: 0.18
+
+intc:
+	DynamicTerrainLightSource@HEADLIGHTS:
+		LocalOffset: 1300,0,0
+		Range: 1c512
+		Intensity: 0.0425
+		RedTint: 0.17
+		GreenTint: 0.1615
+		BlueTint: 0.1275
+		UpdateInterval: 3
+	DynamicTerrainLightSource@HEADLIGHTS2:
+		LocalOffset: 2500,0,0
+		Range: 2c0
+		Intensity: 0.0298
+		RedTint: 0.17
+		GreenTint: 0.1615
+		BlueTint: 0.1275
+		UpdateInterval: 3
+	WithMuzzleLight:
+		Range: 2c512
+		Intensity: 0.3
+
+papc:
+	DynamicTerrainLightSource@HEADLIGHTS:
+		LocalOffset: 1300,0,0
+		Range: 1c512
+		Intensity: 0.0425
+		RedTint: 0.17
+		GreenTint: 0.1615
+		BlueTint: 0.1275
+		UpdateInterval: 3
+	DynamicTerrainLightSource@HEADLIGHTS2:
+		LocalOffset: 2500,0,0
+		Range: 2c0
+		Intensity: 0.0298
+		RedTint: 0.17
+		GreenTint: 0.1615
+		BlueTint: 0.1275
+		UpdateInterval: 3
+	WithMuzzleLight:
+		Range: 2c512
+		Intensity: 0.3
+
+swat:
+	DynamicTerrainLightSource@HEADLIGHTS:
+		LocalOffset: 1300,0,0
+		Range: 1c512
+		Intensity: 0.0425
+		RedTint: 0.17
+		GreenTint: 0.1615
+		BlueTint: 0.1275
+		UpdateInterval: 3
+	DynamicTerrainLightSource@HEADLIGHTS2:
+		LocalOffset: 2500,0,0
+		Range: 2c0
+		Intensity: 0.0298
+		RedTint: 0.17
+		GreenTint: 0.1615
+		BlueTint: 0.1275
+		UpdateInterval: 3
+	WithMuzzleLight:
+		Range: 2c512
+		Intensity: 0.3
+
+rmech:
+	DynamicTerrainLightSource@HEADLIGHTS:
+		LocalOffset: 1300,0,0
+		Range: 1c512
+		Intensity: 0.0425
+		RedTint: 0.17
+		GreenTint: 0.1615
+		BlueTint: 0.1275
+		UpdateInterval: 3
+	DynamicTerrainLightSource@HEADLIGHTS2:
+		LocalOffset: 2500,0,0
+		Range: 2c0
+		Intensity: 0.0298
+		RedTint: 0.17
+		GreenTint: 0.1615
+		BlueTint: 0.1275
+		UpdateInterval: 3
+	WithMuzzleLight:
+		Range: 2c512
+		Intensity: 0.3
+
+pdrone:
+	WithMuzzleLight:
+		Range: 2c512
+		Intensity: 0.3
+
+ptruck:
+	DynamicTerrainLightSource@HEADLIGHTS:
+		LocalOffset: 1300,0,0
+		Range: 1c512
+		Intensity: 0.0425
+		RedTint: 0.17
+		GreenTint: 0.1615
+		BlueTint: 0.1275
+		UpdateInterval: 3
+	DynamicTerrainLightSource@HEADLIGHTS2:
+		LocalOffset: 2500,0,0
+		Range: 2c0
+		Intensity: 0.0298
+		RedTint: 0.17
+		GreenTint: 0.1615
+		BlueTint: 0.1275
+		UpdateInterval: 3
+
+pmcv:
+	DynamicTerrainLightSource@HEADLIGHTS:
+		LocalOffset: 1300,0,0
+		Range: 1c512
+		Intensity: 0.0425
+		RedTint: 0.17
+		GreenTint: 0.1615
+		BlueTint: 0.1275
+		UpdateInterval: 3
+	DynamicTerrainLightSource@HEADLIGHTS2:
+		LocalOffset: 2500,0,0
+		Range: 2c0
+		Intensity: 0.0298
+		RedTint: 0.17
+		GreenTint: 0.1615
+		BlueTint: 0.1275
+		UpdateInterval: 3
+
+hkr:
+	WithMuzzleLight:
+		Range: 1c512
+		Intensity: 0.18
+
+cyb:
+	WithMuzzleLight:
+		Range: 1c512
+		Intensity: 0.18
+
+bike:
+	DynamicTerrainLightSource@HEADLIGHTS:
+		LocalOffset: 1300,0,0
+		Range: 1c512
+		Intensity: 0.0425
+		RedTint: 0.17
+		GreenTint: 0.1615
+		BlueTint: 0.1275
+		UpdateInterval: 3
+	DynamicTerrainLightSource@HEADLIGHTS2:
+		LocalOffset: 2500,0,0
+		Range: 2c0
+		Intensity: 0.0298
+		RedTint: 0.17
+		GreenTint: 0.1615
+		BlueTint: 0.1275
+		UpdateInterval: 3
+	WithMuzzleLight:
+		Range: 2c512
+		Intensity: 0.3
+
+hcar:
+	DynamicTerrainLightSource@HEADLIGHTS:
+		LocalOffset: 1300,0,0
+		Range: 1c512
+		Intensity: 0.0425
+		RedTint: 0.17
+		GreenTint: 0.1615
+		BlueTint: 0.1275
+		UpdateInterval: 3
+	DynamicTerrainLightSource@HEADLIGHTS2:
+		LocalOffset: 2500,0,0
+		Range: 2c0
+		Intensity: 0.0298
+		RedTint: 0.17
+		GreenTint: 0.1615
+		BlueTint: 0.1275
+		UpdateInterval: 3
+	WithMuzzleLight:
+		Range: 2c512
+		Intensity: 0.3
+
+spider:
+	DynamicTerrainLightSource@HEADLIGHTS:
+		LocalOffset: 1300,0,0
+		Range: 1c512
+		Intensity: 0.0425
+		RedTint: 0.17
+		GreenTint: 0.1615
+		BlueTint: 0.1275
+		UpdateInterval: 3
+	DynamicTerrainLightSource@HEADLIGHTS2:
+		LocalOffset: 2500,0,0
+		Range: 2c0
+		Intensity: 0.0298
+		RedTint: 0.17
+		GreenTint: 0.1615
+		BlueTint: 0.1275
+		UpdateInterval: 3
+	WithMuzzleLight:
+		Range: 2c512
+		Intensity: 0.3
+
+gdrone:
+	WithMuzzleLight:
+		Range: 2c512
+		Intensity: 0.3
+
+hvan:
+	DynamicTerrainLightSource@HEADLIGHTS:
+		LocalOffset: 1300,0,0
+		Range: 1c512
+		Intensity: 0.0425
+		RedTint: 0.17
+		GreenTint: 0.1615
+		BlueTint: 0.1275
+		UpdateInterval: 3
+	DynamicTerrainLightSource@HEADLIGHTS2:
+		LocalOffset: 2500,0,0
+		Range: 2c0
+		Intensity: 0.0298
+		RedTint: 0.17
+		GreenTint: 0.1615
+		BlueTint: 0.1275
+		UpdateInterval: 3
+
+hmcv:
+	DynamicTerrainLightSource@HEADLIGHTS:
+		LocalOffset: 1300,0,0
+		Range: 1c512
+		Intensity: 0.0425
+		RedTint: 0.17
+		GreenTint: 0.1615
+		BlueTint: 0.1275
+		UpdateInterval: 3
+	DynamicTerrainLightSource@HEADLIGHTS2:
+		LocalOffset: 2500,0,0
+		Range: 2c0
+		Intensity: 0.0298
+		RedTint: 0.17
+		GreenTint: 0.1615
+		BlueTint: 0.1275
+		UpdateInterval: 3
+
+# np021-lights
+cb11a:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -1303,1303,0
+		Range: 2c0
+		Intensity: 0.0408
+		RedTint: 0.2295
+		GreenTint: 0.1726
+		BlueTint: 0.0255
+		UpdateInterval: 50
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 1303,1303,0
+		Range: 2c0
+		Intensity: 0.0306
+		RedTint: 0.1726
+		GreenTint: 0.1292
+		BlueTint: 0.0187
+		UpdateInterval: 50
+
+cb11b:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -1303,1303,0
+		Range: 2c0
+		Intensity: 0.051
+		RedTint: 0.0323
+		GreenTint: 0.1913
+		BlueTint: 0.2295
+		UpdateInterval: 50
+		FlickerInterval: 300
+		FlickerLength: 4
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 1303,1303,0
+		Range: 2c0
+		Intensity: 0.0382
+		RedTint: 0.0238
+		GreenTint: 0.1436
+		BlueTint: 0.1726
+		UpdateInterval: 50
+
+cb11c:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -1303,1303,0
+		Range: 2c0
+		Intensity: 0.0408
+		RedTint: 0.2295
+		GreenTint: 0.0323
+		BlueTint: 0.1913
+		UpdateInterval: 50
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 1303,1303,0
+		Range: 2c0
+		Intensity: 0.0306
+		RedTint: 0.1726
+		GreenTint: 0.0238
+		BlueTint: 0.1436
+		UpdateInterval: 50
+
+cb12a:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -1665,1665,0
+		Range: 2c102
+		Intensity: 0.0408
+		RedTint: 0.0323
+		GreenTint: 0.1913
+		BlueTint: 0.2295
+		UpdateInterval: 50
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 1303,1303,0
+		Range: 2c102
+		Intensity: 0.0306
+		RedTint: 0.0238
+		GreenTint: 0.1436
+		BlueTint: 0.1726
+		UpdateInterval: 50
+
+cb12b:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -1665,1665,0
+		Range: 2c102
+		Intensity: 0.0408
+		RedTint: 0.2295
+		GreenTint: 0.0323
+		BlueTint: 0.1913
+		UpdateInterval: 50
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 1303,1303,0
+		Range: 2c102
+		Intensity: 0.0306
+		RedTint: 0.1726
+		GreenTint: 0.0238
+		BlueTint: 0.1436
+		UpdateInterval: 50
+
+cb21a:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -1303,1303,0
+		Range: 2c102
+		Intensity: 0.0408
+		RedTint: 0.0323
+		GreenTint: 0.1913
+		BlueTint: 0.2295
+		UpdateInterval: 50
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 1665,1665,0
+		Range: 2c102
+		Intensity: 0.0306
+		RedTint: 0.0238
+		GreenTint: 0.1436
+		BlueTint: 0.1726
+		UpdateInterval: 50
+
+cb21b:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -1303,1303,0
+		Range: 2c102
+		Intensity: 0.051
+		RedTint: 0.2295
+		GreenTint: 0.0323
+		BlueTint: 0.1913
+		UpdateInterval: 50
+		FlickerInterval: 300
+		FlickerLength: 4
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 1665,1665,0
+		Range: 2c102
+		Intensity: 0.0382
+		RedTint: 0.1726
+		GreenTint: 0.0238
+		BlueTint: 0.1436
+		UpdateInterval: 50
+
+cb22a:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -1665,1665,0
+		Range: 2c460
+		Intensity: 0.0408
+		RedTint: 0.2295
+		GreenTint: 0.0323
+		BlueTint: 0.1913
+		UpdateInterval: 50
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 1665,1665,0
+		Range: 2c460
+		Intensity: 0.0306
+		RedTint: 0.1726
+		GreenTint: 0.0238
+		BlueTint: 0.1436
+		UpdateInterval: 50
+
+tx22a:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -1665,1665,0
+		Range: 2c460
+		Intensity: 0.0408
+		RedTint: 0.2295
+		GreenTint: 0.0323
+		BlueTint: 0.1913
+		UpdateInterval: 50
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 1665,1665,0
+		Range: 2c460
+		Intensity: 0.0306
+		RedTint: 0.1726
+		GreenTint: 0.0238
+		BlueTint: 0.1436
+		UpdateInterval: 50
+
+cb22b:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -1665,1665,0
+		Range: 2c460
+		Intensity: 0.0408
+		RedTint: 0.2295
+		GreenTint: 0.1726
+		BlueTint: 0.0255
+		UpdateInterval: 50
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 1665,1665,0
+		Range: 2c460
+		Intensity: 0.0306
+		RedTint: 0.1726
+		GreenTint: 0.1292
+		BlueTint: 0.0187
+		UpdateInterval: 50
+
+tx22b:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -1665,1665,0
+		Range: 2c460
+		Intensity: 0.0408
+		RedTint: 0.2295
+		GreenTint: 0.1726
+		BlueTint: 0.0255
+		UpdateInterval: 50
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 1665,1665,0
+		Range: 2c460
+		Intensity: 0.0306
+		RedTint: 0.1726
+		GreenTint: 0.1292
+		BlueTint: 0.0187
+		UpdateInterval: 50
+
+cb22c:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -1665,1665,0
+		Range: 2c460
+		Intensity: 0.051
+		RedTint: 0.0323
+		GreenTint: 0.1913
+		BlueTint: 0.2295
+		UpdateInterval: 50
+		FlickerInterval: 300
+		FlickerLength: 4
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 1665,1665,0
+		Range: 2c460
+		Intensity: 0.0382
+		RedTint: 0.0238
+		GreenTint: 0.1436
+		BlueTint: 0.1726
+		UpdateInterval: 50
+
+tx22c:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -1665,1665,0
+		Range: 2c460
+		Intensity: 0.051
+		RedTint: 0.0323
+		GreenTint: 0.1913
+		BlueTint: 0.2295
+		UpdateInterval: 50
+		FlickerInterval: 300
+		FlickerLength: 4
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 1665,1665,0
+		Range: 2c460
+		Intensity: 0.0382
+		RedTint: 0.0238
+		GreenTint: 0.1436
+		BlueTint: 0.1726
+		UpdateInterval: 50
+
+cb22d:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -1665,1665,0
+		Range: 2c460
+		Intensity: 0.0408
+		RedTint: 0.2295
+		GreenTint: 0.0323
+		BlueTint: 0.1913
+		UpdateInterval: 50
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 1665,1665,0
+		Range: 2c460
+		Intensity: 0.0306
+		RedTint: 0.1726
+		GreenTint: 0.0238
+		BlueTint: 0.1436
+		UpdateInterval: 50
+
+tx22d:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -1665,1665,0
+		Range: 2c460
+		Intensity: 0.0408
+		RedTint: 0.2295
+		GreenTint: 0.0323
+		BlueTint: 0.1913
+		UpdateInterval: 50
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 1665,1665,0
+		Range: 2c460
+		Intensity: 0.0306
+		RedTint: 0.1726
+		GreenTint: 0.0238
+		BlueTint: 0.1436
+		UpdateInterval: 50
+
+cb23a:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -2027,2027,0
+		Range: 2c819
+		Intensity: 0.0408
+		RedTint: 0.2295
+		GreenTint: 0.1726
+		BlueTint: 0.0255
+		UpdateInterval: 50
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 1665,1665,0
+		Range: 2c819
+		Intensity: 0.0306
+		RedTint: 0.1726
+		GreenTint: 0.1292
+		BlueTint: 0.0187
+		UpdateInterval: 50
+
+tx23a:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -2027,2027,0
+		Range: 2c819
+		Intensity: 0.0408
+		RedTint: 0.2295
+		GreenTint: 0.1726
+		BlueTint: 0.0255
+		UpdateInterval: 50
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 1665,1665,0
+		Range: 2c819
+		Intensity: 0.0306
+		RedTint: 0.1726
+		GreenTint: 0.1292
+		BlueTint: 0.0187
+		UpdateInterval: 50
+
+cb23b:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -2027,2027,0
+		Range: 2c819
+		Intensity: 0.0408
+		RedTint: 0.0323
+		GreenTint: 0.1913
+		BlueTint: 0.2295
+		UpdateInterval: 50
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 1665,1665,0
+		Range: 2c819
+		Intensity: 0.0306
+		RedTint: 0.0238
+		GreenTint: 0.1436
+		BlueTint: 0.1726
+		UpdateInterval: 50
+
+tx23b:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -2027,2027,0
+		Range: 2c819
+		Intensity: 0.0408
+		RedTint: 0.0323
+		GreenTint: 0.1913
+		BlueTint: 0.2295
+		UpdateInterval: 50
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 1665,1665,0
+		Range: 2c819
+		Intensity: 0.0306
+		RedTint: 0.0238
+		GreenTint: 0.1436
+		BlueTint: 0.1726
+		UpdateInterval: 50
+
+cb23c:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -2027,2027,0
+		Range: 2c819
+		Intensity: 0.0408
+		RedTint: 0.2295
+		GreenTint: 0.0323
+		BlueTint: 0.1913
+		UpdateInterval: 50
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 1665,1665,0
+		Range: 2c819
+		Intensity: 0.0306
+		RedTint: 0.1726
+		GreenTint: 0.0238
+		BlueTint: 0.1436
+		UpdateInterval: 50
+
+tx23c:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -2027,2027,0
+		Range: 2c819
+		Intensity: 0.0408
+		RedTint: 0.2295
+		GreenTint: 0.0323
+		BlueTint: 0.1913
+		UpdateInterval: 50
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 1665,1665,0
+		Range: 2c819
+		Intensity: 0.0306
+		RedTint: 0.1726
+		GreenTint: 0.0238
+		BlueTint: 0.1436
+		UpdateInterval: 50
+
+cb32a:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -1665,1665,0
+		Range: 2c819
+		Intensity: 0.0408
+		RedTint: 0.2295
+		GreenTint: 0.1726
+		BlueTint: 0.0255
+		UpdateInterval: 50
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 2027,2027,0
+		Range: 2c819
+		Intensity: 0.0306
+		RedTint: 0.1726
+		GreenTint: 0.1292
+		BlueTint: 0.0187
+		UpdateInterval: 50
+
+tx32a:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -1665,1665,0
+		Range: 2c819
+		Intensity: 0.0408
+		RedTint: 0.2295
+		GreenTint: 0.1726
+		BlueTint: 0.0255
+		UpdateInterval: 50
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 2027,2027,0
+		Range: 2c819
+		Intensity: 0.0306
+		RedTint: 0.1726
+		GreenTint: 0.1292
+		BlueTint: 0.0187
+		UpdateInterval: 50
+
+cb32b:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -1665,1665,0
+		Range: 2c819
+		Intensity: 0.0408
+		RedTint: 0.0323
+		GreenTint: 0.1913
+		BlueTint: 0.2295
+		UpdateInterval: 50
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 2027,2027,0
+		Range: 2c819
+		Intensity: 0.0306
+		RedTint: 0.0238
+		GreenTint: 0.1436
+		BlueTint: 0.1726
+		UpdateInterval: 50
+
+tx32b:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -1665,1665,0
+		Range: 2c819
+		Intensity: 0.0408
+		RedTint: 0.0323
+		GreenTint: 0.1913
+		BlueTint: 0.2295
+		UpdateInterval: 50
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 2027,2027,0
+		Range: 2c819
+		Intensity: 0.0306
+		RedTint: 0.0238
+		GreenTint: 0.1436
+		BlueTint: 0.1726
+		UpdateInterval: 50
+
+cb32c:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -1665,1665,0
+		Range: 2c819
+		Intensity: 0.0408
+		RedTint: 0.2295
+		GreenTint: 0.0323
+		BlueTint: 0.1913
+		UpdateInterval: 50
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 2027,2027,0
+		Range: 2c819
+		Intensity: 0.0306
+		RedTint: 0.1726
+		GreenTint: 0.0238
+		BlueTint: 0.1436
+		UpdateInterval: 50
+
+tx32c:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -1665,1665,0
+		Range: 2c819
+		Intensity: 0.0408
+		RedTint: 0.2295
+		GreenTint: 0.0323
+		BlueTint: 0.1913
+		UpdateInterval: 50
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 2027,2027,0
+		Range: 2c819
+		Intensity: 0.0306
+		RedTint: 0.1726
+		GreenTint: 0.0238
+		BlueTint: 0.1436
+		UpdateInterval: 50
+
+cb33a:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -2027,2027,0
+		Range: 3c153
+		Intensity: 0.0408
+		RedTint: 0.0323
+		GreenTint: 0.1913
+		BlueTint: 0.2295
+		UpdateInterval: 50
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 2027,2027,0
+		Range: 3c153
+		Intensity: 0.0306
+		RedTint: 0.0238
+		GreenTint: 0.1436
+		BlueTint: 0.1726
+		UpdateInterval: 50
+
+tx33a:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -2027,2027,0
+		Range: 3c153
+		Intensity: 0.0408
+		RedTint: 0.0323
+		GreenTint: 0.1913
+		BlueTint: 0.2295
+		UpdateInterval: 50
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 2027,2027,0
+		Range: 3c153
+		Intensity: 0.0306
+		RedTint: 0.0238
+		GreenTint: 0.1436
+		BlueTint: 0.1726
+		UpdateInterval: 50
+
+cb33b:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -2027,2027,0
+		Range: 3c153
+		Intensity: 0.0408
+		RedTint: 0.2295
+		GreenTint: 0.0323
+		BlueTint: 0.1913
+		UpdateInterval: 50
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 2027,2027,0
+		Range: 3c153
+		Intensity: 0.0306
+		RedTint: 0.1726
+		GreenTint: 0.0238
+		BlueTint: 0.1436
+		UpdateInterval: 50
+
+tx33b:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -2027,2027,0
+		Range: 3c153
+		Intensity: 0.0408
+		RedTint: 0.2295
+		GreenTint: 0.0323
+		BlueTint: 0.1913
+		UpdateInterval: 50
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 2027,2027,0
+		Range: 3c153
+		Intensity: 0.0306
+		RedTint: 0.1726
+		GreenTint: 0.0238
+		BlueTint: 0.1436
+		UpdateInterval: 50
+
+cb33c:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -2027,2027,0
+		Range: 3c153
+		Intensity: 0.0408
+		RedTint: 0.2295
+		GreenTint: 0.1726
+		BlueTint: 0.0255
+		UpdateInterval: 50
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 2027,2027,0
+		Range: 3c153
+		Intensity: 0.0306
+		RedTint: 0.1726
+		GreenTint: 0.1292
+		BlueTint: 0.0187
+		UpdateInterval: 50
+
+tx33c:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -2027,2027,0
+		Range: 3c153
+		Intensity: 0.0408
+		RedTint: 0.2295
+		GreenTint: 0.1726
+		BlueTint: 0.0255
+		UpdateInterval: 50
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 2027,2027,0
+		Range: 3c153
+		Intensity: 0.0306
+		RedTint: 0.1726
+		GreenTint: 0.1292
+		BlueTint: 0.0187
+		UpdateInterval: 50
+
+# np030 brighter streetlamp pools
+streetlamp:
+	RenderSprites:
+	WithSpriteBody:
+	BodyOrientation:
+		QuantizedFacings: 1
+	HiddenUnderShroud:
+		Type: CenterPosition
+	Immobile:
+		OccupiesSpace: false
+	TerrainLightSource:
+		Range: 4c0
+		Intensity: 0.11
+		RedTint: 0.34
+		GreenTint: 0.24
+		BlueTint: 0.10
+	MapEditorData:
+		Categories: City
+
+pcity:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -1665,1665,0
+		Range: 2c460
+		Intensity: 0.0408
+		RedTint: 0.2295
+		GreenTint: 0.0323
+		BlueTint: 0.1913
+		UpdateInterval: 50
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 1665,1665,0
+		Range: 2c460
+		Intensity: 0.0306
+		RedTint: 0.1726
+		GreenTint: 0.0238
+		BlueTint: 0.1436
+		UpdateInterval: 50
+
+hcity:
+	DynamicTerrainLightSource@POOLA:
+		WorldOffset: -1665,1665,0
+		Range: 2c460
+		Intensity: 0.0408
+		RedTint: 0.2295
+		GreenTint: 0.0323
+		BlueTint: 0.1913
+		UpdateInterval: 50
+	DynamicTerrainLightSource@POOLB:
+		WorldOffset: 1665,1665,0
+		Range: 2c460
+		Intensity: 0.0306
+		RedTint: 0.1726
+		GreenTint: 0.0238
+		BlueTint: 0.1436
+		UpdateInterval: 50

@@ -1,0 +1,464 @@
+explosion:
+	piff:
+		Filename: piff.png
+		Length: 4
+		Tick: 60
+	piffs:
+		Filename: piff.png
+		Length: 4
+		Tick: 60
+	water_piff:
+		Filename: piff.png
+		Length: 4
+	water_piffs:
+		Filename: piff.png
+		Length: 4
+	small_explosion:
+		Filename: expl_s.png
+		Length: 8
+		Tick: 50
+	med_explosion:
+		Filename: expl_m.png
+		Length: 10
+		Tick: 50
+	flak_explosion_ground:
+		Filename: expl_s.png
+		Length: 8
+		Tick: 50
+	small_explosion_air:
+		Filename: expl_s.png
+		Length: 8
+		Tick: 50
+	med_explosion_air:
+		Filename: expl_m.png
+		Length: 10
+		Tick: 50
+	large_splash:
+		Filename: expl_m.png
+		Length: 10
+	napalm:
+		Filename: expl_m.png
+		Length: 10
+	building_napalm:
+		Filename: expl_m.png
+		Length: 10
+	nuke:
+		Filename: expl_l.png
+		Length: 12
+		Tick: 60
+	med_splash:
+		Filename: piff.png
+		Length: 4
+	self_destruct:
+		Filename: expl_m.png
+		Length: 10
+	artillery_explosion:
+		Filename: expl_m.png
+		Length: 10
+	building:
+		Filename: expl_l.png
+		Length: 12
+		Tick: 55
+	small_splash:
+		Filename: piff.png
+		Length: 4
+	large_explosion:
+		Filename: expl_l.png
+		Length: 12
+		Tick: 55
+	small_napalm:
+		Filename: expl_s.png
+		Length: 8
+	offset_napalm:
+		Filename: expl_s.png
+		Length: 8
+	large_napalm:
+		Filename: expl_l.png
+		Length: 12
+	orbital_hit:
+		Filename: orbital_hit.png
+		Length: 18
+		Tick: 60
+		ZOffset: 1023
+	blackout_hit:
+		Filename: blackout_hit.png
+		Length: 18
+		Tick: 60
+		ZOffset: 1023
+	blackout_sparks:
+		Filename: blackout_sparks.png
+		Length: 12
+		Tick: 70
+		ZOffset: 1023
+
+orbitalrod:
+	up:
+		Filename: targetbeam.png
+		Length: 8
+		Tick: 80
+	down:
+		Filename: targetbeam.png
+		Length: 8
+		Tick: 80
+		ZOffset: 2047
+
+blackoutpulse:
+	up:
+		Filename: gridflicker.png
+		Length: 8
+		Tick: 80
+	down:
+		Filename: gridflicker.png
+		Length: 8
+		Tick: 80
+		ZOffset: 2047
+
+smoke_m:
+	idle:
+		Filename: smoke.png
+		Length: 10
+		Tick: 90
+	start:
+		Filename: smoke.png
+		Length: 3
+		Tick: 90
+	loop:
+		Filename: smoke.png
+		Start: 3
+		Length: 5
+		Tick: 90
+	end:
+		Filename: smoke.png
+		Start: 8
+		Length: 2
+		Tick: 90
+
+smokey:
+	idle:
+		Filename: smoke_s.png
+		Length: 6
+		Tick: 80
+
+fire:
+	1:
+		Filename: fire.png
+		Length: 8
+		Tick: 80
+		ZOffset: 1023
+	2:
+		Filename: fire.png
+		Length: 8
+		Tick: 90
+		ZOffset: 1023
+	3:
+		Filename: fire.png
+		Length: 8
+		Tick: 70
+		ZOffset: 1023
+	4:
+		Filename: fire.png
+		Length: 8
+		Tick: 100
+		ZOffset: 1023
+
+scorch_flames:
+	large_flame:
+		Filename: fire.png
+		Length: 8
+		Tick: 80
+	medium_flame:
+		Filename: fire.png
+		Length: 8
+		Tick: 80
+	small_flame:
+		Filename: fire.png
+		Length: 8
+		Tick: 80
+	tiny_flame:
+		Filename: fire.png
+		Length: 8
+		Tick: 80
+	smoke:
+		Filename: smoke_s.png
+		Length: 6
+		Tick: 80
+
+burn-l:
+	start:
+		Filename: fire.png
+		Length: 3
+	loop:
+		Filename: fire.png
+		Start: 3
+		Length: 5
+	end:
+		Filename: fire.png
+		Start: 6
+		Length: 2
+
+burn-m:
+	start:
+		Filename: fire.png
+		Length: 3
+	loop:
+		Filename: fire.png
+		Start: 3
+		Length: 5
+	end:
+		Filename: fire.png
+		Start: 6
+		Length: 2
+
+burn-s:
+	start:
+		Filename: fire.png
+		Length: 3
+	loop:
+		Filename: fire.png
+		Start: 3
+		Length: 5
+	end:
+		Filename: fire.png
+		Start: 6
+		Length: 2
+
+120mm:
+	idle:
+		Filename: shell.png
+
+50cal:
+	idle:
+		Filename: shell.png
+
+dragon:
+	idle:
+		Filename: rocket.png
+		Facings: 32
+
+missile:
+	idle:
+		Filename: rocket.png
+		Facings: 32
+
+scorches:
+	sc1:
+		Filename: scorch.png
+	sc2:
+		Filename: scorch.png
+		Start: 1
+	sc3:
+		Filename: scorch.png
+		Start: 2
+	sc4:
+		Filename: scorch.png
+		Start: 3
+	sc5:
+		Filename: scorch.png
+	sc6:
+		Filename: scorch.png
+		Start: 1
+
+craters:
+	cr1:
+		Filename: crater.png
+	cr2:
+		Filename: crater.png
+		Start: 1
+	cr3:
+		Filename: crater.png
+		Start: 2
+	cr4:
+		Filename: crater.png
+	cr5:
+		Filename: crater.png
+		Start: 1
+	cr6:
+		Filename: crater.png
+		Start: 2
+
+pips:
+	groups:
+		Filename: groups.png
+		Length: 10
+	tag-primary:
+		Filename: tag-primary.png
+	pip-empty:
+		Filename: pips.png
+	pip-green:
+		Filename: pips.png
+		Start: 1
+	pip-yellow:
+		Filename: pips.png
+		Start: 2
+	pip-gray:
+		Filename: pips.png
+		Start: 3
+	pip-red:
+		Filename: pips.png
+		Start: 4
+	pip-blue:
+		Filename: pips.png
+		Start: 5
+
+clock:
+	idle:
+		Filename: clock.png
+		Length: 32
+		Tick: 40
+
+powerdown:
+	disabled:
+		Filename: poweroff.png
+
+poweroff:
+	offline:
+		Filename: poweroff.png
+		Length: 2
+		Tick: 160
+
+allyrepair:
+	repair:
+		Filename: repair.png
+		Length: 2
+		Tick: 160
+
+select:
+	repair:
+		Filename: repair.png
+		Length: 2
+		Tick: 160
+
+rallypoint:
+	flag:
+		Filename: rallyflag.png
+		Length: 4
+		Tick: 150
+		Offset: 5,-8
+	circles:
+		Filename: circles.png
+		Length: 8
+		Tick: 80
+
+beacon:
+	arrow:
+		Filename: arrow.png
+		Offset: 0,-28
+	circles:
+		Filename: circles.png
+		Length: 8
+		Tick: 80
+	clock:
+		Filename: beaconclock.png
+		Length: 32
+		Offset: 0,-40
+	orbitalicon:
+		Filename: poster-orbital.png
+		Offset: 0,-42
+	blackouticon:
+		Filename: poster-blackout.png
+		Offset: 0,-42
+
+moveflsh:
+	idle:
+		Filename: moveflash.png
+		Length: 5
+		Tick: 80
+
+overlay:
+	build-valid:
+		Filename: overlay.png
+	build-invalid:
+		Filename: overlay.png
+		Start: 1
+	target-valid:
+		Filename: overlay.png
+	target-select:
+		Filename: overlay.png
+		Start: 2
+	target-invalid:
+		Filename: overlay.png
+		Start: 1
+
+editor-overlay:
+	copy:
+		Filename: overlay.png
+		Start: 2
+	paste:
+		Filename: overlay.png
+
+rank:
+	rank-veteran-1:
+		Filename: rank.png
+	rank-veteran-2:
+		Filename: rank.png
+		Start: 1
+	rank-veteran-3:
+		Filename: rank.png
+		Start: 2
+	rank-elite:
+		Filename: rank.png
+		Start: 3
+
+iconchevrons:
+	veteran:
+		Filename: rank.png
+
+crate-effects:
+	levelup:
+		Filename: levelup.png
+		Length: 8
+		Tick: 120
+
+mpspawn:
+	idle:
+		Filename: mpspawn.png
+
+waypoint:
+	idle:
+		Filename: waypoint.png
+
+camera:
+	idle:
+		Filename: camera.png
+
+icon:
+	orbital:
+		Filename: power-orbital.png
+	blackout:
+		Filename: power-blackout.png
+
+resources:
+	data01:
+		Filename: data.png
+		Length: 3
+	data02:
+		Filename: data.png
+		Start: 3
+		Length: 3
+	data03:
+		Filename: data.png
+		Start: 6
+		Length: 3
+	data04:
+		Filename: data.png
+		Start: 9
+		Length: 3
+
+dterm:
+	idle:
+		Filename: dterm.png
+	glow:
+		Filename: dterm.png
+		Start: 1
+		Length: 6
+		Tick: 120
+	icon:
+		Filename: dterm.png
+
+shroud:
+	shroud:
+		Filename: shroud.png
+		Length: 15
+	fog:
+		Filename: fog.png
+		Length: 15

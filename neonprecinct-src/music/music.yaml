@@ -1,0 +1,18 @@
+np-menu: Neon Precinct (Main Theme)
+	Extension: ogg
+	VolumeModifier: 0.8
+np-precinct13: Precinct 13
+	Extension: ogg
+	VolumeModifier: 0.8
+np-neonrain: Neon Rain
+	Extension: ogg
+	VolumeModifier: 0.8
+np-blackout: Blackout Protocol
+	Extension: ogg
+	VolumeModifier: 0.8
+np-orbital: Orbital Enforcement
+	Extension: ogg
+	VolumeModifier: 0.8
+np-dataheist: Data Heist
+	Extension: ogg
+	VolumeModifier: 0.8

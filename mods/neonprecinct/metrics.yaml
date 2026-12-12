@@ -1,0 +1,11 @@
+# General dumping-ground for UI element sizes, etc.
+
+Metrics:
+	FactionSuffix-police: allies
+	FactionSuffix-hackers: soviet
+	IncompatibleProtectedGameColor: B22222
+	IncompatibleVersionColor: D3D3D3
+	TextfieldColorHighlight: 562020
+	PlayerJoinedSound: PlayerJoined
+	LobbyOptionChangedSound: LobbyOptionChanged
+	PlayerLeftSound: PlayerLeft

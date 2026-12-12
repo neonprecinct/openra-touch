@@ -1,0 +1,246 @@
+General:
+	Name: tileset-city
+	Id: CITY
+	TileSize: 48, 24
+	SheetSize: 2048
+	EditorTemplateOrder: Terrain, Road, Sidewalk, Canal, Bridge
+	HeightDebugColors: AA0000
+
+Terrain:
+	TerrainType@Clear:
+		Type: Clear
+		TargetTypes: Ground
+		Color: 24262E
+		AcceptsSmudgeType: Crater, Scorch
+		RestrictPlayerColor: true
+	TerrainType@Road:
+		Type: Road
+		TargetTypes: Ground
+		Color: 15171C
+		AcceptsSmudgeType: Crater, Scorch
+	TerrainType@Sidewalk:
+		Type: Sidewalk
+		TargetTypes: Ground
+		Color: 3A3C46
+		AcceptsSmudgeType: Crater, Scorch
+	TerrainType@Water:
+		Type: Water
+		TargetTypes: Water
+		Color: 0A1E3C
+		IsWater: true
+		RestrictPlayerColor: true
+	TerrainType@Bridge:
+		Type: Bridge
+		TargetTypes: Ground, Bridge
+		Color: 50545E
+		AcceptsSmudgeType: Crater, Scorch
+	TerrainType@Building:
+		Type: Building
+		TargetTypes: Ground
+		Color: 5A5E70
+	TerrainType@Data:
+		Type: Data
+		TargetTypes: Ground
+		Color: 2C6CB4
+		AcceptsSmudgeType: Crater, Scorch
+		RestrictPlayerColor: true
+
+Templates:
+	Template@255:
+		Id: 255
+		Images: t_lot.png
+		Size: 1,1
+		PickAny: True
+		Categories: Terrain
+		Tiles:
+			0: Clear
+			1: Clear
+			2: Clear
+			3: Clear
+	Template@10:
+		Id: 10
+		Images: t_road.png
+		Size: 1,1
+		PickAny: True
+		Categories: Road
+		Tiles:
+			0: Road
+			1: Road
+			2: Road
+			3: Road
+	Template@11:
+		Id: 11
+		Images: t_lanex.png
+		Size: 1,1
+		PickAny: True
+		Categories: Road
+		Tiles:
+			0: Road
+			1: Road
+	Template@12:
+		Id: 12
+		Images: t_laney.png
+		Size: 1,1
+		PickAny: True
+		Categories: Road
+		Tiles:
+			0: Road
+			1: Road
+	Template@13:
+		Id: 13
+		Images: t_crossx.png
+		Size: 1,1
+		Categories: Road
+		Tiles:
+			0: Road
+	Template@14:
+		Id: 14
+		Images: t_crossy.png
+		Size: 1,1
+		Categories: Road
+		Tiles:
+			0: Road
+	Template@15:
+		Id: 15
+		Images: t_edgen.png
+		Size: 1,1
+		PickAny: True
+		Categories: Road
+		Tiles:
+			0: Road
+			1: Road
+	Template@16:
+		Id: 16
+		Images: t_edges.png
+		Size: 1,1
+		PickAny: True
+		Categories: Road
+		Tiles:
+			0: Road
+			1: Road
+	Template@17:
+		Id: 17
+		Images: t_edgee.png
+		Size: 1,1
+		PickAny: True
+		Categories: Road
+		Tiles:
+			0: Road
+			1: Road
+	Template@18:
+		Id: 18
+		Images: t_edgew.png
+		Size: 1,1
+		PickAny: True
+		Categories: Road
+		Tiles:
+			0: Road
+			1: Road
+	Template@20:
+		Id: 20
+		Images: t_walk.png
+		Size: 1,1
+		PickAny: True
+		Categories: Sidewalk
+		Tiles:
+			0: Sidewalk
+			1: Sidewalk
+			2: Sidewalk
+			3: Sidewalk
+	Template@21:
+		Id: 21
+		Images: t_curbn.png
+		Size: 1,1
+		PickAny: True
+		Categories: Sidewalk
+		Tiles:
+			0: Sidewalk
+			1: Sidewalk
+	Template@22:
+		Id: 22
+		Images: t_curbs.png
+		Size: 1,1
+		PickAny: True
+		Categories: Sidewalk
+		Tiles:
+			0: Sidewalk
+			1: Sidewalk
+	Template@23:
+		Id: 23
+		Images: t_curbe.png
+		Size: 1,1
+		PickAny: True
+		Categories: Sidewalk
+		Tiles:
+			0: Sidewalk
+			1: Sidewalk
+	Template@24:
+		Id: 24
+		Images: t_curbw.png
+		Size: 1,1
+		PickAny: True
+		Categories: Sidewalk
+		Tiles:
+			0: Sidewalk
+			1: Sidewalk
+	Template@30:
+		Id: 30
+		Images: t_water.png
+		Size: 1,1
+		PickAny: True
+		Categories: Canal
+		Tiles:
+			0: Water
+			1: Water
+			2: Water
+			3: Water
+	Template@31:
+		Id: 31
+		Images: t_quayn.png
+		Size: 1,1
+		PickAny: True
+		Categories: Canal
+		Tiles:
+			0: Water
+			1: Water
+	Template@32:
+		Id: 32
+		Images: t_quays.png
+		Size: 1,1
+		PickAny: True
+		Categories: Canal
+		Tiles:
+			0: Water
+			1: Water
+	Template@33:
+		Id: 33
+		Images: t_quaye.png
+		Size: 1,1
+		PickAny: True
+		Categories: Canal
+		Tiles:
+			0: Water
+			1: Water
+	Template@34:
+		Id: 34
+		Images: t_quayw.png
+		Size: 1,1
+		PickAny: True
+		Categories: Canal
+		Tiles:
+			0: Water
+			1: Water
+	Template@40:
+		Id: 40
+		Images: t_bridgex.png
+		Size: 1,1
+		Categories: Bridge
+		Tiles:
+			0: Bridge
+	Template@41:
+		Id: 41
+		Images: t_bridgey.png
+		Size: 1,1
+		Categories: Bridge
+		Tiles:
+			0: Bridge
