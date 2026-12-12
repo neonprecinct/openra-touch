@@ -4,25 +4,19 @@ OpenRA Touch is an unofficial touch-friendly Android port of the [OpenRA](https:
 
 The start screen lets you pick **Red Alert**, **Tiberian Dawn**, **Dune 2000**, or **Neon Precinct**. Neon Precinct is an original cyberpunk police-vs-hackers mod with its own art, sound, and music in `mods/neonprecinct/`. Red Alert, Tiberian Dawn, and Dune 2000 download EA's freeware content on first launch through Quick Install from the official OpenRA mirrors. This repository ships the GPL engine and mods, not those original game files.
 
-**Android APK (v0.2.0):** https://github.com/neonprecinct/openra-touch/releases/tag/v0.2.0
+**Android APK (v0.3.1):** https://github.com/neonprecinct/openra-touch/releases/tag/v0.3.1
 
 **Play in the browser:** https://neonprecinct.github.io
 
 ## Screenshots
 
-The game picker and Neon Precinct pictures are from the live browser build. The Red Alert pictures are captures of the Android app.
+The game picker is the OpenRA Touch start screen (Red Alert, Tiberian Dawn, Dune 2000, Neon Precinct). The match is a 1920×1080 capture of the 0.3.1 desktop build (`e2877d2`, version `0.3.1-touch`) with the touch bar on: translucent steel squares, with STOP edged in red, over Neon Precinct's city blocks.
 
 ![OpenRA Touch game picker, with Red Alert, Tiberian Dawn, Dune 2000, and Neon Precinct](docs/screenshots/game-picker.png)
 
-![Neon Precinct running in the browser, first-run screen over the city](docs/screenshots/neon-precinct.jpg)
+![Neon Precinct 0.3.1 match with city blocks and the touch bar](docs/screenshots/neon-match.jpg)
 
-![Red Alert main menu on the Android app](docs/screenshots/red-alert-menu.jpg)
-
-![Red Alert skirmish lobby on the Android app](docs/screenshots/skirmish-lobby.jpg)
-
-![Red Alert match on the Android app, with the touch command bar](docs/screenshots/in-game-base.jpg)
-
-The browser and WebAssembly source is on the `neonprecinct-wasm` branch. `openra-touch` is an earlier Android snapshot (touch controls and the game picker). `main` carries the same Android tree as `neonprecinct`, which is tag `v0.2.0` (`e2877d2`). The Android version name in this tree is `0.3.1-touch` (versionCode 7).
+The browser and WebAssembly source is on the `neonprecinct-wasm` branch. `openra-touch` is an earlier Android snapshot (touch controls and the game picker). `main` carries the same Android tree as `neonprecinct`, which is tag `v0.3.1` (`e2877d2`). The Android version name in this tree is `0.3.1-touch` (versionCode 7). The older APK remains at [v0.2.0](https://github.com/neonprecinct/openra-touch/releases/tag/v0.2.0).
 
 ## Building the Android APK
 
