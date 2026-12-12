@@ -16,6 +16,18 @@ The game picker is the OpenRA Touch start screen (Red Alert, Tiberian Dawn, Dune
 
 ![Neon Precinct 0.3.1 match with city blocks and the touch bar](docs/screenshots/neon-match.jpg)
 
+**Red Alert**
+
+![Red Alert skirmish: construction yard, power plant, barracks, and rifle infantry, with the touch bar](docs/screenshots/red-alert.jpg)
+
+**Tiberian Dawn**
+
+![Tiberian Dawn skirmish: construction yard, airstrip, and aircraft, with the touch bar](docs/screenshots/tiberian-dawn.jpg)
+
+**Dune 2000**
+
+![Dune 2000 skirmish: construction yard and wind trap, with the touch bar](docs/screenshots/dune-2000.jpg)
+
 The browser and WebAssembly source is on the `neonprecinct-wasm` branch. `openra-touch` is an earlier Android snapshot (touch controls and the game picker). `main` carries the same Android tree as `neonprecinct`, which is tag `v0.3.1` (`e2877d2`). The Android version name in this tree is `0.3.1-touch` (versionCode 7). The older APK remains at [v0.2.0](https://github.com/neonprecinct/openra-touch/releases/tag/v0.2.0).
 
 ## Building the Android APK
