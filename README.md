@@ -8,6 +8,20 @@ The start screen lets you pick **Red Alert**, **Tiberian Dawn**, **Dune 2000**, 
 
 **Play in the browser:** https://neonprecinct.github.io
 
+## Screenshots
+
+The game picker and Neon Precinct pictures are from the live browser build. The Red Alert pictures are captures of the Android app.
+
+![OpenRA Touch game picker, with Red Alert, Tiberian Dawn, Dune 2000, and Neon Precinct](docs/screenshots/game-picker.png)
+
+![Neon Precinct running in the browser, first-run screen over the city](docs/screenshots/neon-precinct.jpg)
+
+![Red Alert main menu on the Android app](docs/screenshots/red-alert-menu.jpg)
+
+![Red Alert skirmish lobby on the Android app](docs/screenshots/skirmish-lobby.jpg)
+
+![Red Alert match on the Android app, with the touch command bar](docs/screenshots/in-game-base.jpg)
+
 The browser and WebAssembly source is on the `neonprecinct-wasm` branch. `openra-touch` is an earlier Android snapshot (touch controls and the game picker). `main` carries the same Android tree as `neonprecinct`, which is tag `v0.2.0` (`e2877d2`). The Android version name in this tree is `0.3.1-touch` (versionCode 7).
 
 ## Building the Android APK
